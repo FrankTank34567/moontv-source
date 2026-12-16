@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!--
+    Privacy manifest for the libretro host (review 2026-11-07,
+    .spec/PRIVACY-MANIFEST-AUDIT-2026-11-07.md). Built by CocoaPods as its
+    own framework, so Apple's rule applies to it on its own; the podspec
+    ships this file as a resource bundle, the way the other pods in the app
+    carry theirs. libretro_host.c calls stat() on a save file the app put in
+    its own container (lh_file_size, the size of a save to load back), which
+    is reason C617.1. Nothing else on Apple's list is called; it tracks
+    nothing, collects nothing and contacts nothing.
+  -->
+  <key>NSPrivacyTracking</key>
+  <false/>
+  <key>NSPrivacyTrackingDomains</key>
+  <array/>
+  <key>NSPrivacyCollectedDataTypes</key>
+  <array/>
+  <key>NSPrivacyAccessedAPITypes</key>
+  <array>
+    <dict>
+      <key>NSPrivacyAccessedAPIType</key>
+      <string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+      <key>NSPrivacyAccessedAPITypeReasons</key>
+      <array>
+        <string>C617.1</string>
+      </array>
+    </dict>
+  </array>
+</dict>
+</plist>

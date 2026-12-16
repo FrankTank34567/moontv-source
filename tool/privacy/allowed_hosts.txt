@@ -1,0 +1,101 @@
+# Every outside hostname a built Moon TV bundle may name, and why.
+# Read by tool/privacy/check_app_bundle.sh (privacy audit 2026-11-15).
+#
+# One host per line: <host> <class> <note>. A host in a built bundle that is
+# not listed here fails the check, so a new endpoint is a decision someone
+# writes down, not something a dependency slips in.
+#
+# Classes:
+#   fetch    The app GETs content or metadata from it, with no credential,
+#            no identifier and nothing about the household beyond what the
+#            request itself is for (a title, an image path, a video id) and
+#            the IP address any request reveals. the owner's rule allows these.
+#   account  A third-party sign-in the person chooses to use instead of their
+#            own server; it receives the account they type in.
+#   link     Handed to the browser or another app only when the person taps
+#            it; the app does not fetch it.
+#   text     Shown on screen as an example or a hint; never fetched.
+#   doc      Inside a library's strings (licence text, XML namespaces,
+#            documentation and bug-report links); never fetched.
+#   example  A placeholder address in a form hint, in any of the languages.
+#
+# Hosts ending in one of the example suffixes at the bottom are placeholders
+# and need no line of their own.
+
+# --- fetch -----------------------------------------------------------------
+image.tmdb.org                 fetch   poster and backdrop artwork (Seerr, TMDb/IMDb chart rows, off by default)
+api.themoviedb.org             fetch   recommendations, only with the person's own TMDb key (see the report: carries that key)
+openlibrary.org                fetch   book Discover tab: genre rows, cover lookups by title and descriptions; Data sources link
+covers.openlibrary.org         fetch   book Discover covers
+archive.org                    fetch   audiobook covers for LibriVox titles
+librivox.org                   fetch   audiobook Discover feed
+raw.githubusercontent.com      fetch   Theme Store catalog, only when that screen is opened
+buildbot.libretro.com          fetch   emulator cores, Android/desktop only; Apple builds ship their cores
+www.youtube.com                fetch   trailer handoff link; household builds only: stream lookup by video id
+www.youtube-nocookie.com       fetch   YouTube's embedded player for a trailer (Mac; media bar preview, off by default; never in the App Store iOS build)
+pipedapi.kavin.rocks           fetch   trailer stream fallback, household builds only (MOONTV_YOUTUBE_STREAMS)
+pipedapi.moomoo.me             fetch   trailer stream fallback, household builds only
+invidious.fdn.fr               fetch   trailer stream fallback, household builds only
+invidious.privacyredirect.com  fetch   trailer stream fallback, household builds only
+invidious.projectsegfau.lt     fetch   trailer stream fallback, household builds only
+sponsor.ajay.app               fetch   SponsorBlock, off by default; asks by a 4-digit SHA-256 prefix, never the video id
+cdn.theoplayer.com             fetch   demo mode sample live stream (App Review demo): Tears of Steel, relayed
+download.blender.org           fetch   demo mode sample films
+test-streams.mux.dev           fetch   demo mode sample streams
+
+# --- account ---------------------------------------------------------------
+connect.emby.media             account Emby Connect sign-in, only if chosen instead of signing in to the server
+
+# --- link ------------------------------------------------------------------
+franktank34567.github.io       link    Moon TV support and privacy pages
+github.com                     link    source and licence links; also bug-report text inside Flutter and Go
+creativecommons.org            link    demo film licences
+
+# --- text ------------------------------------------------------------------
+www.imdb.com                   text    list address format, fetched by the server
+www.themoviedb.org             text    list address format, fetched by the server; Data sources link (TMDB credit)
+letterboxd.com                 text    list address format, fetched by the server
+mdblist.com                    text    list address format, fetched by the server
+repo.jellyfin.org              text    admin plugin repository hint
+
+# --- doc -------------------------------------------------------------------
+aomedia.org                    doc     AV1 metadata namespace in FFmpeg
+streams.videolan.org           doc     FFmpeg string
+code.videolan.org              doc     licence text
+ffmpeg.org                     doc     licence text
+freetype.org                   doc     licence text
+gitlab.freedesktop.org         doc     licence text
+git.zx2c4.com                  doc     WireGuard licence text
+go.dev                         doc     Go runtime strings
+pdfium.googlesource.com        doc     licence text
+scripts.sil.org                doc     font licence text in Flutter
+dartbug.com                    doc     Dart error text
+docs.flutter.dev               doc     Flutter error text
+api.flutter.dev                doc     Flutter error text
+pub.dev                        doc     Dart error text
+developer.mozilla.org          doc     web asset comments
+developer.apple.com            doc     comments kept as strings
+support.apple.com              link    help link
+www.w3.org                     doc     XML namespaces
+purl.org                       doc     DIDL-Lite namespace (DLNA)
+schemas.xmlsoap.org            doc     SOAP namespace (DLNA)
+ns.adobe.com                   doc     PDF XMP namespace
+www.idpf.org                   doc     EPUB namespace
+www.daisy.org                  doc     EPUB namespace
+wiki.mobileread.com            doc     comment
+slydogstudios.org              doc     fceumm core credits
+tempect.de                     doc     fceumm core credits
+wiki.nesdev.com                doc     fceumm core credits
+www.romhacking.net             doc     fceumm core credits
+
+# --- example suffixes ------------------------------------------------------
+*.example                      example
+*.example.com                  example
+*.exemplo.com                  example
+*.ejemplo.com                  example
+*.exemple.com                  example
+*.esempio.com                  example
+*.voorbeeld.com                example
+*.eksempel.dk                  example
+*.pelda.com                    example
+example.com                    example

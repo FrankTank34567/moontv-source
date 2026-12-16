@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workspace
+   version = "1.0">
+   <FileRef
+      location = "group:Runner.xcodeproj">
+   </FileRef>
+   <FileRef
+      location = "group:Pods/Pods.xcodeproj">
+   </FileRef>
+   <!--
+      Local AetherEngine, added 2026-09-27 (iPhone/iPad Phase 0), the same
+      redirect tvos/Runner.xcworkspace has had since 2026-09-14.
+
+      A Swift package present in the WORKSPACE takes precedence over a remote
+      package of the same identity referenced by the project, so this one line
+      points iOS at ../engine/AetherEngine without touching project.pbxproj or
+      Package.resolved. Without it iOS resolves the public engine pinned at
+      45e38fe3, which lacks the fork's symbols the shared
+      tvos/Runner/Playback/Aether/AetherPlayerWrapper.swift now uses.
+
+      engine/AetherEngine is a gitlink (no .gitmodules): a fresh worktree or a
+      git-archive tree has it empty, and must be given a checkout of the
+      gitlink commit before this workspace builds.
+
+      Licence: LGPL v3 with an App Store / DRM exception. See
+      engine/AetherEngine/LICENSE before the app is ever shipped.
+   -->
+   <FileRef
+      location = "group:../engine/AetherEngine">
+   </FileRef>
+</Workspace>

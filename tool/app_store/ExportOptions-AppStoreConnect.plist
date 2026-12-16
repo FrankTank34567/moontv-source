@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+  App Store Connect export for Moon TV (tvOS and iOS/iPadOS alike), used by
+  tool/app_store/archive.sh. destination "export" writes the .ipa to disk and
+  uploads NOTHING: the upload is a separate, deliberate step (Transporter, or
+  `xcrun altool upload-app`, see the server scripts the release notes).
+  signingStyle automatic here is SIGNING=cloud (Xcode's cloud-managed Apple
+  Distribution, which needs an Apple Account xcodebuild can see). The default,
+  SIGNING=manual, exports from a copy of this file that archive.sh makes with
+  signingStyle manual, the local Apple Distribution identity's SHA-1 and the
+  App Store profile UUID for each bundle (see archive.sh, SIGNING FOR EXPORT).
+  Build numbers are set by archive.sh, never by Xcode
+  (manageAppVersionAndBuildNumber false).
+-->
+<dict>
+	<key>method</key>
+	<string>app-store-connect</string>
+	<key>destination</key>
+	<string>export</string>
+	<key>teamID</key>
+	<string>VPRE969SY9</string>
+	<key>signingStyle</key>
+	<string>automatic</string>
+	<key>uploadSymbols</key>
+	<true/>
+	<key>manageAppVersionAndBuildNumber</key>
+	<false/>
+	<key>testFlightInternalTestingOnly</key>
+	<false/>
+</dict>
+</plist>

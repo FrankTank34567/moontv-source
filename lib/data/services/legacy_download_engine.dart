@@ -1,0 +1,367 @@
+import 'dart:async';
+import 'dart:io';
+import 'dart:isolate';
+import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
+
+import '../../util/scoped_redirects.dart';
+import '../../util/server_certificate_trust.dart';
+
+Future<void> _downloadIsolateMain(Map<String, Object?> args) async {
+  final sendPort = args['sendPort'] as SendPort;
+  final url = args['url'] as String;
+  final savePath = args['savePath'] as String;
+  final headers = (args['headers'] as Map).cast<String, String>();
+  final certificateTrust = args['certificateTrust'] as Map<Object?, Object?>?;
+  final resumeFrom = (args['resumeFrom'] as int?) ?? 0;
+
+  final cancelPort = ReceivePort();
+  sendPort.send(<String, Object?>{'t': 'r', 'cp': cancelPort.sendPort});
+
+  var cancelled = false;
+  cancelPort.listen((_) => cancelled = true);
+
+  HttpClient? client;
+  RandomAccessFile? raf;
+  try {
+    client = HttpClient();
+    // The isolate gets its own globals, so the pins have to travel with the
+    // arguments rather than being read here: only a saved server's pinned
+    // certificate passes (security review 2026-11-17, M2).
+    client.badCertificateCallback = (cert, host, port) =>
+        ServerCertificateTrust.acceptInIsolate(
+          certificateTrust,
+          cert.der,
+          host,
+          port,
+        );
+    client.idleTimeout = const Duration(seconds: 120);
+
+    // Redirects by hand, so the token headers never leave the server's
+    // origin (privacy audit 2026-11-15).
+    final response = await openWithScopedRedirects(
+      client,
+      'GET',
+      Uri.parse(url),
+      headers: headers,
+      preserveHeaderCase: true,
+      prepare: (request) {
+        request.headers.set('accept-encoding', 'identity');
+        // Resume (DOWNLOADS-2026-10-10 section 3): ask for the rest of the
+        // file. A 206 appends to what is on disk; any 200 starts it over.
+        if (resumeFrom > 0) {
+          request.headers.set('range', 'bytes=$resumeFrom-');
+        }
+      },
+    );
+    final statusCode = response.statusCode;
+    final resumed = resumeFrom > 0 && statusCode == 206;
+
+    if (statusCode < 200 || statusCode >= 300) {
+      await response.drain<void>().catchError((_) {});
+      client.close();
+      cancelPort.close();
+      sendPort.send(<String, Object?>{'t': 'e', 'sc': statusCode});
+      return;
+    }
+
+    final partLength = response.contentLength;
+    final contentLength = resumed && partLength > 0
+        ? resumeFrom + partLength
+        : partLength;
+    final contentType = response.headers.value('content-type') ?? '';
+    sendPort.send(<String, Object?>{
+      't': 'h',
+      'sc': statusCode,
+      'cl': contentLength,
+      'ct': contentType,
+    });
+
+    raf = await File(
+      savePath,
+    ).open(mode: resumed ? FileMode.append : FileMode.write);
+    var received = resumed ? resumeFrom : 0;
+    const flushAt = 32 * 1024 * 1024;
+    final buf = BytesBuilder(copy: false);
+    var lastPct = -1;
+    var lastReportedBytes = 0;
+    const bytesReportInterval = 1024 * 1024; // 1 MB for chunked streams
+
+    await for (final chunk in response) {
+      if (cancelled) break;
+      buf.add(chunk);
+      received += chunk.length;
+      if (buf.length >= flushAt) await raf.writeFrom(buf.takeBytes());
+
+      if (contentLength > 0) {
+        final pct = received * 100 ~/ contentLength;
+        if (pct != lastPct) {
+          lastPct = pct;
+          sendPort.send(<String, Object?>{
+            't': 'p',
+            'r': received,
+            'l': contentLength,
+          });
+        }
+      } else if (received - lastReportedBytes >= bytesReportInterval) {
+        lastReportedBytes = received;
+        sendPort.send(<String, Object?>{
+          't': 'p',
+          'r': received,
+          'l': contentLength,
+        });
+      }
+    }
+
+    if (buf.length > 0) await raf.writeFrom(buf.takeBytes());
+    await raf.close();
+    raf = null;
+    client.close();
+    client = null;
+    cancelPort.close();
+    sendPort.send(<String, Object?>{'t': cancelled ? 'c' : 'd', 'r': received});
+  } catch (e) {
+    await raf?.close().catchError((_) {});
+    client?.close(force: true);
+    cancelPort.close();
+    sendPort.send(<String, Object?>{'t': 'e', 'msg': e.toString()});
+  }
+}
+
+/// The original in-process media download engine: a dedicated Dart Isolate
+/// driving `dart:io` HttpClient with buffered file writes.
+///
+/// Media downloads normally run through the native background_downloader
+/// plugin. This engine is the fallback for servers whose TLS certificate the
+/// native engine rejects, which it can accept when the user has allowed self
+/// signed certificates, and for tasks the native queue never starts.
+class LegacyDownloadEngine {
+  /// Cancel reason used when the hang guard force-finalizes a download whose
+  /// HTTP connection stayed open after all expected bytes arrived.
+  static const String guardCancelReason = 'download_guard_timeout';
+
+  /// Downloads [url] to [savePath] using a dedicated Dart Isolate.
+  Future<Response> _bufferedDownloadToFile(
+    String url,
+    String savePath, {
+    required Options options,
+    required CancelToken cancelToken,
+    required void Function(int, int) onReceiveProgress,
+    int resumeFrom = 0,
+  }) async {
+    final fromIsolate = ReceivePort();
+
+    await Isolate.spawn<Map<String, Object?>>(_downloadIsolateMain, {
+      'sendPort': fromIsolate.sendPort,
+      'url': url,
+      'savePath': savePath,
+      'headers': Map<String, String>.from(
+        (options.headers ?? <String, dynamic>{}).map(
+          (k, v) => MapEntry(k.toString(), v?.toString() ?? ''),
+        ),
+      ),
+      'certificateTrust': ServerCertificateTrust.instance.toIsolateArgs(),
+      'resumeFrom': resumeFrom,
+    });
+
+    SendPort? toIsolate;
+    var responseStatus = 200;
+    var responseContentLength = -1;
+    var responseContentType = '';
+    final done = Completer<void>();
+
+    cancelToken.whenCancel.then((_) => toIsolate?.send(null)).ignore();
+
+    fromIsolate.listen((dynamic raw) {
+      if (done.isCompleted) return;
+      final msg = raw as Map<String, Object?>;
+      switch (msg['t'] as String) {
+        case 'r':
+          toIsolate = msg['cp'] as SendPort;
+          if (cancelToken.isCancelled) toIsolate!.send(null);
+          break;
+        case 'h':
+          responseStatus = msg['sc'] as int;
+          responseContentLength = msg['cl'] as int;
+          responseContentType = msg['ct'] as String? ?? '';
+          break;
+        case 'p':
+          onReceiveProgress(msg['r'] as int, msg['l'] as int);
+          break;
+        case 'd':
+          fromIsolate.close();
+          done.complete();
+          break;
+        case 'c':
+          fromIsolate.close();
+          done.completeError(
+            cancelToken.cancelError ??
+                DioException(
+                  type: DioExceptionType.cancel,
+                  requestOptions: RequestOptions(path: url),
+                ),
+          );
+          break;
+        case 'e':
+          fromIsolate.close();
+          final sc = msg['sc'] as int?;
+          done.completeError(
+            DioException(
+              type: sc != null
+                  ? DioExceptionType.badResponse
+                  : DioExceptionType.unknown,
+              requestOptions: RequestOptions(path: url),
+              message: msg['msg'] as String?,
+              response: sc != null
+                  ? Response(
+                      requestOptions: RequestOptions(path: url),
+                      statusCode: sc,
+                    )
+                  : null,
+            ),
+          );
+          break;
+      }
+    });
+
+    await done.future;
+
+    final responseHeaders = Headers();
+    if (responseContentLength >= 0) {
+      responseHeaders.set('content-length', responseContentLength.toString());
+    }
+    if (responseContentType.isNotEmpty) {
+      responseHeaders.set('content-type', responseContentType);
+    }
+    return Response(
+      requestOptions: RequestOptions(path: url, method: 'GET'),
+      statusCode: responseStatus,
+      headers: responseHeaders,
+    );
+  }
+
+  /// Wraps [_bufferedDownloadToFile] so that once all expected bytes have been
+  /// received the future resolves after a short grace period, even if the HTTP
+  /// connection hangs open (common behind reverse proxies / keep-alive).
+  Future<Response> downloadWithHangGuard(
+    String url,
+    String savePath, {
+    required Options options,
+    required CancelToken cancelToken,
+    required int estimatedSize,
+    required void Function(int, int) onReceiveProgress,
+    int resumeFrom = 0,
+  }) async {
+    final bytesComplete = Completer<void>();
+    Timer? estimatedCompletionTimer;
+    Timer? stallTimer;
+    var lastReceived = 0;
+    var lastTotal = -1;
+    void markBytesCompleteIfPending() {
+      if (!bytesComplete.isCompleted) {
+        bytesComplete.complete();
+      }
+    }
+
+    void armEstimatedCompletionTimer() {
+      estimatedCompletionTimer?.cancel();
+      estimatedCompletionTimer = Timer(
+        const Duration(seconds: 5),
+        markBytesCompleteIfPending,
+      );
+    }
+
+    void armStallTimer() {
+      stallTimer?.cancel();
+      final socketTimeout = const Duration(seconds: 45);
+      stallTimer = Timer(socketTimeout, () {
+        if (lastReceived > 0 && !bytesComplete.isCompleted) {
+          markBytesCompleteIfPending();
+        }
+      });
+    }
+
+    final downloadFuture = _bufferedDownloadToFile(
+      url,
+      savePath,
+      options: options,
+      cancelToken: cancelToken,
+      resumeFrom: resumeFrom,
+      onReceiveProgress: (received, total) {
+        lastReceived = received;
+        lastTotal = total;
+        onReceiveProgress(received, total);
+        if (total > 0 && received >= total && !bytesComplete.isCompleted) {
+          markBytesCompleteIfPending();
+          return;
+        }
+
+        if (total <= 0 && estimatedSize > 0 && received >= estimatedSize) {
+          armEstimatedCompletionTimer();
+        } else {
+          estimatedCompletionTimer?.cancel();
+        }
+
+        if (total <= 0 && received > 0) {
+          armStallTimer();
+        }
+      },
+    );
+
+    final completion = Completer<Response>();
+
+    void completeIfPending(Response value) {
+      if (!completion.isCompleted) {
+        completion.complete(value);
+      }
+    }
+
+    void completeErrorIfPending(Object error, [StackTrace? stackTrace]) {
+      if (!completion.isCompleted) {
+        completion.completeError(error, stackTrace);
+      }
+    }
+
+    downloadFuture.then(completeIfPending).catchError(completeErrorIfPending);
+
+    bytesComplete.future.then((_) async {
+      if (completion.isCompleted) {
+        return;
+      }
+
+      try {
+        final graceTimeout = const Duration(seconds: 120);
+        final settled = await downloadFuture.timeout(graceTimeout);
+        completeIfPending(settled);
+      } on TimeoutException {
+        cancelToken.cancel(guardCancelReason);
+        final headers = Headers.fromMap({
+          if (lastTotal > 0) 'content-length': [lastTotal.toString()],
+        });
+        completeIfPending(
+          Response(
+            requestOptions: RequestOptions(
+              path: url,
+              method: options.method ?? 'GET',
+              headers: options.headers,
+            ),
+            statusCode: 200,
+            headers: headers,
+            data: null,
+            extra: {'guardFinalized': true, 'bytesReceived': lastReceived},
+          ),
+        );
+      } catch (e, st) {
+        completeErrorIfPending(e, st);
+      }
+    }).ignore();
+
+    try {
+      return await completion.future;
+    } finally {
+      estimatedCompletionTimer?.cancel();
+      stallTimer?.cancel();
+    }
+  }
+}

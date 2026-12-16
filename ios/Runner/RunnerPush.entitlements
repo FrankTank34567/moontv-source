@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+  The signing file every device and App Store build of the iPhone and iPad
+  app uses by default since 2026-11-18 (tool/ios_free_team/build_and_install.sh
+  and tool/app_store/archive.sh; PUSH=0 there signs with
+  RunnerFreeTeam.entitlements instead). Exactly RunnerFreeTeam.entitlements
+  plus what the household's emergency alert notifications need
+  (the server scripts docs/EMERGENCY-ALERTS-API.md 7):
+    aps-environment "development": development-signed builds get sandbox
+      APNs; the App Store export replaces it with the distribution
+      profile's "production" (archive.sh checks the exported app);
+    com.apple.developer.usernotifications.time-sensitive, LATER (see the
+      note in the dict): an alert's notification may then break through a
+      Focus that allows it.
+  Push is not a managed capability Apple has to grant: it is on for the
+  com.moontv.app identifier (2026-11-18), and the profiles made after that
+  carry it. Still no multicast, CarPlay or Siri: those wait for Apple
+  (RunnerFreeTeam.entitlements says why).
+-->
+<dict>
+	<key>aps-environment</key>
+	<string>development</string>
+	<!-- com.apple.developer.usernotifications.time-sensitive (true) goes
+	     here once the owner ticks "Time Sensitive Notifications" on com.moontv.app
+	     in the developer portal and the profiles are made again: the App
+	     Store Connect API cannot turn that capability on (2026-11-18), so no
+	     profile carries it yet, and claiming it would fail the export. Until
+	     then iOS delivers a "time-sensitive" push as an ordinary one. -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.moontv.app</string>
+	</array>
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)com.moontv.app</string>
+		<string>$(AppIdentifierPrefix)com.moontv.app.shared</string>
+	</array>
+</dict>
+</plist>

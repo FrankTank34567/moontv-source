@@ -1,0 +1,16363 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Afrikaans (`af`).
+class AppLocalizationsAf extends AppLocalizations {
+  AppLocalizationsAf([String locale = 'af']) : super(locale);
+
+  @override
+  String get appTitle => 'Moon TV';
+
+  @override
+  String get accountPreferences => 'REKENINGVOORKEURE';
+
+  @override
+  String get interfaceLanguage => 'Koppelvlaktaal';
+
+  @override
+  String get systemLanguageDefault => 'Stelselverstek';
+
+  @override
+  String get signIn => 'Meld aan';
+
+  @override
+  String get empty => 'Leeg';
+
+  @override
+  String connectingToServer(String serverName) {
+    return 'Koppel tans aan $serverName';
+  }
+
+  @override
+  String get quickConnect => 'Quick Connect';
+
+  @override
+  String get password => 'Wagwoord';
+
+  @override
+  String get username => 'Gebruikersnaam';
+
+  @override
+  String get email => 'E-pos';
+
+  @override
+  String get quickConnectInstruction =>
+      'Voer hierdie kode op jou bediener se webkontroleskerm in:';
+
+  @override
+  String get waitingForAuthorization => 'Wag tans vir magtiging …';
+
+  @override
+  String get back => 'Terug';
+
+  @override
+  String get serverUnavailable => 'Bediener is nie beskikbaar nie';
+
+  @override
+  String get loginFailed => 'Kon nie aanmeld nie';
+
+  @override
+  String quickConnectUnavailable(String detail) {
+    return 'QuickConnect nie beskikbaar nie: $detail';
+  }
+
+  @override
+  String quickConnectUnavailableWithStatus(String status, String detail) {
+    return 'QuickConnect nie beskikbaar nie ($status): $detail';
+  }
+
+  @override
+  String get loginWrongPassword =>
+      'That username and password didn\'t match. Please try again.';
+
+  @override
+  String get loginServerNotAnswering =>
+      'The server isn\'t answering right now. Please try again in a moment.';
+
+  @override
+  String get loginDidNotWork => 'Signing in didn\'t work. Please try again.';
+
+  @override
+  String get quickConnectOffUseForm =>
+      'Quick Connect is turned off. You can sign in below instead.';
+
+  @override
+  String get quickConnectNotWorkingUseForm =>
+      'Quick Connect isn\'t working right now. You can sign in below instead.';
+
+  @override
+  String get startupStillConnecting =>
+      'Still connecting to your server. This can take a moment.';
+
+  @override
+  String get whosWatching => 'Wie kyk?';
+
+  @override
+  String get addUser => 'Voeg gebruiker by';
+
+  @override
+  String get selectServer => 'Kies Bediener';
+
+  @override
+  String appVersionFooter(String version) {
+    return 'Moon TV weergawe $version';
+  }
+
+  @override
+  String get savedServers => 'Gestoorde bedieners';
+
+  @override
+  String get discoveredServers => 'Ontdekte bedieners';
+
+  @override
+  String get noneFound => 'Geen gevind nie';
+
+  @override
+  String get unableToConnectToServer => 'Kan nie aan bediener koppel nie';
+
+  @override
+  String get addServerConnectFailed =>
+      'Couldn\'t connect to that address. Check it and try again.';
+
+  @override
+  String get addServerEncryptedConnectFailed =>
+      'Couldn\'t make an encrypted connection to that address. If the server has no encryption, type http:// in front of the address instead.';
+
+  @override
+  String get serverNotEncrypted => 'Not encrypted';
+
+  @override
+  String get addServer => 'Voeg bediener by';
+
+  @override
+  String get embyConnect => 'Emby Koppel';
+
+  @override
+  String get removeServer => 'Verwyder bediener';
+
+  @override
+  String removeServerConfirmation(String serverName) {
+    return 'Verwyder \"$serverName\" van jou bedieners?';
+  }
+
+  @override
+  String get cancel => 'Kanselleer';
+
+  @override
+  String get remove => 'Verwyder';
+
+  @override
+  String get connectToServer => 'Koppel aan bediener';
+
+  @override
+  String get serverAddress => 'Bedieneradres';
+
+  @override
+  String get serverAddressHint => 'https://jou-bediener.voorbeeld.com';
+
+  @override
+  String get connect => 'Koppel';
+
+  @override
+  String get secureStorageUnavailable => 'Veilige berging nie beskikbaar nie';
+
+  @override
+  String get secureStorageUnavailableMessage =>
+      'Moon TV kon nie toegang tot jou stelselsleutelring kry nie. Aanmelding kan voortgaan, maar veilige tokenberging is dalk onbeskikbaar totdat die sleutelring ontsluit is.';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get settingsAppearanceTheme => 'App Tema';
+
+  @override
+  String get detailScreenStyle => 'Besonderhedeskermstyl';
+
+  @override
+  String get detailScreenStyleSubtitle =>
+      'Klassiek is die oorspronklike gesentreerde Moon TV-uitleg. Modern is \'n responsiewe filmiese uitleg.';
+
+  @override
+  String get detailScreenStyleMoonfin => 'Klassiek';
+
+  @override
+  String get detailScreenStyleModern => 'Modern';
+
+  @override
+  String get expandedTabs => 'Uitgebreide oortjies';
+
+  @override
+  String get expandedTabsSubtitle =>
+      'Wys oortjie-inhoud outomaties terwyl jy deur die oortjies blaai. Skakel af om elke oortjie self oop en toe te maak.';
+
+  @override
+  String get showTechnicalDetails => 'Wys tegniese besonderhede?';
+
+  @override
+  String get showTechnicalDetailsSubtitle =>
+      'Wys kodek-, resolusie- en stroominligting in die baniersamevatting';
+
+  @override
+  String get recommendationSystem => 'Aanbevelingstelsel';
+
+  @override
+  String get recommendationSystemSubtitle =>
+      'Gebruik die Moon TV Recommends-algoritme vir jou plaaslike biblioteek of TMDb se aanlyn ooreenkomsmetrieke. Let wel: aanlyn aanbevelings vereis dat Ontdek opgestel is.';
+
+  @override
+  String get recommendationSystemMoonfin => 'Moon TV Recommends';
+
+  @override
+  String get recommendationSystemTmdb => 'TMDb-ooreenkoms';
+
+  @override
+  String get recommendationsApplyParentalRatingCap =>
+      'Beperk volgens ouderdomsgradering?';
+
+  @override
+  String get recommendationsApplyParentalRatingCapSubtitle =>
+      'Beperk Moon TV Recommends-voorstelle volgens die ouderdomsgradering van die teikenmedia';
+
+  @override
+  String get interfaceStyle => 'Koppelvlakstyl';
+
+  @override
+  String get interfaceStyleSubtitle =>
+      'Outomaties pas by jou toestel aan. Kies Apple of Material om \'n spesifieke voorkoms af te dwing.';
+
+  @override
+  String get interfaceStyleAutomatic => 'Outomaties';
+
+  @override
+  String get interfaceStyleApple => 'Apple';
+
+  @override
+  String get interfaceStyleMaterial => 'Material';
+
+  @override
+  String get interfaceLayout => 'Interface Layout';
+
+  @override
+  String get interfaceLayoutSubtitle =>
+      'Override the detected layout when this device is read wrong. Restart Moon TV for changes to take effect.';
+
+  @override
+  String get interfaceLayoutAutomatic => 'Automatic';
+
+  @override
+  String get interfaceLayoutTv => 'TV';
+
+  @override
+  String get interfaceLayoutDesktop => 'Desktop';
+
+  @override
+  String get interfaceLayoutPhone => 'Phone';
+
+  @override
+  String get glassQuality => 'Glaskwaliteit';
+
+  @override
+  String get oledMode => 'OLED Mode';
+
+  @override
+  String get oledModeSubtitle =>
+      'Deepen blacks and enrich artwork. Best on OLED displays.';
+
+  @override
+  String get oledModeSubtle => 'Subtle';
+
+  @override
+  String get oledModeVivid => 'Vivid';
+
+  @override
+  String get glassQualitySubtitle =>
+      'Outo kies die beste glaseffek vir hierdie toestel. Vol dwing werklike vervaging af; Verminderd gebruik \'n ligte glas wat GPU-krag spaar.';
+
+  @override
+  String get glassQualityAuto => 'Outo';
+
+  @override
+  String get glassQualityFull => 'Vol';
+
+  @override
+  String get glassQualityReduced => 'Verminderd';
+
+  @override
+  String get performanceMode => 'Performance';
+
+  @override
+  String get performanceModeSubtitle =>
+      'Auto measures this device and holds back on the ones short on memory, which keeps fewer images in memory and leaves trailers as still images. Takes full effect on the next launch.';
+
+  @override
+  String get performanceModeAuto => 'Auto';
+
+  @override
+  String get performanceModeStandard => 'Standard';
+
+  @override
+  String get performanceModeReduced => 'Reduced';
+
+  @override
+  String get trailerPreviewHeldBack =>
+      'Off because Performance is set to Reduced for this device';
+
+  @override
+  String get settingsAppearanceThemeSubtitle =>
+      'Skakel tussen Moonfin en Neon Pulse sonder om die toepassing te herbegin';
+
+  @override
+  String get customThemeTitle => 'Pasgemaakte tema';
+
+  @override
+  String get customThemeSubtitle =>
+      'Pasgemaakte temas verander visuele elemente regoor Moon TV. Kies een van hierdie opsies wat by jou styl pas.';
+
+  @override
+  String get keyboardPreferSystemIme => 'Verkies stelselsleutelbord';
+
+  @override
+  String get keyboardPreferSystemImeDescription =>
+      'Gebruik jou toestelinvoermetode by verstek vir teksinvoer';
+
+  @override
+  String get controller => 'Controller';
+
+  @override
+  String get gamepadNavigation => 'Gamepad navigation';
+
+  @override
+  String get gamepadNavigationDescription =>
+      'Let a connected game controller move focus and select items';
+
+  @override
+  String get themeMoonfin => 'Klassiek';
+
+  @override
+  String get themeMoonfinSubtitle => 'Die oorspronklike, skoon verstek.';
+
+  @override
+  String get themeNeonPulse => 'Neon polsslag';
+
+  @override
+  String get themeNeonPulseSubtitle =>
+      'Synthwave-stilering met magenta-gloed, siaan-teks en sterker chroomkontras';
+
+  @override
+  String get themeGlass => 'Glas';
+
+  @override
+  String get themeGlassSubtitle =>
+      'Vloeibare-glas-styl met \'n drywende gradiëntagtergrond, gevroste oppervlakke en \'n Apple-blou aksent';
+
+  @override
+  String get theme8BitHero => '8-bit-held';
+
+  @override
+  String get theme8BitHeroSubtitle =>
+      'Retro pixelkuns-styl met \'n growwe palet, blokkerige rande, harde valskaduwees en \'n pixel-lettertipe';
+
+  @override
+  String get embyConnectSignInSubtitle =>
+      'Meld aan met jou Emby Connect-rekening';
+
+  @override
+  String get emailOrUsername => 'E-pos of Gebruikersnaam';
+
+  @override
+  String get selectAServer => 'Kies \'n bediener';
+
+  @override
+  String get tryAgain => 'Probeer weer';
+
+  @override
+  String get noLinkedServers =>
+      'Geen bedieners gekoppel aan hierdie Emby Connect-rekening nie';
+
+  @override
+  String get invalidEmbyConnectCredentials =>
+      'Ongeldige Emby Connect-eiebewyse';
+
+  @override
+  String get invalidEmbyConnectLogin =>
+      'Ongeldige Emby Connect-gebruikernaam of wagwoord';
+
+  @override
+  String get embyConnectExchangeNotSupported =>
+      'Bediener ondersteun nie Emby Connect-uitruil nie';
+
+  @override
+  String get embyConnectNetworkError =>
+      'Netwerkfout tydens kontak met Emby Connect of die geselekteerde bediener';
+
+  @override
+  String get loadingLinkedServers => 'Laai tans gekoppelde bedieners...';
+
+  @override
+  String get connectingToServerEllipsis => 'Koppel tans aan bediener …';
+
+  @override
+  String get noReachableAddress => 'Geen bereikbare adres verskaf nie';
+
+  @override
+  String get invalidServerExchangeResponse =>
+      'Ongeldige antwoord vanaf bedieneruitruileindpunt';
+
+  @override
+  String unableToConnectTo(String target) {
+    return 'Kan nie aan $target koppel nie';
+  }
+
+  @override
+  String get exitApp => 'Verlaat Moon TV?';
+
+  @override
+  String get exitAppConfirmation => 'Is jy seker jy wil uitgaan?';
+
+  @override
+  String get exitAppAppleTvTitle => 'Leaving Moon TV';
+
+  @override
+  String get exitAppAppleTvMessage =>
+      'Press and hold the Back button on your remote to go to the Apple TV Home Screen.';
+
+  @override
+  String get exit => 'Verlaat';
+
+  @override
+  String get gameMenu => 'Kieslys';
+
+  @override
+  String get gamePaused => 'Gepouseer';
+
+  @override
+  String get gameSaveState => 'Stoor toestand';
+
+  @override
+  String get games => 'Speletjies';
+
+  @override
+  String get gameLoadState => 'Laai toestand';
+
+  @override
+  String get gameFastForward => 'Vinnig vorentoe';
+
+  @override
+  String get gameEmulatorSettings => 'Emulator-instellings';
+
+  @override
+  String get gameNoCoreOptions =>
+      'Hierdie kern het geen verstelbare opsies nie.';
+
+  @override
+  String get gameHoldToOpenMenu => 'Hou in om die kieslys oop te maak';
+
+  @override
+  String get gamePlaybackUnsupported =>
+      'Speletjies word nog nie op hierdie toestel ondersteun nie.';
+
+  @override
+  String get gameSystemNotSupported =>
+      'Moon TV does not play games for this system.';
+
+  @override
+  String get noHomeRowsLoaded => 'Geen tuisrye kon gelaai word nie';
+
+  @override
+  String get noHomeRowsHint =>
+      'Probeer aktiewe huisafdelings verfris of verminder.';
+
+  @override
+  String get retryHomeRows => 'Herprobeer Tuisrye';
+
+  @override
+  String get guide => 'Gids';
+
+  @override
+  String get recordings => 'Opnames';
+
+  @override
+  String get recordingManager => 'Recording Manager';
+
+  @override
+  String get schedule => 'Skedule';
+
+  @override
+  String get noItemsFound => 'Geen items gevind nie';
+
+  @override
+  String get home => 'Tuis';
+
+  @override
+  String get browseAll => 'Blaai deur alles';
+
+  @override
+  String get genres => 'Genres';
+
+  @override
+  String get collectionPlaceholder => 'Versamelingitems sal hier verskyn';
+
+  @override
+  String get browseByLetter => 'Blaai per letter';
+
+  @override
+  String get alphabeticalBrowsePlaceholder =>
+      'Alfabetiese blaai sal hier verskyn';
+
+  @override
+  String get suggestions => 'Voorstelle';
+
+  @override
+  String get suggestionsPlaceholder => 'Voorgestelde items sal hier verskyn';
+
+  @override
+  String get failedToLoadLibraries => 'Kon nie biblioteke laai nie';
+
+  @override
+  String get noLibrariesFound => 'Geen biblioteke gevind nie';
+
+  @override
+  String get library => 'Biblioteek';
+
+  @override
+  String get displaySettings => 'Vertoon instellings';
+
+  @override
+  String get allGenres => 'Alle genres';
+
+  @override
+  String get noGenresFound => 'Geen genres gevind nie';
+
+  @override
+  String failedToLoadFolderError(String error) {
+    return 'Kon nie vouer laai nie: $error';
+  }
+
+  @override
+  String get thisFolderIsEmpty => 'Hierdie vouer is leeg';
+
+  @override
+  String itemCountLabel(int count) {
+    return '$count items';
+  }
+
+  @override
+  String get failedToLoadFavorites => 'Kon nie gunstelinge laai nie';
+
+  @override
+  String get retry => 'Probeer weer';
+
+  @override
+  String get noFavoritesYet => 'Nog geen gunstelinge nie';
+
+  @override
+  String get favorites => 'Gunstelinge';
+
+  @override
+  String totalCountItems(int count) {
+    return '$count Items';
+  }
+
+  @override
+  String get continuing => 'Gaan voort';
+
+  @override
+  String get ended => 'Geëindig';
+
+  @override
+  String get sortAndFilter => 'Sorteer & Filter';
+
+  @override
+  String get sortBy => 'Sorteer volgens';
+
+  @override
+  String get display => 'Vertoon';
+
+  @override
+  String get small => 'Klein';
+
+  @override
+  String get medium => 'Medium';
+
+  @override
+  String get large => 'Groot';
+
+  @override
+  String get scrollDirection => 'Scroll Direction';
+
+  @override
+  String get scrollDirectionVertical => 'Vertical';
+
+  @override
+  String get scrollDirectionHorizontal => 'Horizontal';
+
+  @override
+  String libraryGenresTitle(String name) {
+    return '$name — Genres';
+  }
+
+  @override
+  String get views => 'Uitsigte';
+
+  @override
+  String get albums => 'Albums';
+
+  @override
+  String get albumArtists => 'Album Kunstenaars';
+
+  @override
+  String get artists => 'Kunstenaars';
+
+  @override
+  String get bookmarks => 'Boekmerke';
+
+  @override
+  String get noSavedBookmarks =>
+      'Nog geen gestoorde boekmerke vir hierdie titel nie.';
+
+  @override
+  String get openBook => 'Maak Boek oop';
+
+  @override
+  String get chapter => 'Hoofstuk';
+
+  @override
+  String get page => 'Bladsy';
+
+  @override
+  String get bookmark => 'Boekmerk';
+
+  @override
+  String get justNow => 'Netnou';
+
+  @override
+  String minutesAgo(int count) {
+    return '${count}m gelede';
+  }
+
+  @override
+  String hoursAgo(int count) {
+    return '${count}h gelede';
+  }
+
+  @override
+  String daysAgo(int count) {
+    return '${count}d gelede';
+  }
+
+  @override
+  String get discoverySubjects => 'Ontdekkingsonderwerpe';
+
+  @override
+  String get pickDiscoverySubjects =>
+      'Kies watter onderwerpstrome om in Ontdek te wys.';
+
+  @override
+  String get apply => 'Pas toe';
+
+  @override
+  String get openLink => 'Maak skakel oop';
+
+  @override
+  String get scanWithYourPhone => 'Skandeer met jou foon';
+
+  @override
+  String get audiobookGenres => 'Oudioboek genres';
+
+  @override
+  String get pickAudiobookGenres =>
+      'Kies watter genres om in Oudioboek Ontdek te wys.';
+
+  @override
+  String get discoverAudiobooks => 'Ontdek oudioboeke';
+
+  @override
+  String get librivoxDescription =>
+      'Gewilde publieke domein titels van LibriVox.';
+
+  @override
+  String titlesCount(int count) {
+    return '$count titels';
+  }
+
+  @override
+  String get scrollLeft => 'Blaai links';
+
+  @override
+  String get scrollRight => 'Blaai regs';
+
+  @override
+  String get scrollToTop => 'Scroll to top';
+
+  @override
+  String get couldNotLoadGenre =>
+      'Kon nie hierdie genre op die oomblik laai nie.';
+
+  @override
+  String get continueReading => 'Lees verder';
+
+  @override
+  String get savedHighlights => 'Gestoorde hoogtepunte';
+
+  @override
+  String get continueListening => 'Hou aan luister';
+
+  @override
+  String get listen => 'Luister';
+
+  @override
+  String get resume => 'Hervat';
+
+  @override
+  String get failedToLoadLibrary => 'Kon nie biblioteek laai nie';
+
+  @override
+  String get popularNow => 'Gewild Nou';
+
+  @override
+  String get savedForLater => 'Gestoor vir later';
+
+  @override
+  String get topListens => 'Top luister';
+
+  @override
+  String get unreadDiscoveries => 'Ongeleesde ontdekkings';
+
+  @override
+  String get pickUpAgain => 'Tel weer op';
+
+  @override
+  String get bookHighlightsDescription =>
+      'Jou boeke met hoogtepunte, gunstelinge of leesvordering.';
+
+  @override
+  String get handPickedFromLibrary => 'Met die hand gekies uit jou biblioteek.';
+
+  @override
+  String get handPickedFromListeningQueue =>
+      'Met die hand gekies uit jou luisterry.';
+
+  @override
+  String get booksWithHighlights =>
+      'Boeke met hoogtepunte, gunstelinge of leesvordering.';
+
+  @override
+  String get jumpBackNarration =>
+      'Spring terug in vertelling sonder om na jou plek te soek.';
+
+  @override
+  String get unreadBooksReady =>
+      'Ongeleesde boeke gereed vir die volgende stil uur.';
+
+  @override
+  String get quickAccessFavorites =>
+      'Vinnige toegang tot die boeke waarna jy telkens terugkom.';
+
+  @override
+  String get searchAudiobooks => 'Soek oudioboeke';
+
+  @override
+  String get searchYourLibrary => 'Soek jou biblioteek';
+
+  @override
+  String get pickUpStory => 'Tel die storie op waar jy opgehou het';
+
+  @override
+  String get savedPlacesChapters =>
+      'Jou gestoorde plekke en onvoltooide hoofstukke';
+
+  @override
+  String authorsCount(int count) {
+    return '$count skrywers';
+  }
+
+  @override
+  String genresCount(int count) {
+    return '$count genres';
+  }
+
+  @override
+  String percentCompleted(int percent) {
+    return '$percent% voltooi';
+  }
+
+  @override
+  String get readyWhenYouAre => 'Klaar wanneer jy is';
+
+  @override
+  String get details => 'Besonderhede';
+
+  @override
+  String get listeningRoom => 'Luisterkamer';
+
+  @override
+  String get bookmarksAndProgress => 'Boekmerke en vordering';
+
+  @override
+  String titlesArrangedForBrowsing(int count) {
+    return '$count titels gereël vir lees-eerste blaai.';
+  }
+
+  @override
+  String get titles => 'Titels';
+
+  @override
+  String get allTitles => 'Alle titels';
+
+  @override
+  String get authors => 'Skrywers';
+
+  @override
+  String get browseByAuthor => 'Blaai deur Skrywer';
+
+  @override
+  String get browseByGenre => 'Blaai deur Genre';
+
+  @override
+  String get discover => 'Ontdek';
+
+  @override
+  String get trendingTitlesOpenLibrary =>
+      'Gewilde titels volgens onderwerp vanaf Open Library.';
+
+  @override
+  String get noBookmarkedItems => 'Nog geen geboekmerkte items nie';
+
+  @override
+  String get nothingMatchesSection =>
+      'Niks pas nog by hierdie afdeling nie. Probeer \'n ander oortjie of kom terug nadat die biblioteeksinkronisering voltooi is.';
+
+  @override
+  String noLabelFound(String label) {
+    return 'Geen $label gevind nie';
+  }
+
+  @override
+  String get folder => 'Vouer';
+
+  @override
+  String get filters => 'Filters';
+
+  @override
+  String get readingStatus => 'Leesstatus';
+
+  @override
+  String get playedStatus => 'Gespeel Status';
+
+  @override
+  String get readStatus => 'Lees';
+
+  @override
+  String get watched => 'Gekyk';
+
+  @override
+  String get unwatched => 'Ongekyk';
+
+  @override
+  String get seriesStatus => 'Reeks Status';
+
+  @override
+  String get allLibraries => 'Alle biblioteke';
+
+  @override
+  String get books => 'Boeke';
+
+  @override
+  String get latestBooks => 'Nuutste boeke';
+
+  @override
+  String get latestAudiobooks => 'Nuutste oudioboeke';
+
+  @override
+  String bookSeriesItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count boeke',
+      one: '1 boek',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get bookFormatBook => 'Boek';
+
+  @override
+  String get bookFormatAudiobook => 'Oudioboek';
+
+  @override
+  String bookPercentRead(int percent) {
+    return '$percent% gelees';
+  }
+
+  @override
+  String bookTimeLeft(String time) {
+    return '$time oor';
+  }
+
+  @override
+  String get bookHeroRead => 'Lees';
+
+  @override
+  String get bookHeroListen => 'Luister';
+
+  @override
+  String get author => 'Skrywer';
+
+  @override
+  String get unknownAuthor => 'Onbekende skrywer';
+
+  @override
+  String get uncategorized => 'Ongekategoriseer';
+
+  @override
+  String get overview => 'Oorsig';
+
+  @override
+  String get noLibrivoxDescription =>
+      'Geen beskrywing verskaf deur LibriVox vir hierdie titel nog nie.';
+
+  @override
+  String get readers => 'Lesers';
+
+  @override
+  String get openLinks => 'Maak skakels oop';
+
+  @override
+  String get librivoxPage => 'LibriVox-bladsy';
+
+  @override
+  String get internetArchive => 'Internet Argief';
+
+  @override
+  String get rssFeed => 'RSS-stroom';
+
+  @override
+  String get downloadZip => 'Laai Zip af';
+
+  @override
+  String sectionCountLabel(int count) {
+    return '$count afdelings';
+  }
+
+  @override
+  String get noOpenLibraryOverview =>
+      'Geen oorsig beskikbaar vanaf Open Library vir hierdie titel nog nie.';
+
+  @override
+  String get subjects => 'Vakke';
+
+  @override
+  String get all => 'Almal';
+
+  @override
+  String booksCount(int count) {
+    return '$count boeke';
+  }
+
+  @override
+  String get couldNotLoadSubject =>
+      'Kon nie hierdie onderwerp op die oomblik laai nie.';
+
+  @override
+  String get audiobookDetails => 'Oudioboekbesonderhede';
+
+  @override
+  String authorsCountTitle(int count) {
+    return '$count Skrywers';
+  }
+
+  @override
+  String audiobookCountLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count oudioboeke',
+      one: '1 oudioboek',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trackList => 'Snitlys';
+
+  @override
+  String get itemListPlaceholder => 'Itemlys sal hier verskyn';
+
+  @override
+  String get itemDetailCouldNotLoad =>
+      'This page couldn\'t be loaded from the server. Try again in a moment.';
+
+  @override
+  String get delete => 'Skrap';
+
+  @override
+  String get save => 'Stoor';
+
+  @override
+  String get moreLikeThis => 'Meer soos hierdie';
+
+  @override
+  String get castAndCrew => 'Rolverdeling en span';
+
+  @override
+  String get collection => 'Versameling';
+
+  @override
+  String get episodes => 'Episodes';
+
+  @override
+  String get seasons => 'Seisoene';
+
+  @override
+  String get chapters => 'Hoofstukke';
+
+  @override
+  String get features => 'Kenmerke';
+
+  @override
+  String get movies => 'Flieks';
+
+  @override
+  String get musicVideos => 'Musiekvideo\'s';
+
+  @override
+  String get series => 'Reekse';
+
+  @override
+  String get other => 'Ander';
+
+  @override
+  String get discography => 'Diskografie';
+
+  @override
+  String get similarArtists => 'Soortgelyke kunstenaars';
+
+  @override
+  String get tableOfContents => 'Inhoudsopgawe';
+
+  @override
+  String get tracklist => 'Snitlys';
+
+  @override
+  String discNumber(int number) {
+    return 'Skyf $number';
+  }
+
+  @override
+  String get biography => 'Biografie';
+
+  @override
+  String get authorDetails => 'Skrywer besonderhede';
+
+  @override
+  String get noOverviewAvailable =>
+      'Nog geen oorsig beskikbaar vir hierdie titel nie.';
+
+  @override
+  String get noBiographyAvailable =>
+      'Geen biografie beskikbaar vir hierdie skrywer nie.';
+
+  @override
+  String get noBooksFound => 'Geen boeke vir hierdie skrywer gevind nie.';
+
+  @override
+  String get unableToLoadAuthorDetails =>
+      'Kan nie nou outeurbesonderhede laai nie.';
+
+  @override
+  String firstPublished(int year) {
+    return 'Eerste gepubliseer $year';
+  }
+
+  @override
+  String published(int year) {
+    return 'Gepubliseer $year';
+  }
+
+  @override
+  String get publicationDateUnknown => 'Publikasiedatum onbekend';
+
+  @override
+  String seasonCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Seisoene',
+      one: '1 Seisoen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String endsAt(String time) {
+    return 'Eindig by $time';
+  }
+
+  @override
+  String firstAired(String date) {
+    return 'First aired $date';
+  }
+
+  @override
+  String get items => 'Items';
+
+  @override
+  String get extras => 'Ekstras';
+
+  @override
+  String get behindTheScenes => 'Agter die skerms';
+
+  @override
+  String get deletedScenes => 'Geskrapte tonele';
+
+  @override
+  String get featurettes => 'Featurettes';
+
+  @override
+  String get interviews => 'Onderhoude';
+
+  @override
+  String get scenes => 'Tonele';
+
+  @override
+  String get shorts => 'Kortfilms';
+
+  @override
+  String timeRemaining(String time) {
+    return '$time oor';
+  }
+
+  @override
+  String endsIn(String time) {
+    return 'Eindig oor $time';
+  }
+
+  @override
+  String get view => 'Uitsig';
+
+  @override
+  String get resumeReading => 'Hervat lees';
+
+  @override
+  String get read => 'Lees';
+
+  @override
+  String resumeFrom(String position) {
+    return 'Hervat vanaf $position';
+  }
+
+  @override
+  String get startOver => 'Begin oor';
+
+  @override
+  String get restart => 'Herbegin';
+
+  @override
+  String get readOffline => 'Lees Vanlyn';
+
+  @override
+  String get playOffline => 'Speel vanlyn';
+
+  @override
+  String get audio => 'Oudio';
+
+  @override
+  String get subtitles => 'Onderskrifte';
+
+  @override
+  String get version => 'Weergawe';
+
+  @override
+  String get cast => 'Cast';
+
+  @override
+  String get castMembers => 'Cast';
+
+  @override
+  String get trailer => 'Lokprent';
+
+  @override
+  String get finished => 'Klaar';
+
+  @override
+  String get unread => 'Ongelees';
+
+  @override
+  String get favorited => 'Gunsteling';
+
+  @override
+  String get favorite => 'Gunsteling';
+
+  @override
+  String get playlist => 'Snitlys';
+
+  @override
+  String get downloaded => 'Afgelaai';
+
+  @override
+  String get finalizingDownload => 'Finalizing…';
+
+  @override
+  String get queuedDownload => 'Queued';
+
+  @override
+  String get downloadAll => 'Laai Alles af';
+
+  @override
+  String get download => 'Laai af';
+
+  @override
+  String get deleteDownloaded => 'Vee afgelaai uit';
+
+  @override
+  String get goToSeries => 'Gaan na Reeks';
+
+  @override
+  String get editMetadata => 'Wysig metadata';
+
+  @override
+  String get less => 'Minder';
+
+  @override
+  String get more => 'Meer';
+
+  @override
+  String get deleteItem => 'Vee Item uit';
+
+  @override
+  String get deletePlaylist => 'Vee snitlys uit';
+
+  @override
+  String get deletePlaylistMessage =>
+      'Vee hierdie snitlys van die bediener uit?';
+
+  @override
+  String get deleteItemMessage => 'Vee hierdie item van die bediener af?';
+
+  @override
+  String get failedToDeletePlaylist => 'Kon nie snitlys uitvee nie';
+
+  @override
+  String get failedToDeleteItem => 'Kon nie item uitvee nie';
+
+  @override
+  String failedToDeleteItemWithError(String error) {
+    return 'Deletion operation failed with the following error: $error';
+  }
+
+  @override
+  String get renamePlaylist => 'Hernoem snitlys';
+
+  @override
+  String get playlistName => 'Snitlys naam';
+
+  @override
+  String get deleteDownloadedAlbum => 'Vee afgelaaide album uit';
+
+  @override
+  String deleteDownloadedTracksMessage(String title) {
+    return 'Vee afgelaaide snitte vir \"$title\" uit?';
+  }
+
+  @override
+  String get downloadedTracksDeleted => 'Afgelaaide snitte is uitgevee';
+
+  @override
+  String get downloadedTracksDeleteFailed =>
+      'Sommige afgelaaide snitte kon nie uitgevee word nie';
+
+  @override
+  String get noTracksLoaded => 'Geen snitte gelaai nie';
+
+  @override
+  String noItemsLoaded(String itemLabel) {
+    return 'Geen $itemLabel gelaai nie';
+  }
+
+  @override
+  String downloadingTitle(String title, int count) {
+    return 'Laai tans $title ($count items af) af...';
+  }
+
+  @override
+  String deleteConfirmMessage(String name) {
+    return 'Is jy seker jy wil \"$name\" van die bediener verwyder? Hierdie handeling kan nie ontdoen word nie.';
+  }
+
+  @override
+  String get itemDeleted => 'Item is uitgevee';
+
+  @override
+  String get noPlayableTrailerFound => 'Geen speelbare lokprent gevind nie.';
+
+  @override
+  String unsupportedBookFormat(String extension) {
+    return 'Ongesteunde boekformaat: .$extension';
+  }
+
+  @override
+  String get audioTrack => 'Oudiosnit';
+
+  @override
+  String get subtitleTrack => 'Ondertitelsnit';
+
+  @override
+  String get none => 'Geen';
+
+  @override
+  String get downloadSubtitlesLabel => 'Laai onderskrifte af...';
+
+  @override
+  String get searchOpenSubtitlesPlugin => 'Soek met die OpenSubtitles-inprop';
+
+  @override
+  String get downloadSubtitles => 'Laai onderskrifte af';
+
+  @override
+  String get searchingSubtitles => 'Searching for subtitles…';
+
+  @override
+  String get downloadingSubtitle => 'Downloading subtitle…';
+
+  @override
+  String get selectedSubtitleInvalid =>
+      'Die geselekteerde onderskrif is ongeldig.';
+
+  @override
+  String subtitleDownloadedSelected(String name) {
+    return 'Ondertitel afgelaai en gekies: $name';
+  }
+
+  @override
+  String get subtitleDownloadedPending =>
+      'Onderskrif afgelaai. Dit kan \'n oomblik neem om te verskyn terwyl Jellyfin die item verfris.';
+
+  @override
+  String noRemoteSubtitlesFound(String language) {
+    return 'Geen afgeleë onderskrifte gevind vir $language nie.';
+  }
+
+  @override
+  String get selectVersion => 'Kies Weergawe';
+
+  @override
+  String versionNumber(int number) {
+    return 'Weergawe $number';
+  }
+
+  @override
+  String get downloadAllQuality => 'Laai alles af - kwaliteit';
+
+  @override
+  String get downloadQuality => 'Aflaai Kwaliteit';
+
+  @override
+  String get originalFileNoReencoding =>
+      'Oorspronklike lêer, geen herkodering nie';
+
+  @override
+  String get originalFilesNoReencoding =>
+      'Oorspronklike lêers, geen herkodering nie';
+
+  @override
+  String get noEpisodesLoaded => 'Geen episodes gelaai nie';
+
+  @override
+  String downloadingItem(String name, String quality) {
+    return 'Laai tans $name af ($quality)...';
+  }
+
+  @override
+  String get deleteDownloadedFiles => 'Vee afgelaaide lêers uit';
+
+  @override
+  String deleteLocalFilesMessage(String typeLabel) {
+    return 'Vee plaaslike lêers vir $typeLabel uit?\n\nDit sal stoorplek vrystel. Jy kan later weer aflaai.';
+  }
+
+  @override
+  String get downloadedFilesDeleted => 'Afgelaaide lêers is uitgevee';
+
+  @override
+  String get failedToDeleteFiles => 'Kon nie lêers uitvee nie';
+
+  @override
+  String get deleteFiles => 'Vee lêers uit';
+
+  @override
+  String get director => 'DIREKTEUR';
+
+  @override
+  String get starring => 'STARRING';
+
+  @override
+  String get directors => 'REGISSEURS';
+
+  @override
+  String get writer => 'SKRYWER';
+
+  @override
+  String get writers => 'SKRYWERS';
+
+  @override
+  String get studio => 'STUDIO';
+
+  @override
+  String studioMoreCount(int count) {
+    return '+$count meer';
+  }
+
+  @override
+  String totalEpisodes(int count) {
+    return '$count Episodes';
+  }
+
+  @override
+  String episodeProgress(int watched, int total) {
+    return '$watched / $total';
+  }
+
+  @override
+  String episodeLabel(int number) {
+    return 'Episode $number';
+  }
+
+  @override
+  String chapterNumber(int number) {
+    return 'Hoofstuk $number';
+  }
+
+  @override
+  String trackCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count snitte',
+      one: '1 snit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String chapterCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hoofstukke',
+      one: '1 hoofstuk',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String born(String date) {
+    return 'Gebore $date';
+  }
+
+  @override
+  String died(String date) {
+    return 'Oorlede $date';
+  }
+
+  @override
+  String age(int age) {
+    return 'Ouderdom $age';
+  }
+
+  @override
+  String get showLess => 'Wys minder';
+
+  @override
+  String get readMore => 'Lees meer';
+
+  @override
+  String get shuffle => 'Skommel';
+
+  @override
+  String get shuffleAll => 'Shuffle All';
+
+  @override
+  String get shuffleAllMusic => 'Skommel alle musiek';
+
+  @override
+  String get carSignInPrompt => 'Meld op jou foon by Moon TV aan';
+
+  @override
+  String get carServerUnreachable => 'Kan nie jou bediener bereik nie';
+
+  @override
+  String downloadsCount(int count) {
+    return '$count aflaaie';
+  }
+
+  @override
+  String get perfectMatch => 'Perfekte pasmaat';
+
+  @override
+  String get aiTranslated => 'AI Translated';
+
+  @override
+  String get machineTranslated => 'Machine Translated';
+
+  @override
+  String get hearingImpaired => 'SDH';
+
+  @override
+  String framerateFps(String rate) {
+    return '$rate fps';
+  }
+
+  @override
+  String channelsCount(int count) {
+    return '${count}ch';
+  }
+
+  @override
+  String get mono => 'Mono';
+
+  @override
+  String get stereo => 'Stereo';
+
+  @override
+  String remoteSubtitlePermissionError(String action) {
+    return 'Afgeleë onderskrif $action vereis die Jellyfin onderskrifbestuurtoestemming vir hierdie gebruiker.';
+  }
+
+  @override
+  String remoteSubtitleNotFoundError(String action) {
+    return 'Onderskrifte \"$action\" het misluk: hierdie titel is nie gevind nie.';
+  }
+
+  @override
+  String remoteSubtitleDetailError(String action, String detail) {
+    return 'Afgeleë onderskrif $action het misluk: $detail';
+  }
+
+  @override
+  String remoteSubtitleHttpError(String action, int status) {
+    return 'Onderskrifte \"$action\" het nou nie gewerk nie. Probeer oor \'n oomblik weer.';
+  }
+
+  @override
+  String remoteSubtitleGenericError(String action) {
+    return 'Kon nie $action afgeleë onderskrifte gebruik nie.';
+  }
+
+  @override
+  String deleteSeriesFiles(String name) {
+    return 'alle afgelaaide episodes vir \"$name\"';
+  }
+
+  @override
+  String get deleteSeasonFiles => 'alle afgelaaide episodes in hierdie seisoen';
+
+  @override
+  String get stillWatching => 'Kyk nog steeds?';
+
+  @override
+  String get unableToLoadTrailerStream => 'Kan nie sleepwastroom laai nie.';
+
+  @override
+  String get trailerTimedOut => 'Sleepwa het uitgetel tydens laai.';
+
+  @override
+  String get playbackFailedForTrailer =>
+      'Terugspeel het vir hierdie lokprent misluk.';
+
+  @override
+  String photoCountOf(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get castingUnavailableOffline =>
+      'Uitsaai is nie beskikbaar tydens vanlyn terugspeel nie.';
+
+  @override
+  String castActionFailed(String label, String error) {
+    return '$label aksie het misluk: $error';
+  }
+
+  @override
+  String failedToSetCastVolume(String error) {
+    return 'Kon nie rolverdelingsvolume stel nie: $error';
+  }
+
+  @override
+  String castControlsTitle(String label) {
+    return '$label Kontroles';
+  }
+
+  @override
+  String get deviceVolume => 'Toestelvolume';
+
+  @override
+  String get unavailable => 'Onbeskikbaar';
+
+  @override
+  String get syncPosition => 'Sinkroniseer posisie';
+
+  @override
+  String stopCast(String label) {
+    return 'Stop $label';
+  }
+
+  @override
+  String get queueIsEmpty => 'Die tou is leeg';
+
+  @override
+  String trackNumber(int number) {
+    return 'Volg $number';
+  }
+
+  @override
+  String get remotePlayback => 'Afstandweergawe';
+
+  @override
+  String get castingToGoogleCast => 'Saai tans uit na Google Cast';
+
+  @override
+  String get castingViaAirPlay => 'Uitsaai via AirPlay';
+
+  @override
+  String get castingViaDlna => 'Uitsaai via DLNA';
+
+  @override
+  String secondsCount(int seconds) {
+    return '$seconds sekondes';
+  }
+
+  @override
+  String get longPressToUnlock => 'Druk lank om te ontsluit';
+
+  @override
+  String get off => 'Af';
+
+  @override
+  String streamTypeFallback(String streamType, int number) {
+    return '$streamType $number';
+  }
+
+  @override
+  String get auto => 'Outo';
+
+  @override
+  String bitrateValueMbps(int mbps) {
+    return '$mbps Mbps';
+  }
+
+  @override
+  String get bitrateOverride => 'Bitrate ignoreer';
+
+  @override
+  String get audioDelay => 'Oudio Vertraging';
+
+  @override
+  String delayMinusMs(int value) {
+    return '-${value}ms';
+  }
+
+  @override
+  String delayPlusMs(int value) {
+    return '+${value}ms';
+  }
+
+  @override
+  String get subtitleDelay => 'Subtitel vertraging';
+
+  @override
+  String get reset => 'Herstel';
+
+  @override
+  String get playbackInformation => 'Afspeel inligting';
+
+  @override
+  String get showMpvStats => 'Show mpv Statistics (Shift+I)';
+
+  @override
+  String get hideMpvStats => 'Hide mpv Statistics (Shift+I)';
+
+  @override
+  String get playback => 'Afspeel';
+
+  @override
+  String get playMethod => 'Speel metode';
+
+  @override
+  String get directPlay => 'Direkte speel';
+
+  @override
+  String get transcoding => 'Transkodering';
+
+  @override
+  String get transcodeReasons => 'Transkodeerredes';
+
+  @override
+  String get player => 'Speler';
+
+  @override
+  String get container => 'Houer';
+
+  @override
+  String get bitrate => 'Bitsnelheid';
+
+  @override
+  String get video => 'Video';
+
+  @override
+  String get resolution => 'Resolusie';
+
+  @override
+  String get hdr => 'HDR';
+
+  @override
+  String get hdrOutput => 'HDR output';
+
+  @override
+  String hdrOutputActive(String format) {
+    return 'Active: $format';
+  }
+
+  @override
+  String get hdrOutputActiveTonemapped =>
+      'Active, tone-mapped to SDR for this display';
+
+  @override
+  String get hdrOutputDisplayNotHdr =>
+      'Inactive: the display is not in HDR mode';
+
+  @override
+  String get hdrOutputContentSdr => 'Inactive: this is SDR';
+
+  @override
+  String get hdrOutputDisabled => 'Inactive: turned off in Settings';
+
+  @override
+  String get hdrOutputFailed =>
+      'Inactive: it could not start, so the standard picture is used';
+
+  @override
+  String get nativeHdrOutput => 'Native HDR output';
+
+  @override
+  String get nativeHdrOutputDescription =>
+      'Sends HDR video to the display untouched instead of converting it to SDR. Used only when the display is already in HDR mode and the title is HDR.';
+
+  @override
+  String get codec => 'Kodek';
+
+  @override
+  String get videoBitrate => 'Video bitrate';
+
+  @override
+  String get track => 'Snit';
+
+  @override
+  String get channels => 'Kanale';
+
+  @override
+  String get audioBitrate => 'Oudio-bitsnelheid';
+
+  @override
+  String get sampleRate => 'Monsterkoers';
+
+  @override
+  String get format => 'Formaat';
+
+  @override
+  String get type => 'Tik';
+
+  @override
+  String get external => 'Ekstern';
+
+  @override
+  String get embedded => 'Ingebed';
+
+  @override
+  String get soundtrackUnnamed => 'Soundtrack';
+
+  @override
+  String get subtitlesUnnamed => 'Subtitles';
+
+  @override
+  String get subtitlesLanguageUnknown => 'Unknown language';
+
+  @override
+  String get subtitleLanguages => 'Subtitle languages';
+
+  @override
+  String get subtitleLanguagesDescription =>
+      'Subtitle menus list only these languages. Subtitles in an unknown language are always listed.';
+
+  @override
+  String get subtitleLanguagesShowAll => 'Show all languages';
+
+  @override
+  String get subtitleLanguagesShowAllSubtitle =>
+      'List every subtitle a video has';
+
+  @override
+  String get subtitleLanguagesAll => 'All languages';
+
+  @override
+  String subtitleLanguagesSummaryMore(String names, int count) {
+    return '$names and $count more';
+  }
+
+  @override
+  String get subtitleLanguagesAlwaysShown =>
+      'Your default or fallback subtitle language';
+
+  @override
+  String subtitlesLanguageUnknownNamed(String title) {
+    return '$title, unknown language';
+  }
+
+  @override
+  String get trackCommentary => 'commentary';
+
+  @override
+  String get trackDescribesThePicture => 'describes the picture';
+
+  @override
+  String get trackWithSoundsDescribed => 'with sounds described';
+
+  @override
+  String get trackForOtherLanguages => 'for other languages';
+
+  @override
+  String trackChoiceNumbered(String label, int number) {
+    return '$label ($number)';
+  }
+
+  @override
+  String castSessionError(String protocol) {
+    return '$protocol sessiefout';
+  }
+
+  @override
+  String failedToLoadBookDetails(String error) {
+    return 'Kon nie boekbesonderhede laai nie: $error';
+  }
+
+  @override
+  String get epubUnavailableOnPlatform =>
+      'EPUB-weergawe inprogram is nog nie op hierdie platform beskikbaar nie.';
+
+  @override
+  String formatCannotRenderInApp(String extension) {
+    return 'Hierdie formaat (.$extension) kan nog nie in die toepassing gelewer word nie.';
+  }
+
+  @override
+  String get embeddedRenderingUnavailable =>
+      'Ingeboude dokumentweergawe is nie op hierdie platform beskikbaar nie.';
+
+  @override
+  String get couldNotOpenExternalViewer =>
+      'Kon nie eksterne kyker oopmaak nie.';
+
+  @override
+  String failedToOpenInAppReader(String error) {
+    return 'Kon nie inprogram-leser oopmaak nie: $error';
+  }
+
+  @override
+  String bookmarkAlreadySaved(String label) {
+    return 'Boekmerk is reeds gestoor by $label.';
+  }
+
+  @override
+  String bookmarkAdded(String label) {
+    return 'Boekmerk bygevoeg: $label';
+  }
+
+  @override
+  String get noBookmarksYet =>
+      'Nog geen boekmerke nie.\nTik die boekmerkikoon terwyl jy lees om jou posisie te stoor.';
+
+  @override
+  String get noTableOfContentsAvailable => 'Geen inhoudsopgawe beskikbaar nie';
+
+  @override
+  String pageLabel(int number) {
+    return 'Bladsy $number';
+  }
+
+  @override
+  String get position => 'Posisie';
+
+  @override
+  String get bookReader => 'Boekleser';
+
+  @override
+  String formatExtension(String extension) {
+    return 'Formaat: .$extension';
+  }
+
+  @override
+  String percentRead(String percent) {
+    return '$percent% gelees';
+  }
+
+  @override
+  String get updating => 'Dateer tans op …';
+
+  @override
+  String get markUnread => 'Merk ongelees';
+
+  @override
+  String get markAsRead => 'Merk as gelees';
+
+  @override
+  String get reloadReader => 'Herlaai leser';
+
+  @override
+  String get noPagesFound => 'Geen bladsye gevind nie.';
+
+  @override
+  String get failedToDecodePageImage => 'Kon nie bladsyprent dekodeer nie.';
+
+  @override
+  String resetZoom(String zoom) {
+    return 'Stel zoom terug (${zoom}x)';
+  }
+
+  @override
+  String get singlePage => 'Enkel bladsy';
+
+  @override
+  String get twoPageSpread => 'Twee-bladsy verspreiding';
+
+  @override
+  String get addBookmark => 'Voeg boekmerk by';
+
+  @override
+  String get bookmarksEllipsis => 'Boekmerke...';
+
+  @override
+  String get markedAsRead => 'Gemerk as gelees';
+
+  @override
+  String get markedAsUnread => 'Gemerk as ongelees';
+
+  @override
+  String failedToUpdateReadState(String error) {
+    return 'Kon nie leesstatus opdateer nie: $error';
+  }
+
+  @override
+  String get themeSystem => 'Tema: Stelsel';
+
+  @override
+  String get themeLight => 'Tema: Lig';
+
+  @override
+  String get themeDark => 'Tema: Donker';
+
+  @override
+  String get themeSepia => 'Tema: Sepia';
+
+  @override
+  String get invertColorsFixedLayout => 'Keer kleure om (vaste uitleg)';
+
+  @override
+  String get invertColorsPdf => 'Keer kleure om (PDF)';
+
+  @override
+  String get preparingInAppReader => 'Berei tans inprogram-leser voor...';
+
+  @override
+  String get pdfDataNotAvailable => 'PDF-data nie beskikbaar nie.';
+
+  @override
+  String get readerFallbackModeActive => 'Leser-terugvalmodus aktief';
+
+  @override
+  String platformCannotHostDocumentEngine(String extension) {
+    return 'Hierdie platform kan nie die ingebedde dokumentenjin vir $extension-lêers huisves nie.';
+  }
+
+  @override
+  String get reloadReaderPlatformHint =>
+      'Gebruik Reload Reader nadat jy na \'n ondersteunde platformteiken oorgeskakel het (Android, iOS, macOS).';
+
+  @override
+  String get openExternally => 'Maak ekstern oop';
+
+  @override
+  String get noEpubChaptersFound => 'Geen EPUB-hoofstukke gevind nie.';
+
+  @override
+  String get readerNotReady => 'Leser nie gereed nie.';
+
+  @override
+  String get seriesRecordings => 'Reeks opnames';
+
+  @override
+  String get now => 'Nou';
+
+  @override
+  String get sports => 'Sport';
+
+  @override
+  String get news => 'Nuus';
+
+  @override
+  String get kids => 'Kinders';
+
+  @override
+  String get premiere => 'Première';
+
+  @override
+  String get guideTimeline => 'Gids Tydlyn';
+
+  @override
+  String failedToLoadGuide(String error) {
+    return 'Kon nie gids laai nie: $error';
+  }
+
+  @override
+  String get guideCouldNotLoad =>
+      'The guide couldn\'t be loaded. Try again in a moment.';
+
+  @override
+  String channelNotComingThrough(String channel) {
+    return '$channel isn\'t coming through right now.';
+  }
+
+  @override
+  String channelNoSignal(String number) {
+    return 'Channel $number has no signal right now.';
+  }
+
+  @override
+  String get channelNotComingThroughRetryHint =>
+      'Press Select to try again, or Guide to pick another channel.';
+
+  @override
+  String get channelNotComingThroughGuideHint =>
+      'Pick another channel, or press Menu to go back and try again.';
+
+  @override
+  String channelTuning(String channel) {
+    return 'Tuning $channel…';
+  }
+
+  @override
+  String get channelTuningHint => 'This takes a moment on a big picture.';
+
+  @override
+  String get calmTuning => 'Your calm is on its way.';
+
+  @override
+  String get calmTuningHint => 'It will not be hurried.';
+
+  @override
+  String get failureSignalLostHeadline => 'Signal lost.';
+
+  @override
+  String get failureSignalLostDetail => 'Check the antenna.';
+
+  @override
+  String get failureStalledHeadline => 'The picture stopped.';
+
+  @override
+  String get failureStalledDetail => 'Trying to get it back.';
+
+  @override
+  String get failureServerLostHeadline =>
+      'Lost the connection to the TV server.';
+
+  @override
+  String get failureServerLostDetail => 'Reconnecting…';
+
+  @override
+  String get failureServerLostWaitingDetail =>
+      'The TV server isn\'t answering yet. Still trying.';
+
+  @override
+  String get failureTryAgainButton => 'Try again';
+
+  @override
+  String get failureInternetChannelDownHeadline =>
+      'This internet channel isn\'t answering.';
+
+  @override
+  String get failureChannelDownHeadline =>
+      'This channel isn\'t coming through.';
+
+  @override
+  String get failureChannelDownDetail =>
+      'Everything else is working. Trying again.';
+
+  @override
+  String get failureDataLimitHeadline => 'Data limit reached.';
+
+  @override
+  String failureDataLimitDetail(String date) {
+    return 'Back on $date.';
+  }
+
+  @override
+  String get failureDataLimitNoDate => 'Back next month.';
+
+  @override
+  String get failureBackHint => 'Press Back to go back.';
+
+  @override
+  String get failureSourceSlowHeadline =>
+      'This internet channel is slow right now.';
+
+  @override
+  String get failureSourceSlowDetail =>
+      'It isn\'t sending fast enough. Pausing for a minute can help.';
+
+  @override
+  String get playbackCouldNotPlay => 'This couldn\'t be played right now.';
+
+  @override
+  String get airPlayAwayFromHome =>
+      'Away from home, the Apple TV needs this phone on the same Wi-Fi to show the picture. The sound still plays there. Join the Wi-Fi, or use Screen Mirroring in Control Center.';
+
+  @override
+  String get airPlayThroughPhone =>
+      'Playing on the Apple TV through this phone. The picture is sized to what your connection to home can carry.';
+
+  @override
+  String get airPlayThroughPhoneSmall =>
+      'Playing on the Apple TV through this phone. Your connection to home is slow, so the picture will be small and may pause.';
+
+  @override
+  String get airPlayReceiverCannotReachPhone =>
+      'The Apple TV could not reach this phone over this Wi-Fi. Some networks keep devices apart. Playing here instead. To show the picture, use Screen Mirroring in Control Center.';
+
+  @override
+  String get airPlayDidNotStart =>
+      'The Apple TV did not start playing. Playing here instead.';
+
+  @override
+  String get airPlayNotFromThisPhone =>
+      'A download plays on this phone only. To show it on the Apple TV, use Screen Mirroring in Control Center.';
+
+  @override
+  String get appleTvCannotPlay =>
+      'This Apple TV cannot play video right now. Restart it: hold Back and TV together until the light blinks. Then turn the TV and the receiver off and on.';
+
+  @override
+  String get failureGuideButton => 'Guide';
+
+  @override
+  String get failurePictureLostHeadline =>
+      'This channel\'s picture has dropped out.';
+
+  @override
+  String get failurePictureLostRecordingHeadline =>
+      'The picture has dropped out.';
+
+  @override
+  String get failurePictureLostDetail =>
+      'Try again, or change to another channel.';
+
+  @override
+  String get failurePictureLostChannelsButton => 'Change channel';
+
+  @override
+  String get channelCouldNotOpen =>
+      'This channel couldn\'t be opened right now.';
+
+  @override
+  String get channelCouldNotOpenHint =>
+      'Press Select to try again, or Menu to go back.';
+
+  @override
+  String get noChannelsFound => 'Geen kanale gevind nie';
+
+  @override
+  String get noChannelsYet =>
+      'No channels are here yet. Try again in a moment.';
+
+  @override
+  String get liveBadge => 'LEEF';
+
+  @override
+  String guideNextProgram(String time, String title) {
+    return 'Volgende: $time  $title';
+  }
+
+  @override
+  String guideMinutesLeft(int minutes) {
+    return '${minutes}m oor';
+  }
+
+  @override
+  String guideHoursLeft(int hours) {
+    return '${hours}u oor';
+  }
+
+  @override
+  String guideHoursMinutesLeft(int hours, int minutes) {
+    return '${hours}u ${minutes}m oor';
+  }
+
+  @override
+  String get movie => 'Fliek';
+
+  @override
+  String get removedFromFavoriteChannels => 'Van gunsteling kanale verwyder';
+
+  @override
+  String get addedToFavoriteChannels => 'By gunsteling kanale gevoeg';
+
+  @override
+  String get failedToUpdateFavoriteChannel =>
+      'Kon nie gunstelingkanaal opdateer nie';
+
+  @override
+  String get unfavoriteChannel => 'Ongegunste kanaal';
+
+  @override
+  String get favoriteChannel => 'Gunsteling kanaal';
+
+  @override
+  String get record => 'Neem op';
+
+  @override
+  String get cancelRecordingAction => 'Kanselleer opname';
+
+  @override
+  String get programSetToRecord => 'Program gestel om op te neem';
+
+  @override
+  String get recordingCancelled => 'Opname gekanselleer';
+
+  @override
+  String get unableToCreateRecording => 'Kan nie opname skep nie';
+
+  @override
+  String get recordSeries => 'Record every episode';
+
+  @override
+  String get seriesSetToRecord => 'Series set to record';
+
+  @override
+  String get seriesRecordingCancelled => 'Series recording canceled';
+
+  @override
+  String get unableToCreateSeriesRecording =>
+      'Unable to create series recording';
+
+  @override
+  String get watch => 'Kyk';
+
+  @override
+  String get close => 'Maak toe';
+
+  @override
+  String failedToPlayChannel(String name) {
+    return 'Kon nie $name speel nie';
+  }
+
+  @override
+  String get failedToLoadRecordings => 'Kon nie opnames laai nie';
+
+  @override
+  String get scheduledInNext24Hours => 'Geskeduleer in volgende 24 uur';
+
+  @override
+  String get recentRecordings => 'Onlangse opnames';
+
+  @override
+  String get tvSeries => 'TV-reeks';
+
+  @override
+  String get failedToLoadSchedule => 'Kon nie skedule laai nie';
+
+  @override
+  String get noScheduledRecordings => 'Geen geskeduleerde opnames nie';
+
+  @override
+  String get cancelRecording => 'Kanselleer opname?';
+
+  @override
+  String cancelScheduledRecordingOf(String name) {
+    return 'Kanselleer geskeduleerde opname van \"$name\"?';
+  }
+
+  @override
+  String get no => 'Nee';
+
+  @override
+  String get yesCancel => 'Ja, kanselleer';
+
+  @override
+  String get keepRecording => 'Keep recording';
+
+  @override
+  String get failedToCancelRecording => 'Kon nie opname kanselleer nie';
+
+  @override
+  String get recordingsCouldNotLoad =>
+      'Recordings couldn\'t be loaded. Try again in a moment.';
+
+  @override
+  String get scheduleCouldNotLoad =>
+      'The schedule couldn\'t be loaded. Try again in a moment.';
+
+  @override
+  String get recordingCouldNotCancel =>
+      'That recording couldn\'t be canceled. Try again in a moment.';
+
+  @override
+  String get recordingCouldNotSet =>
+      'That recording couldn\'t be set up. Try again in a moment.';
+
+  @override
+  String get seriesRecordingCouldNotSet =>
+      'The series couldn\'t be set to record. Try again in a moment.';
+
+  @override
+  String get seriesRecordingCouldNotCancel =>
+      'The series recording couldn\'t be canceled. Try again in a moment.';
+
+  @override
+  String get favoriteChannelsCouldNotChange =>
+      'Favorite channels couldn\'t be changed. Try again in a moment.';
+
+  @override
+  String get failedToLoadSeriesRecordings => 'Kon nie reeksopnames laai nie';
+
+  @override
+  String get noSeriesRecordings => 'Geen reeksopnames nie';
+
+  @override
+  String get cancelSeriesRecording => 'Kanselleer reeksopname';
+
+  @override
+  String get cancelSeriesRecordingQuestion => 'Kanselleer reeksopname?';
+
+  @override
+  String stopRecordingName(String name) {
+    return 'Hou op om \"$name\" op te neem?';
+  }
+
+  @override
+  String get failedToCancelSeriesRecording =>
+      'Kon nie reeksopname kanselleer nie';
+
+  @override
+  String get searchThisLibrary => 'Deursoek hierdie biblioteek...';
+
+  @override
+  String get searchEllipsis => 'Soek...';
+
+  @override
+  String noResultsForQuery(String query) {
+    return 'Geen resultate vir \"$query\"';
+  }
+
+  @override
+  String searchFailedError(String error) {
+    return 'Soek het misluk: $error';
+  }
+
+  @override
+  String get searchDidNotWork =>
+      'Search didn\'t work just now. Try again in a moment.';
+
+  @override
+  String get seerrAccountType => 'Ontdek-rekeningtipe';
+
+  @override
+  String get jellyfinAccount => 'Bedienerrekening';
+
+  @override
+  String get localAccount => 'Plaaslik';
+
+  @override
+  String get savedMedia => 'Gestoorde media';
+
+  @override
+  String get tvShows => 'TV-programme';
+
+  @override
+  String get music => 'Musiek';
+
+  @override
+  String get musicAlbums => 'Musiek Albums';
+
+  @override
+  String get noMediaInFilter => 'Geen media in hierdie filter nie';
+
+  @override
+  String get noDownloadedMediaYet => 'Nog geen afgelaaide media nie';
+
+  @override
+  String get browseLibrary => 'Blaai deur biblioteek';
+
+  @override
+  String get deleteDownload => 'Vee aflaai uit';
+
+  @override
+  String removeItemAndFiles(String name) {
+    return 'Verwyder \"$name\" en sy lêers?';
+  }
+
+  @override
+  String tracksCount(int count) {
+    return '$count snitte';
+  }
+
+  @override
+  String get album => 'Album';
+
+  @override
+  String get playAlbum => 'Speel Album';
+
+  @override
+  String failedToLoadAlbum(String error) {
+    return 'Kon nie album laai nie: $error';
+  }
+
+  @override
+  String noDownloadedTracksForAlbum(String name) {
+    return 'Geen afgelaaide snitte gevind vir $name nie.';
+  }
+
+  @override
+  String get season => 'Seisoen';
+
+  @override
+  String get errorLoadingEpisodes => 'Kon nie episodes laai nie';
+
+  @override
+  String get noDownloadedEpisodes => 'Geen afgelaaide episodes nie';
+
+  @override
+  String get deleteEpisode => 'Vee episode uit';
+
+  @override
+  String removeName(String name) {
+    return 'Verwyder \"$name\"?';
+  }
+
+  @override
+  String durationMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String seasonEpisodeLabel(int season, int episode) {
+    return 'S$season E$episode';
+  }
+
+  @override
+  String episodeNumber(int number) {
+    return 'Episode $number';
+  }
+
+  @override
+  String get seriesNotFound => 'Reeks nie gevind nie';
+
+  @override
+  String get errorLoadingSeries => 'Kon nie reeks laai nie';
+
+  @override
+  String get downloadedEpisodes => 'Afgelaaide episodes';
+
+  @override
+  String seasonNumber(int number) {
+    return 'Seisoen $number';
+  }
+
+  @override
+  String seasonChip(int number) {
+    return 'S$number';
+  }
+
+  @override
+  String get specials => 'Spesiale aanbiedinge';
+
+  @override
+  String get deleteSeason => 'Vee seisoen uit';
+
+  @override
+  String deleteAllEpisodesInSeason(String season) {
+    return 'Vee alle afgelaaide episodes in $season uit?';
+  }
+
+  @override
+  String episodeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count episodes',
+      one: '1 episode',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get storageManagement => 'Bergingbestuur';
+
+  @override
+  String get storageBreakdown => 'Berging uiteensetting';
+
+  @override
+  String get downloadedItems => 'Afgelaaide items';
+
+  @override
+  String get deleteAllDownloads => 'Vee alle aflaaie uit';
+
+  @override
+  String get deleteAllDownloadsWarning =>
+      'Dit sal alle afgelaaide medialêers verwyder en kan nie ontdoen word nie.';
+
+  @override
+  String get deleteAll => 'Vee alles uit';
+
+  @override
+  String get deleteSelected => 'Vee geselekteerde uit';
+
+  @override
+  String deleteSelectedCount(int count) {
+    return 'Vee $count afgelaaide items uit?';
+  }
+
+  @override
+  String get musicAndAudiobooks => 'Musiek en oudioboeke';
+
+  @override
+  String get images => 'Beelde';
+
+  @override
+  String get database => 'Databasis';
+
+  @override
+  String ofStorageLimit(String limit) {
+    return 'van $limit limiet';
+  }
+
+  @override
+  String get settings => 'Instellings';
+
+  @override
+  String get settingsSearchHint => 'Search settings';
+
+  @override
+  String get authentication => 'Stawing';
+
+  @override
+  String get autoLoginServerManagement => 'Outo-aanmelding, bedienerbestuur';
+
+  @override
+  String get pinCode => 'PIN-kode';
+
+  @override
+  String get setUpPinCodeProtection => 'Stel PIN-kodebeskerming op';
+
+  @override
+  String get parentalControls => 'Ouerkontroles';
+
+  @override
+  String get contentRatingRestrictions => 'Beperkings vir inhoudgradering';
+
+  @override
+  String get bitRateResolutionBehavior => 'Bitsnelheid, resolusie, gedrag';
+
+  @override
+  String get languageSizeAppearance => 'Taal, grootte, voorkoms';
+
+  @override
+  String get qualityStorage => 'Kwaliteit, berging';
+
+  @override
+  String get serverSyncAndPluginStatus =>
+      'Bedienersinkronisering en inpropstatus';
+
+  @override
+  String get mediaRequestIntegration => 'Mediaversoekintegrasie';
+
+  @override
+  String get switchServer => 'Skakel bediener';
+
+  @override
+  String get signOut => 'Teken uit';
+
+  @override
+  String get versionLicenses => 'Weergawe, lisensies';
+
+  @override
+  String get account => 'Rekening';
+
+  @override
+  String get signInAndSecurity => 'Aanmelding en sekuriteit';
+
+  @override
+  String get administration => 'Administrasie';
+
+  @override
+  String get serverSettingsUsersLibraries =>
+      'Bedienerinstellings, gebruikers, biblioteke';
+
+  @override
+  String get customization => 'Pasmaak';
+
+  @override
+  String get themeAndLayout => 'Tema en uitleg';
+
+  @override
+  String get videoAndSubtitles => 'Video en onderskrifte';
+
+  @override
+  String get integrations => 'Integrasies';
+
+  @override
+  String get pluginAndRequests => 'Inprop en versoeke';
+
+  @override
+  String get customizeAccountPlaybackInterface =>
+      'Pas rekening-, afspeel- en koppelvlakgedrag aan';
+
+  @override
+  String optionsCount(int count) {
+    return '$count opsies';
+  }
+
+  @override
+  String get themeAndAppearance => 'Tema & Voorkoms';
+
+  @override
+  String get focusBorderColor => 'Fokus grenskleur';
+
+  @override
+  String get focusOutline => 'Focus Outline';
+
+  @override
+  String get focusOutlineDescription =>
+      'Apple TV shows what is selected by lifting it. Turn the outline on if you would rather also see a border around it.';
+
+  @override
+  String get focusOutlineAuto => 'Automatic';
+
+  @override
+  String get focusOutlineAlways => 'Always Show';
+
+  @override
+  String get focusOutlineNever => 'Never Show';
+
+  @override
+  String get watchedIndicators => 'Gekyk aanwysers';
+
+  @override
+  String get always => 'Altyd';
+
+  @override
+  String get mixedRowsOnly => 'Mixed rows only';
+
+  @override
+  String get hideUnwatched => 'Versteek ongekyk';
+
+  @override
+  String get episodesOnly => 'Slegs episodes';
+
+  @override
+  String get never => 'Nooit nie';
+
+  @override
+  String get focusExpansionAnimation => 'Fokus Uitbreidingsanimasie';
+
+  @override
+  String get desktopUiScale => 'Desktop UI-skaal';
+
+  @override
+  String get scaleFocusedCards =>
+      'Skaal gefokusde of gesweefde kaarte en teëls';
+
+  @override
+  String get backgroundBackdrops => 'Agtergrond agtergronde';
+
+  @override
+  String get showBackdropImages => 'Wys agtergrondprente agter inhoud';
+
+  @override
+  String get seriesThumbnails => 'Reeks-kleinkiekies';
+
+  @override
+  String get seriesThumbnailsDescription =>
+      'Slegs episodes: gebruik reekskunswerk wat by elke ry-beeldtipe pas';
+
+  @override
+  String get homeRowInfoOverlay => 'Tuisry-inligting-oorleg';
+
+  @override
+  String get showTitleMetadataOnHomeRows =>
+      'Wys titel en metadata wanneer u tuisrye blaai';
+
+  @override
+  String get clockDisplay => 'Horlosie vertoon';
+
+  @override
+  String get inMenus => 'In spyskaarte';
+
+  @override
+  String get inVideo => 'In video';
+
+  @override
+  String get seasonalEffects => 'Seisoenale effekte';
+
+  @override
+  String get seasonalEffectsDescription =>
+      'Visuele effekte en seisoenale versierings';
+
+  @override
+  String get snow => 'Sneeu';
+
+  @override
+  String get fireworks => 'Vuurwerke';
+
+  @override
+  String get confetti => 'Konfetti';
+
+  @override
+  String get fallingLeaves => 'Vallende blare';
+
+  @override
+  String get themeMusic => 'Tema Musiek';
+
+  @override
+  String get playThemeMusicOnDetailPages => 'Speel temamusiek op detailbladsye';
+
+  @override
+  String get themeMusicVolume => 'Tema Musiek Volume';
+
+  @override
+  String get themeMusicSettingsSubtitle =>
+      'Besonderhedebladsye, tuisrye en volume';
+
+  @override
+  String percentValue(int value) {
+    return '$value%';
+  }
+
+  @override
+  String get themeMusicOnHomeRows => 'Temamusiek op Tuisrye';
+
+  @override
+  String get playWhenBrowsingHomeScreen => 'Speel wanneer u tuisskerm blaai';
+
+  @override
+  String get loopThemeMusic => 'Herhaal temamusiek';
+
+  @override
+  String get loopThemeMusicSubtitle =>
+      'Herhaal die snit in plaas daarvan om dit net een keer te speel';
+
+  @override
+  String get detailsBackgroundBlur => 'Besonderhede Agtergrond vervaag';
+
+  @override
+  String get detailsBackgroundOpacity => 'Details Background Opacity';
+
+  @override
+  String pixelValue(int value) {
+    return '${value}px';
+  }
+
+  @override
+  String get browsingBackgroundBlur => 'Blaai-agtergrondvervaag';
+
+  @override
+  String get maxStreamingBitrate => 'Maksimum stroom bitsnelheid';
+
+  @override
+  String get maxResolution => 'Maksimum resolusie';
+
+  @override
+  String get playerZoomMode => 'Spelerzoemmodus';
+
+  @override
+  String get settingsScrollWheelAction => 'Muis-rolwiel';
+
+  @override
+  String get settingsScrollWheelActionDescription =>
+      'Kies wat gebeur wanneer jy die muiswiel tydens terugspeel oor die video rol.';
+
+  @override
+  String get scrollWheelActionOff => 'Af';
+
+  @override
+  String get scrollWheelActionSeek => 'Spring (vorentoe / terug)';
+
+  @override
+  String get scrollWheelActionVolume => 'Volume';
+
+  @override
+  String get playerTooltipVolume => 'Volume';
+
+  @override
+  String get fit => 'Gepas';
+
+  @override
+  String get autoCrop => 'Outo-snoei';
+
+  @override
+  String get stretch => 'Strek';
+
+  @override
+  String get refreshRateSwitching => 'Verfriskoerswisseling';
+
+  @override
+  String get manual => 'Manual';
+
+  @override
+  String get autoDetect => 'Auto Detect';
+
+  @override
+  String get scaleOnTv => 'Skaal op TV';
+
+  @override
+  String get scaleOnDevice => 'Skaal op toestel';
+
+  @override
+  String get trickPlay => 'Truuk Speel';
+
+  @override
+  String get showPreviewThumbnailsWhenSeeking =>
+      'Wys voorskou-kleinkiekies wanneer jy soek';
+
+  @override
+  String get trickplayDisplayStyleSingle => 'Single Thumbnail';
+
+  @override
+  String get trickplayDisplayStyleStrip => 'Filmstrip';
+
+  @override
+  String get trickplayModeFull => 'Full Screen';
+
+  @override
+  String get trickplaySettingsPreviewHint =>
+      'Drag the slider to preview scrubbing';
+
+  @override
+  String get trickplayPreviewScale => 'Preview Size';
+
+  @override
+  String get trickplayVerticalOffset => 'Distance From Seekbar';
+
+  @override
+  String get trickplayFollowScrubPosition => 'Follow Scrub Position';
+
+  @override
+  String get trickplayFollowScrubPositionSubtitle =>
+      'Preview slides along the seekbar as you scrub, instead of staying centered';
+
+  @override
+  String get showDescriptionOnPause => 'Wys beskrywing op pouse';
+
+  @override
+  String get dimVideoShowOverview =>
+      'Verduister video en wys oorsigteks terwyl dit onderbreek word';
+
+  @override
+  String get osdLockButton => 'OSD-slotknoppie';
+
+  @override
+  String get osdLockButtonDescription =>
+      'Wys \'n sluitknoppie wat aanraakinvoer blokkeer totdat dit lank ingedruk word';
+
+  @override
+  String get playerLockControls => 'Lock the controls';
+
+  @override
+  String get playerSwipeGestures => 'Volume and Brightness Swipes';
+
+  @override
+  String get playerSwipeGesturesDescription =>
+      'Slide up or down on the player to change brightness on the left and volume on the right';
+
+  @override
+  String get osdButtons => 'Player Buttons';
+
+  @override
+  String get osdButtonsDescription => 'Choose which buttons the player shows';
+
+  @override
+  String get osdButtonsSectionDescription =>
+      'Playback controls are always shown. Everything below is up to you, and each kind of device keeps its own list.';
+
+  @override
+  String get detailButtons => 'Action Buttons';
+
+  @override
+  String get detailButtonsDescription =>
+      'Choose which buttons the details screen shows';
+
+  @override
+  String get detailButtonsSectionDescription =>
+      'Play is always first and the locked buttons are always shown. Everything else is up to you, and each kind of device keeps its own list.';
+
+  @override
+  String get moveUp => 'Move Up';
+
+  @override
+  String get moveDown => 'Move Down';
+
+  @override
+  String get buttonOrderHint =>
+      'Use the arrows to change the order. On a remote, left and right move the highlighted button. Switching one off drops it below the rest.';
+
+  @override
+  String get orientationLock => 'Orientation Lock';
+
+  @override
+  String get fullscreen => 'Fullscreen';
+
+  @override
+  String get audioBehavior => 'Oudiogedrag';
+
+  @override
+  String get directStream => 'Direkte stroom';
+
+  @override
+  String get downmixToStereo => 'Downmix na Stereo';
+
+  @override
+  String get defaultAudioLanguage => 'Standaard oudiotaal';
+
+  @override
+  String get fallbackAudioLanguage => 'Terugvaltaal vir oudio';
+
+  @override
+  String get preferDefaultAudioTrack => 'Verkies verstek-oudiosnit';
+
+  @override
+  String get preferDefaultAudioTrackDescription =>
+      'Verkies die oorspronklike oudiosnit bo \'n gelokaliseerde oorklanking.';
+
+  @override
+  String get preferAudioDescription => 'Verkies oudiobeskrywingsnitte';
+
+  @override
+  String get preferAudioDescriptionDescription =>
+      'Verkies oudiobeskrywingsnitte bo gewone snitte.';
+
+  @override
+  String get transcodingAudio => 'Transkodering (oudio)';
+
+  @override
+  String get directStreamRemux => 'Direkte stroom (Remux)';
+
+  @override
+  String get transcodingBitrateOrResolution =>
+      'Transkodering (bistempo of resolusie)';
+
+  @override
+  String get transcodingVideoAndAudio => 'Transkodering (video en oudio)';
+
+  @override
+  String get transcodingVideo => 'Transkodering (video)';
+
+  @override
+  String get autoServerDefault => 'Outo (bedienerverstek)';
+
+  @override
+  String get english => 'Engels';
+
+  @override
+  String get spanish => 'Spaans';
+
+  @override
+  String get french => 'Frans';
+
+  @override
+  String get german => 'Duits';
+
+  @override
+  String get italian => 'Italiaans';
+
+  @override
+  String get portuguese => 'Portugees';
+
+  @override
+  String get japanese => 'Japannese';
+
+  @override
+  String get korean => 'Koreaans';
+
+  @override
+  String get chinese => 'Sjinees';
+
+  @override
+  String get russian => 'Russies';
+
+  @override
+  String get arabic => 'Arabies';
+
+  @override
+  String get hindi => 'Hindi';
+
+  @override
+  String get dutch => 'Nederlands';
+
+  @override
+  String get swedish => 'Sweeds';
+
+  @override
+  String get norwegian => 'Noors';
+
+  @override
+  String get danish => 'Deens';
+
+  @override
+  String get finnish => 'Fins';
+
+  @override
+  String get polish => 'Pools';
+
+  @override
+  String get ac3Passthrough => 'AC3 deurlaat';
+
+  @override
+  String get dtsPassthrough => 'DTS deurlaat';
+
+  @override
+  String get trueHdSupport => 'TrueHD Ondersteuning';
+
+  @override
+  String get enableDtsPassthrough =>
+      'Bitstream DTS klank slegs na AVR; vereis ontvangerondersteuning en DTS-bronspoor';
+
+  @override
+  String get settingsAudioFallbackCodec => 'Oudio-terugvalkodek';
+
+  @override
+  String get settingsAudioFallbackCodecDescription =>
+      'Kies die teikenformaat waarna multikanaal-oudio getranskodeer word wanneer die bronstroom nie direk gespeel of deurgegee kan word nie.';
+
+  @override
+  String get settingsAudioFallbackCodecAuto => 'Outospeur\n(Aanbeveel)';
+
+  @override
+  String get settingsAudioFallbackCodecAac => 'AAC\n(Verstek)';
+
+  @override
+  String get settingsAudioFallbackCodecAc3 => 'AC3\n(Dolby Digital)';
+
+  @override
+  String get settingsAudioFallbackCodecEac3 => 'EAC3\n(Dolby Digital Plus)';
+
+  @override
+  String get settingsAudioFallbackCodecMp3 => 'MP3\n(Slegs stereo)';
+
+  @override
+  String get settingsAudioFallbackCodecOpus => 'Opus\n(Doeltreffend)';
+
+  @override
+  String get settingsAudioFallbackCodecFlac => 'FLAC\n(Verliesloos)';
+
+  @override
+  String get settingsMaxAudioChannels => 'Maksimum oudiokanale';
+
+  @override
+  String get settingsMaxAudioChannelsDescription =>
+      'Stel die maksimum kanale van jou oudio-opstelling. Enigiets met meer kanale word afgemeng of omgeskakel om te pas.';
+
+  @override
+  String get settingsMaxAudioChannelsAuto => 'Outospeur\n(Hardeware-verstek)';
+
+  @override
+  String get settingsMaxAudioChannelsMono => '1.0 Mono';
+
+  @override
+  String get settingsMaxAudioChannelsStereo => '2.0 Stereo';
+
+  @override
+  String get settingsMaxAudioChannels3_0 => '3.0 / 2.1 Omringklank';
+
+  @override
+  String get settingsMaxAudioChannels4_0 => '4.0 / 3.1 Kwadrofonies';
+
+  @override
+  String get settingsMaxAudioChannels5_0 => '5.0 / 4.1 Omringklank';
+
+  @override
+  String get settingsMaxAudioChannels5_1 => '5.1 Omringklank';
+
+  @override
+  String get settingsMaxAudioChannels6_1 => '6.1 Omringklank';
+
+  @override
+  String get settingsMaxAudioChannels7_1 => '7.1 Omringklank';
+
+  @override
+  String get settingsAudioPassthroughAdvanced => 'Deurloop (Gevorderd)';
+
+  @override
+  String get settingsAudioCodecPassthrough => 'Kodek deurlaat';
+
+  @override
+  String get settingsAudioCodecPassthroughDescription =>
+      'Aktiveer slegs formate wat jou AVR of HDMI-wasbak ondersteun.';
+
+  @override
+  String get settingsAudioEac3Passthrough => 'EAC3 deurlaat';
+
+  @override
+  String get settingsAudioDtsCorePassthrough => 'DTS Core Deurvoer';
+
+  @override
+  String get settingsAudioDtsHdPassthrough => 'DTS-HD MA deurlaat';
+
+  @override
+  String get settingsAudioPassthroughMode => 'Passthrough';
+
+  @override
+  String get settingsAudioPassthroughModeDescription =>
+      'How compressed surround sound reaches your TV or receiver.';
+
+  @override
+  String get settingsAudioPassthroughModeDisabled =>
+      'Disabled (always decode on this device)';
+
+  @override
+  String get settingsAudioPassthroughModeAuto =>
+      'Auto (match detected device support)';
+
+  @override
+  String get settingsAudioPassthroughModeManual =>
+      'Manual (choose formats below)';
+
+  @override
+  String get settingsDownmixToStereoDescription =>
+      'Mix all decoded audio down to two channels.';
+
+  @override
+  String get settingsAudioEac3IncludesAtmos =>
+      'Bitstream E-AC-3, including Dolby Atmos (JOC).';
+
+  @override
+  String get settingsAudioDtsHdIncludesDtsX =>
+      'Bitstream DTS-HD, including DTS:X.';
+
+  @override
+  String get settingsAudioTrueHdIncludesAtmos =>
+      'Bitstream TrueHD, including Dolby Atmos.';
+
+  @override
+  String get settingsAudioTrueHdPassthrough => 'TrueHD deurlaat';
+
+  @override
+  String get settingsDetectedAudioCapabilities => 'Bespeur oudio-vermoëns';
+
+  @override
+  String get settingsDetectedAudioCapabilitiesUnavailable =>
+      'Nog geen momentopname van looptydvermoë beskikbaar nie.';
+
+  @override
+  String get settingsAudioRouteLabel => 'Roete';
+
+  @override
+  String get settingsAudioDecodeLabel => 'Dekodeer';
+
+  @override
+  String get settingsAudioPassthroughLabel => 'Deurloop';
+
+  @override
+  String get settingsAudioHdRoute => 'HD klank roete';
+
+  @override
+  String get settingsAudioRouteHdmi => 'HDMI';
+
+  @override
+  String get settingsAudioRouteArc => 'ARC';
+
+  @override
+  String get settingsAudioRouteEarc => 'eARC';
+
+  @override
+  String get settingsAudioRouteBluetooth => 'Bluetooth';
+
+  @override
+  String get settingsAudioRouteSpeaker => 'Spreker';
+
+  @override
+  String get settingsAudioRouteHeadphones => 'Kopfone';
+
+  @override
+  String settingsAudioPcmChannels(int count) {
+    return '${count}ch PCM';
+  }
+
+  @override
+  String get settingsAudioDiagnostics => 'Diagnostiek';
+
+  @override
+  String get settingsAudioDiagnosticsVideoLevel => 'Video vlak';
+
+  @override
+  String get settingsAudioDiagnosticsVideoRange => 'Videoreeks';
+
+  @override
+  String get settingsAudioDiagnosticsSubtitleCodec => 'Ondertitelkodek';
+
+  @override
+  String get settingsAudioDiagnosticsAllowedAudioCodecs =>
+      'Toegelate oudio-kodeks';
+
+  @override
+  String get settingsAudioDiagnosticsHlsMpegTsAudioCodecs =>
+      'HLS MPEG-TS oudio-kodeks';
+
+  @override
+  String get settingsAudioDiagnosticsHlsFmp4AudioCodecs =>
+      'HLS fMP4 oudio-kodeks';
+
+  @override
+  String get settingsAudioDiagnosticsAudioSpdifPassthrough =>
+      'oudio-spdif deurlaat';
+
+  @override
+  String get settingsAudioDiagnosticsActiveAudioRoute => 'Aktiewe oudioroete';
+
+  @override
+  String get settingsAudioDiagnosticsRouteHdAudioSupport =>
+      'Roete HD-klankondersteuning';
+
+  @override
+  String get nightMode => 'Nagmodus';
+
+  @override
+  String get compressDynamicRange => 'Druk dinamiese reeks saam';
+
+  @override
+  String get nightModeSubtitle =>
+      'Softens loud explosions and music so speech stays clear at a low volume. While it is on, Dolby Atmos plays as ordinary surround sound. Some Dolby Vision films and some internet channels keep their sound as it is.';
+
+  @override
+  String get advancedMpv => 'Gevorderde mpv';
+
+  @override
+  String get enableCustomMpvConf => 'Aktiveer pasgemaakte mpv.conf';
+
+  @override
+  String get applyMpvConfBeforePlayback =>
+      'Pas \'n gebruiker-gespesifiseerde mpv.conf toe voordat afspeel begin';
+
+  @override
+  String get unsafeAdvancedMpvOptions => 'Onveilige Gevorderde mpv-opsies';
+
+  @override
+  String get unsafeMpvOptionsDescription =>
+      'Laat \'n wyer stel mpv-opsies toe. Kan afspeelgedrag verbreek.';
+
+  @override
+  String get hardwareDecoding => 'Hardeware dekodering';
+
+  @override
+  String get hardwareDecodingSubtitle =>
+      'Kan werkverrigting verbeter, maar kan afspeelprobleme op sommige toestelle veroorsaak.';
+
+  @override
+  String get nextUpAndQueuing => 'Volgende op & tou';
+
+  @override
+  String get nextUpDisplay => 'Volgende Vertoon';
+
+  @override
+  String get extended => 'Uitgebreid';
+
+  @override
+  String get minimal => 'Minimaal';
+
+  @override
+  String get nextUpTimeout => 'Volgende Time-out';
+
+  @override
+  String secondsValue(int value) {
+    return '${value}s';
+  }
+
+  @override
+  String get mediaQueuing => 'Media toustaan';
+
+  @override
+  String get autoQueueNextEpisodes =>
+      'Stel volgende episodes outomaties in tou';
+
+  @override
+  String get stillWatchingPrompt => 'Kyk steeds na prompt';
+
+  @override
+  String afterEpisodesAndHours(int episodes, double hours) {
+    return 'Na $episodes episodes / ${hours}h';
+  }
+
+  @override
+  String get resumeAndSkip => 'Hervat & Slaan oor';
+
+  @override
+  String get resumeRewind => 'Hervat Terugspoel';
+
+  @override
+  String get unpauseRewind => 'Hervat Terugspoel';
+
+  @override
+  String get fiveSeconds => '5 sekondes';
+
+  @override
+  String get tenSeconds => '10 sekondes';
+
+  @override
+  String get fifteenSeconds => '15 sekondes';
+
+  @override
+  String get thirtySeconds => '30 sekondes';
+
+  @override
+  String get skipBackLength => 'Slaan Terug Lengte';
+
+  @override
+  String get skipForwardLength => 'Slaan Voorwaartse Lengte oor';
+
+  @override
+  String get customMpvConfPath => 'Pasgemaakte mpv.conf-pad';
+
+  @override
+  String get notSetMpvConf =>
+      'Nie gestel nie. Moon TV sal \'n verstek mpv.conf in app/data-vouers probeer.';
+
+  @override
+  String get selectMpvConf => 'Kies mpv.conf';
+
+  @override
+  String get pathToMpvConf => '/pad/na/mpv.conf';
+
+  @override
+  String get subtitleStyleDescription =>
+      'Stylinstellings (grootte, kleur, offset) is van toepassing op teksgebaseerde onderskrifte (SRT, VTT, TTML). ASS/SSA-onderskrifte gebruik hul eie ingeboude stilering tensy \"ASS/SSA Direct Play\" afgeskakel is. Bitmap-onderskrifte (PGS, DVB, VobSub) kan nie herstileer word nie.';
+
+  @override
+  String get defaultSubtitleLanguage => 'Verstek ondertiteltaal';
+
+  @override
+  String get defaultToNoSubtitles => 'Verstek op Geen onderskrifte';
+
+  @override
+  String get turnOffSubtitlesByDefault => 'Skakel onderskrifte by verstek af';
+
+  @override
+  String get subtitleSize => 'Onderskrif grootte';
+
+  @override
+  String get textFillColor => 'Teksvulkleur';
+
+  @override
+  String get backgroundColor => 'Agtergrondkleur';
+
+  @override
+  String get textStrokeColor => 'Teksslagkleur';
+
+  @override
+  String get subtitleCustomization => 'Onderskrifaanpassing';
+
+  @override
+  String get subtitleCustomizationDescription => 'Pas subtitel voorkoms aan';
+
+  @override
+  String get subtitleMode => 'Onderskrifmodus';
+
+  @override
+  String get subtitleModeFlagged => 'Gemerk';
+
+  @override
+  String get subtitleModeAlways => 'Altyd';
+
+  @override
+  String get subtitleModeForeign => 'Vreemdtalig';
+
+  @override
+  String get subtitleModeForced => 'Geforseer';
+
+  @override
+  String get subtitleModeFlaggedDescription =>
+      'Speel snitte wat in die medialêer se metadata intern as \"default\" of \"forced\" gemerk is.';
+
+  @override
+  String get subtitleModeAlwaysDescription =>
+      'Laai en wys onderskrifte outomaties elke keer wanneer \'n video begin.';
+
+  @override
+  String get subtitleModeForeignDescription =>
+      'Skakel onderskrifte outomaties aan as die verstek-oudiosnit in \'n vreemde taal is.';
+
+  @override
+  String get subtitleModeForcedDescription =>
+      'Laai slegs onderskrifte wat uitdruklik met die \"forced\"-metadatamerker gemerk is.';
+
+  @override
+  String get subtitleModeNoneDescription =>
+      'Skakel outomatiese laai van onderskrifte heeltemal af.';
+
+  @override
+  String get fallbackSubtitleLanguage => 'Terugvaltaal vir onderskrifte';
+
+  @override
+  String get subtitleStream => 'Onderskrifstroom';
+
+  @override
+  String get subtitlePreviewText =>
+      'Die vinnige bruin jakkals spring oor die lui hond';
+
+  @override
+  String get verticalOffset => 'Vertikale offset';
+
+  @override
+  String get pgsDirectPlay => 'PGS Direkte Speel';
+
+  @override
+  String get directPlayPgsSubtitles => 'Direkte speel PGS-onderskrifte';
+
+  @override
+  String get assSsaDirectPlay => 'ASS/SSA Direct Play';
+
+  @override
+  String get directPlayAssSsaSubtitles => 'Direkte speel ASS/SSA onderskrifte';
+
+  @override
+  String get white => 'Wit';
+
+  @override
+  String get black => 'Swart';
+
+  @override
+  String get yellow => 'Geel';
+
+  @override
+  String get green => 'Groen';
+
+  @override
+  String get cyan => 'Siaan';
+
+  @override
+  String get red => 'Rooi';
+
+  @override
+  String get transparent => 'Deursigtig';
+
+  @override
+  String get semiTransparentBlack => 'Semi-deursigtige Swart';
+
+  @override
+  String get global => 'Wêreldwyd';
+
+  @override
+  String get desktop => 'Rekenaar';
+
+  @override
+  String get mobile => 'Selfoon';
+
+  @override
+  String get tv => 'TV';
+
+  @override
+  String loadedProfileSettings(String profile) {
+    return '$profile profielinstellings gelaai.';
+  }
+
+  @override
+  String failedToLoadProfileSettings(String profile) {
+    return 'Kon nie $profile profielinstellings laai nie.';
+  }
+
+  @override
+  String syncedSettingsToProfile(String profile) {
+    return 'Gesinkroniseer plaaslike instellings met $profile profiel.';
+  }
+
+  @override
+  String get customizationProfile => 'Pasmaakprofiel';
+
+  @override
+  String get customizationProfileDescription =>
+      'Kies die profiel om te laai, te wysig en te sinkroniseer. Global is oral van toepassing, tensy \'n toestelprofiel dit ignoreer. Die groen kolletjie merk jou huidige toestelprofiel.';
+
+  @override
+  String get loadProfile => 'Laai profiel';
+
+  @override
+  String get syncing => 'Sinkroniseer tans …';
+
+  @override
+  String get syncToProfile => 'Sinkroniseer met profiel';
+
+  @override
+  String get resetProfile => 'Reset Profile';
+
+  @override
+  String resetProfileTitle(String profile) {
+    return 'Reset $profile?';
+  }
+
+  @override
+  String resetProfileDescription(String profile) {
+    return 'This deletes the $profile profile from the server and puts every synced setting on this device back to its default.';
+  }
+
+  @override
+  String get resetGlobalProfileDescription =>
+      'This deletes every saved profile from the server and puts every synced setting on this device back to its default.';
+
+  @override
+  String profileReset(String profile) {
+    return 'Reset $profile profile to defaults.';
+  }
+
+  @override
+  String get resetRatingsTitle => 'Reset ratings?';
+
+  @override
+  String get resetRatingsDescription =>
+      'This puts every ratings setting back to its default, including which sources show and the order they appear in.';
+
+  @override
+  String get ratingsReset => 'Reset ratings to defaults.';
+
+  @override
+  String failedToResetProfile(String profile) {
+    return 'Failed to reset $profile profile.';
+  }
+
+  @override
+  String get profileSyncHidden => 'Profielsinkronisering versteek';
+
+  @override
+  String get enablePluginSyncDescription =>
+      'Aktiveer Server Plugin Sync in Plugin-instellings om profielkontroles hier te wys.';
+
+  @override
+  String get quality => 'Kwaliteit';
+
+  @override
+  String get defaultDownloadQuality => 'Standaard aflaaikwaliteit';
+
+  @override
+  String get network => 'Netwerk';
+
+  @override
+  String get wifiOnlyDownloads => 'Slegs WiFi-aflaaie';
+
+  @override
+  String get tvOfflineDownloads => 'Enable offline downloads';
+
+  @override
+  String get tvOfflineDownloadsSubtitle =>
+      'Show download actions on item pages';
+
+  @override
+  String get reportDownloadsActivity => 'Wys aflaaie op die bediener';
+
+  @override
+  String get reportDownloadsActivitySubtitle =>
+      'Laat die bedieneradministrateur jou getranskodeerde aflaaie in die kontrolepaneel sien';
+
+  @override
+  String get onlyDownloadOnWifi =>
+      'Laai slegs af wanneer dit aan WiFi gekoppel is';
+
+  @override
+  String get storage => 'Berging';
+
+  @override
+  String get storageUsed => 'Berging gebruik';
+
+  @override
+  String get manage => 'Bestuur';
+
+  @override
+  String get calculating => 'Bereken tans …';
+
+  @override
+  String get downloadLocation => 'Laai ligging af';
+
+  @override
+  String get defaultLabel => 'Verstek';
+
+  @override
+  String get sdCard => 'SD card';
+
+  @override
+  String get downloadLocationLimitedByAndroid =>
+      'Android only lets Moon TV write to the folders it owns, and this device has no removable storage. Turn on Save to Downloads folder above to keep downloads somewhere other apps can reach.';
+
+  @override
+  String get saveToDownloadsFolder => 'Stoor in Downloads-lêergids';
+
+  @override
+  String get downloadsVisibleToOtherApps =>
+      'Aflaaie/MoonTV, sigbaar vir ander toepassings';
+
+  @override
+  String get dangerZone => 'Gevaarsone';
+
+  @override
+  String get clearAllDownloads => 'Vee alle aflaaie uit';
+
+  @override
+  String get original => 'Oorspronklik';
+
+  @override
+  String get changeDownloadLocation => 'Verander aflaai-ligging';
+
+  @override
+  String get changeDownloadLocationDescription =>
+      'Nuwe aflaaie sal in die geselekteerde vouer gestoor word. Bestaande aflaaie sal in hul huidige ligging bly en kan vanaf Berging-instellings bestuur word.';
+
+  @override
+  String get confirm => 'Bevestig';
+
+  @override
+  String get cannotWriteToFolder =>
+      'Kan nie na geselekteerde vouer skryf nie. Kies asseblief \'n ander ligging of gee bergingtoestemmings.';
+
+  @override
+  String get saveToDownloadsFolderQuestion => 'Stoor in Downloads-lêergids?';
+
+  @override
+  String get saveToDownloadsFolderDescription =>
+      'Afgelaaide media sal na Downloads/MoonTV op jou toestel gestoor word. Hierdie lêers sal sigbaar wees vir ander programme soos jou gallery of musiekspeler.\n\nBestaande aflaaie sal op hul huidige ligging bly.';
+
+  @override
+  String get transcodingTimeRemainingUnavailable =>
+      'Transcoding: Time Remaining Unavailable';
+
+  @override
+  String get enable => 'Aktiveer';
+
+  @override
+  String get clearAllDownloadsWarning =>
+      'Dit sal alle afgelaaide media uitvee en kan nie ontdoen word nie.';
+
+  @override
+  String get clearAll => 'Vee alles uit';
+
+  @override
+  String get navigationStyle => 'Navigasie styl';
+
+  @override
+  String get topBar => 'Boonste balk';
+
+  @override
+  String get leftSidebar => 'Linkersybalk';
+
+  @override
+  String get showShuffleButton => 'Wys Skommel-knoppie';
+
+  @override
+  String get showGenresButton => 'Wys Genres-knoppie';
+
+  @override
+  String get showFavoritesButton => 'Wys gunstelinge-knoppie';
+
+  @override
+  String get showLibrariesInToolbar => 'Wys biblioteke in Toolbar';
+
+  @override
+  String get navbarAlwaysExpanded => 'Wys navigasie-etikette altyd';
+
+  @override
+  String get showSeerrButton => 'Wys Ontdek-knoppie';
+
+  @override
+  String get navbarOpacity => 'Navbar Ondeursigtigheid';
+
+  @override
+  String get navbarColor => 'Navbar kleur';
+
+  @override
+  String get gray => 'Grys';
+
+  @override
+  String get darkBlue => 'Donkerblou';
+
+  @override
+  String get purple => 'Pers';
+
+  @override
+  String get teal => 'Blauwgroen';
+
+  @override
+  String get navy => 'Vloot';
+
+  @override
+  String get charcoal => 'Houtskool';
+
+  @override
+  String get brown => 'Bruin';
+
+  @override
+  String get darkRed => 'Donker rooi';
+
+  @override
+  String get darkGreen => 'Donkergroen';
+
+  @override
+  String get slate => 'Leisteen';
+
+  @override
+  String get indigo => 'Indigo';
+
+  @override
+  String get libraryDisplay => 'Biblioteekvertoning';
+
+  @override
+  String get posterSize => 'Plakkaat Grootte';
+
+  @override
+  String get extraLarge => 'Ekstra groot';
+
+  @override
+  String get imageType => 'Tipe beeld';
+
+  @override
+  String get posterLabel => 'Plakkaat';
+
+  @override
+  String get thumbnailLabel => 'Kleinkiekie';
+
+  @override
+  String get bannerLabel => 'Banier';
+
+  @override
+  String get overridePerLibrarySettings =>
+      'Ignoreer Per-biblioteek-instellings';
+
+  @override
+  String get applyImageTypeToAllLibraries =>
+      'Pas beeldtipe toe op alle biblioteke';
+
+  @override
+  String get multiServerLibraries => 'Multi-bediener biblioteke';
+
+  @override
+  String get showLibrariesFromAllServers =>
+      'Wys biblioteke vanaf alle gekoppelde bedieners';
+
+  @override
+  String get mergeRecentRowsByType => 'Merge Recent Rows by Type';
+
+  @override
+  String get mergeRecentRowsByTypeDescription =>
+      'Combine separate libraries of the same type for Recently Added and Recently Released home rows.';
+
+  @override
+  String get libraryView => 'Library View';
+
+  @override
+  String get enableFolderView => 'Aktiveer gidsaansig';
+
+  @override
+  String get showFolderBrowsingOption => 'Wys gidsblaai-opsie';
+
+  @override
+  String get genreRows => 'Genre Rows';
+
+  @override
+  String get genreRowsDescription =>
+      'Show a row for each genre instead of one long grid.';
+
+  @override
+  String get genreRowsMoviesAndShows => 'Movies and Shows';
+
+  @override
+  String get genreRowsMoviesAndShowsDetail =>
+      'Recordings keep the arrangement they have.';
+
+  @override
+  String get genreRowsOffDetail =>
+      'Everything stays in one grid, in alphabetical order.';
+
+  @override
+  String get groupItemsIntoCollections => 'Groepeer items in versamelings';
+
+  @override
+  String get hideCollectionAssociatedItems =>
+      'Versteek biblioteekitems wat aan \'n versameling behoort wanneer jy deur biblioteke blaai';
+
+  @override
+  String get groupItemsIntoCollectionsDialogTitle =>
+      'Kennisgewing oor biblioteekgroepering';
+
+  @override
+  String get groupItemsIntoCollectionsDialogMessage =>
+      'Om hierdie instelling te gebruik, maak seker dat die biblioteekinstellings \"Groepeer flieks in versamelings\" en/of \"Groepeer reekse in versamelings\" onder jou biblioteek se Vertoon-instellings op die bediener geaktiveer is.';
+
+  @override
+  String get libraryVisibility => 'Biblioteeksigbaarheid';
+
+  @override
+  String get libraryVisibilityDescription =>
+      'Wissel tuisbladsigbaarheid per biblioteek. Herbegin Moon TV vir veranderinge om in werking te tree.';
+
+  @override
+  String get showInNavigation => 'Wys in navigasie';
+
+  @override
+  String get showInLatestMedia => 'Wys in nuutste media';
+
+  @override
+  String get sourceLibraries => 'Bron biblioteke';
+
+  @override
+  String get unknown => 'Onbekend';
+
+  @override
+  String get sourceCollections => 'Bronversamelings';
+
+  @override
+  String get excludedGenres => 'Uitgesluit genres';
+
+  @override
+  String get selectAll => 'Kies Alles';
+
+  @override
+  String itemsSelected(int count) {
+    return '$count gekies';
+  }
+
+  @override
+  String get mediaBar => 'Mediabalk';
+
+  @override
+  String get mediaSources => 'Media bronne';
+
+  @override
+  String get behavior => 'Gedrag';
+
+  @override
+  String get seconds => 'sekondes';
+
+  @override
+  String get localPreviews => 'Plaaslike voorskoue';
+
+  @override
+  String get localPreviewsDescription =>
+      'Stel voorskou-, media- en oudiovoorskoue op.';
+
+  @override
+  String get mediaBarMode => 'Media Bar Styl';
+
+  @override
+  String get mediaBarModeDescription =>
+      'Kies tussen verskeie mediabalkstyle, of skakel die mediabalk af';
+
+  @override
+  String get mediaBarModeMoonfin => 'Klassiek';
+
+  @override
+  String get mediaBarModeMakd => 'MakD';
+
+  @override
+  String get mediaBarModeOff => 'Af';
+
+  @override
+  String get mediaBarModeBookshelf => 'Bookshelf';
+
+  @override
+  String get mediaBarModeGallery => 'Gallery';
+
+  @override
+  String get mediaBarModeBanner => 'Banner';
+
+  @override
+  String get mediaBarModeAya => 'Card';
+
+  @override
+  String get enableMediaBar => 'Aktiveer mediabalk';
+
+  @override
+  String get showFeaturedContentSlideshow =>
+      'Wys vertoon-inhoud-skyfievertoning by die huis';
+
+  @override
+  String get contentType => 'Tipe inhoud';
+
+  @override
+  String get mediaBarSourceType => 'Source';
+
+  @override
+  String get mediaBarSourceRandom => 'Random';
+
+  @override
+  String get moviesAndTvShows => 'Flieks en TV-programme';
+
+  @override
+  String get moviesOnly => 'Slegs films';
+
+  @override
+  String get tvShowsOnly => 'Slegs TV-programme';
+
+  @override
+  String get itemCount => 'Item telling';
+
+  @override
+  String get noneSelected => 'Geen gekies nie';
+
+  @override
+  String get noneExcluded => 'Geen uitgesluit nie';
+
+  @override
+  String get autoAdvance => 'Outo-wissel';
+
+  @override
+  String get autoAdvanceSlides => 'Gaan outomaties na die volgende skyfie';
+
+  @override
+  String get autoAdvanceInterval => 'Outo-wisselinterval';
+
+  @override
+  String get trailerPreview => 'Voorskou van die sleepwa';
+
+  @override
+  String get autoPlayTrailers =>
+      'Speel sleepwaens outomaties in die mediabalk na 3 sekondes';
+
+  @override
+  String get trailerAudio => 'Lokprent-oudio';
+
+  @override
+  String get enableTrailerAudio =>
+      'Aktiveer oudio vir lokprente in die mediabalk';
+
+  @override
+  String get trailerCaptions => 'Trailer Captions';
+
+  @override
+  String get trailerCaptionsDescription =>
+      'Show captions on YouTube trailers in the media bar';
+
+  @override
+  String get episodePreview => 'Episode Voorskou';
+
+  @override
+  String get mediaPreview => 'Mediavoorskou';
+
+  @override
+  String get episodePreviewDescription =>
+      'Speel \'n 30-sekonde-inlynvoorskou op gefokusde, gesweefde of langgedrukte kaarte';
+
+  @override
+  String get mediaPreviewDescription =>
+      'Speel \'n 30-sekonde-inlynvoorskou op gefokusde, gesweefde of langgedrukte kaarte';
+
+  @override
+  String get previewAudio => 'Voorskou oudio';
+
+  @override
+  String get enablePreviewAudio =>
+      'Aktiveer oudio vir voorskou- en episodevoorskoue';
+
+  @override
+  String get latestMedia => 'Nuutste media';
+
+  @override
+  String get recentlyReleased => 'Onlangs vrygestel';
+
+  @override
+  String get recentlyReleasedSeriesType => 'Recently Released Series Sort By';
+
+  @override
+  String get recentlyReleasedSeriesTypeDescription =>
+      'Sort Recently Released Series home rows by series, latest season, or latest episode air date';
+
+  @override
+  String get myMedia => 'My media';
+
+  @override
+  String get myMediaSmall => 'My media (klein)';
+
+  @override
+  String get continueWatching => 'Hou aan kyk';
+
+  @override
+  String get resumeAudio => 'Hervat oudio';
+
+  @override
+  String get resumeBooks => 'Hervat Boeke';
+
+  @override
+  String get activeRecordings => 'Aktiewe opnames';
+
+  @override
+  String get nextUp => 'Volgende';
+
+  @override
+  String get playlists => 'Snitlyste';
+
+  @override
+  String get liveTV => 'Regstreekse TV';
+
+  @override
+  String get favoriteChannels => 'Favorite Channels';
+
+  @override
+  String get homeSections => 'Tuisafdelings';
+
+  @override
+  String get resetToDefaults => 'Stel terug na verstek';
+
+  @override
+  String get homeRowPosterSize => 'Tuisry-plakkaatgrootte';
+
+  @override
+  String get perRowImageTypeSelection => 'Per ry beeldtipe seleksie';
+
+  @override
+  String get configureImageTypeForEachRow =>
+      'Stel prenttipe op vir elke geaktiveerde tuisry';
+
+  @override
+  String get mergeContinueWatchingAndNextUp =>
+      'Voeg saam Gaan voort kyk en volgende';
+
+  @override
+  String get combineBothRows =>
+      'Kombineer albei rye in \'n enkele huisafdeling';
+
+  @override
+  String get nextUpMaxDays => 'Max days in Up next';
+
+  @override
+  String get nextUpMaxDaysDescription =>
+      'How long a show stays in Up next after you last watched it';
+
+  @override
+  String daysValue(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get fullScreenRows => 'Uitgebreide tuisrye';
+
+  @override
+  String get fullScreenRowsDescription => 'Beperk tuisrye tot 1 ry per skerm';
+
+  @override
+  String get homeRowsPadding => 'Home Row Padding';
+
+  @override
+  String get homeRowsPaddingDescription =>
+      'Customize padding between home rows';
+
+  @override
+  String get perRowImageType => 'Per ry tipe beeld';
+
+  @override
+  String get perRowSettings => 'Per-ry-instellings';
+
+  @override
+  String get autoLogin => 'Outo-aanmelding';
+
+  @override
+  String get lastUser => 'Laaste gebruiker';
+
+  @override
+  String get currentUser => 'Huidige gebruiker';
+
+  @override
+  String get alwaysAuthenticate => 'Verifieer altyd';
+
+  @override
+  String get requirePasswordWithToken =>
+      'Vereis wagwoord selfs met gestoor token';
+
+  @override
+  String get confirmExit => 'Bevestig uitgang';
+
+  @override
+  String get showConfirmationBeforeExiting =>
+      'Toon bevestiging voor jy verlaat';
+
+  @override
+  String get blockContentWithRatings =>
+      'Blokkeer inhoud met die volgende graderings:';
+
+  @override
+  String get noContentRatingsFound =>
+      'Geen inhoudgraderings is nog op hierdie bediener gevind nie.';
+
+  @override
+  String get couldNotLoadServerRatings =>
+      'Kon nie bedienergraderings laai nie. Wys tans net gestoorde graderings.';
+
+  @override
+  String get couldNotRefreshRatings =>
+      'Kon nie graderings vanaf bediener herlaai nie. Wys tans gestoorde graderings.';
+
+  @override
+  String get enablePinCode => 'Aktiveer PIN-kode';
+
+  @override
+  String get requirePinToAccess =>
+      'Vereis \'n PIN om toegang tot jou rekening te kry';
+
+  @override
+  String get changePin => 'Verander PIN';
+
+  @override
+  String get setNewPinCode => 'Stel \'n nuwe PIN-kode';
+
+  @override
+  String get removePin => 'Verwyder PIN';
+
+  @override
+  String get removePinProtection => 'Verwyder PIN-kodebeskerming';
+
+  @override
+  String get screensaver => 'Skermbeveiliging';
+
+  @override
+  String get inAppScreensaver => 'In-App skermbewaarder';
+
+  @override
+  String get enableBuiltInScreensaver =>
+      'Aktiveer die ingeboude skermbewaarder';
+
+  @override
+  String get mode => 'Modus';
+
+  @override
+  String get libraryArt => 'Biblioteekkuns';
+
+  @override
+  String get logo => 'Logo';
+
+  @override
+  String get clock => 'Horlosie';
+
+  @override
+  String get timeout => 'Uitteltyd';
+
+  @override
+  String minutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get dimmingLevel => 'Verduistering Vlak';
+
+  @override
+  String get maxAgeRating => 'Maksimum ouderdomsgradering';
+
+  @override
+  String get any => 'Enige';
+
+  @override
+  String agePlusValue(int age) {
+    return '$age+';
+  }
+
+  @override
+  String get requireAgeRating => 'Vereis ouderdomsgradering';
+
+  @override
+  String get onlyShowRatedContent => 'Wys slegs gegradeerde inhoud';
+
+  @override
+  String get showClock => 'Wys Klok';
+
+  @override
+  String get displayClockDuringScreensaver =>
+      'Vertoon klok tydens skermbewaarder';
+
+  @override
+  String get clockModeStatic => 'Staties';
+
+  @override
+  String get clockModeBouncing => 'Bonsend';
+
+  @override
+  String get rottenTomatoesCritics => 'Vrot tamaties (kritici)';
+
+  @override
+  String get rottenTomatoesAudience => 'Vrot tamaties (gehoor)';
+
+  @override
+  String get imdb => 'IMDb';
+
+  @override
+  String get tmdb => 'TMDB';
+
+  @override
+  String get metacritic => 'Metakritiek';
+
+  @override
+  String get metacriticUser => 'Metakritiek (gebruiker)';
+
+  @override
+  String get trakt => 'Trakt';
+
+  @override
+  String get letterboxd => 'Letterboxd';
+
+  @override
+  String get myAnimeList => 'MyAnimeList';
+
+  @override
+  String get aniList => 'AniList';
+
+  @override
+  String get communityRating => 'Gemeenskapgradering';
+
+  @override
+  String get ratings => 'Graderings';
+
+  @override
+  String get additionalRatings => 'Bykomende graderings';
+
+  @override
+  String get showMdbListAndTmdbRatings => 'Wys MDBList- en TMDB-graderings';
+
+  @override
+  String get ratingLabels => 'Graderingsetikette';
+
+  @override
+  String get showLabelsNextToIcons => 'Wys etikette langs gradering-ikone';
+
+  @override
+  String get ratingBadges => 'Graderingskentekens';
+
+  @override
+  String get showDecorativeBadges =>
+      'Wys dekoratiewe kentekens agter graderings';
+
+  @override
+  String get episodeRatings => 'Episode Graderings';
+
+  @override
+  String get showRatingsOnEpisodes => 'Wys graderings op individuele episodes';
+
+  @override
+  String get ratingSources => 'Beoordeling Bronne';
+
+  @override
+  String get ratingSourcesDescription =>
+      'Aktiveer en herrangskik die graderingsbronne wat regdeur die toepassing gewys word';
+
+  @override
+  String get pluginLabel => 'Moonbase-inprop';
+
+  @override
+  String get pluginDetected => 'Inprop bespeur';
+
+  @override
+  String get pluginNotDetected => 'Inprop nie opgespoor nie';
+
+  @override
+  String get pluginDetectedDescription =>
+      'Bediener-inprop bespeur. Sinkronisering word outomaties geaktiveer die eerste keer dat die inprop gevind word.';
+
+  @override
+  String get pluginNotDetectedDescription =>
+      'Bedienerinprop word nie tans bespeur nie. Plaaslike instellings gebruik steeds hul gestoorde waardes of ingeboude verstekke.';
+
+  @override
+  String pluginStatusVersion(String status, String version) {
+    return '$status\nWeergawe: $version';
+  }
+
+  @override
+  String get availableServices => 'Beskikbare dienste';
+
+  @override
+  String get serverPluginSync => 'Bediener-inpropsinkronisering';
+
+  @override
+  String get syncSettingsWithPlugin =>
+      'Sinkroniseer instellings met die bedienerinprop';
+
+  @override
+  String get whatSyncControls => 'Wat sinchroniseer beheer';
+
+  @override
+  String get syncControlsDescription =>
+      'Sinkronisering beheer slegs of inprop-gesteunde instellings na die bediener gedruk en van die bediener af getrek word. Profielkeuse en profielsinkroniseringsaksies is in Pasmaakinstellings wanneer inpropsinkronisering geaktiveer is.';
+
+  @override
+  String get recentRequests => 'Onlangse versoeke';
+
+  @override
+  String get recentlyAdded => 'Onlangs bygevoeg';
+
+  @override
+  String get trending => 'Tans gewild';
+
+  @override
+  String get popularMovies => 'Gewilde flieks';
+
+  @override
+  String get movieGenres => 'Fliek Genres';
+
+  @override
+  String get upcomingMovies => 'Komende flieks';
+
+  @override
+  String get studios => 'Ateljees';
+
+  @override
+  String get popularSeries => 'Gewilde reeks';
+
+  @override
+  String get seriesGenres => 'Reeks Genres';
+
+  @override
+  String get upcomingSeries => 'Komende reeks';
+
+  @override
+  String get networks => 'Netwerke';
+
+  @override
+  String get tags => 'Tags';
+
+  @override
+  String get genresAndTags => 'Genres and Tags';
+
+  @override
+  String get seerrDiscoveryRows => 'Ontdek';
+
+  @override
+  String get yourWatchlist => 'Your Watchlist';
+
+  @override
+  String get resetRowsToDefaults => 'Stel rye terug na verstek';
+
+  @override
+  String get enableSeerr => 'Aktiveer Ontdek';
+
+  @override
+  String get showSeerrInNavigation =>
+      'Wys Ontdek in navigasie (moet op die bediener opgestel wees)';
+
+  @override
+  String get seerrUnavailable =>
+      'Onbeskikbaar omdat Ontdek op die bediener afgeskakel is.';
+
+  @override
+  String get nsfwFilter => 'NSFW-filter';
+
+  @override
+  String get hideAdultContent => 'Versteek volwasse inhoud in resultate';
+
+  @override
+  String get seerrNotificationsSection => 'Kennisgewings';
+
+  @override
+  String get seerrNotifyNewRequestsTitle => 'Kennisgewings vir nuwe versoeke';
+
+  @override
+  String get seerrNotifyNewRequestsSubtitle =>
+      'Stel my in kennis wanneer iemand \'n versoek indien';
+
+  @override
+  String get seerrNotifyLibraryAddedTitle => 'Versoekopdaterings';
+
+  @override
+  String get seerrNotifyLibraryAddedSubtitle =>
+      'Goedgekeur, afgekeur en by jou biblioteek gevoeg';
+
+  @override
+  String get seerrNotifyIssuesTitle => 'Kwessie-opdaterings';
+
+  @override
+  String get seerrNotifyIssuesSubtitle =>
+      'Nuwe kwessies, antwoorde en oplossings';
+
+  @override
+  String get seerrNotifyNewMediaTitle => 'New media added';
+
+  @override
+  String get seerrNotifyNewMediaSubtitle => 'Anything new added to the library';
+
+  @override
+  String loggedInAs(String username) {
+    return 'Aangeteken as: $username';
+  }
+
+  @override
+  String get discoverRows => 'Ontdek-bladsy';
+
+  @override
+  String get discoverRowsDescriptionPlugin =>
+      'Kies die rye om op die Ontdek-bladsy te wys. Sleep om te herrangskik. Jou volgorde volg jou na jou ander toestelle.';
+
+  @override
+  String get discoverRowsDescription =>
+      'Kies die rye om op die Ontdek-bladsy te wys. Sleep om te herrangskik.';
+
+  @override
+  String get enabled => 'Geaktiveer';
+
+  @override
+  String get hidden => 'Versteek';
+
+  @override
+  String get aboutTitle => 'Oor';
+
+  @override
+  String versionValue(String version) {
+    return 'Weergawe $version';
+  }
+
+  @override
+  String get openSourceLicenses => 'Oopbron-lisensies';
+
+  @override
+  String get sourceCode => 'Bronkode';
+
+  @override
+  String get sourceCodeUrl => 'https://github.com/Moonfin-Client/Moonfin-Core';
+
+  @override
+  String get checkForUpdatesNow => 'Kyk nou vir opdaterings';
+
+  @override
+  String get checksLatestDesktopRelease =>
+      'Gaan die nuutste rekenaarvrystelling vir hierdie platform na';
+
+  @override
+  String get youAreUpToDate => 'Jy is op datum.';
+
+  @override
+  String get couldNotCheckForUpdates => 'Kon nie nou vir opdaterings kyk nie.';
+
+  @override
+  String get noCompatibleUpdate =>
+      'Geen versoenbare opdateringspakket vir hierdie platform gevind nie.';
+
+  @override
+  String get updateChecksNotSupported =>
+      'Opdateringskontroles word nie op hierdie platform ondersteun nie.';
+
+  @override
+  String get updateNotificationsDisabled =>
+      'Opdateringskennisgewings is gedeaktiveer.';
+
+  @override
+  String get pleaseWaitBeforeChecking => 'Wag asseblief voor jy weer nagaan.';
+
+  @override
+  String get latestUpdateAlreadyShown => 'Jongste opdatering is reeds gewys.';
+
+  @override
+  String get updateAvailable => 'Opdatering beskikbaar.';
+
+  @override
+  String updateAvailableVersion(String version) {
+    return 'Opdatering beskikbaar: v$version';
+  }
+
+  @override
+  String get updateNotifications => 'Dateer kennisgewings op';
+
+  @override
+  String get showWhenUpdatesAvailable =>
+      'Wys wanneer opdaterings beskikbaar is';
+
+  @override
+  String updateAvailableTitle(String version) {
+    return 'v$version Beskikbaar';
+  }
+
+  @override
+  String get readReleaseNotes => 'Lees vrystellingsnotas';
+
+  @override
+  String get downloadingUpdate => 'Laai tans opdatering af...';
+
+  @override
+  String get updateDownloadFailed =>
+      'Kon nie opdateer aflaai nie. Probeer asseblief weer.';
+
+  @override
+  String get openReleasesPage => 'Maak vrystellingsbladsy oop';
+
+  @override
+  String get navigation => 'Navigasie';
+
+  @override
+  String get watchedIndicatorsBackdrops => 'Gekykte aanwysers, agtergronde';
+
+  @override
+  String get focusColorWatchedIndicatorsBackdrops =>
+      'Fokuskleur, gekykte aanwysers, agtergronde';
+
+  @override
+  String get navbarStyleToolbarAppearance =>
+      'Navbar styl, nutsbalk knoppies, voorkoms';
+
+  @override
+  String get reorderToggleHomeRows => 'Herrangskik en wissel tuisrye';
+
+  @override
+  String get featuredContentAppearance => 'Uitgestalte inhoud, voorkoms';
+
+  @override
+  String get posterSizeImageTypeFolderView =>
+      'Plakkaatgrootte, beeldtipe, voueraansig';
+
+  @override
+  String get mdbListTmdbRatingSources => 'MDBList, TMDB en graderingsbronne';
+
+  @override
+  String get storageLimit => 'Bergingslimiet';
+
+  @override
+  String get noLimit => 'Geen beperking nie';
+
+  @override
+  String gbValue(String value) {
+    return '$value GB';
+  }
+
+  @override
+  String mbValue(int value) {
+    return '$value MB';
+  }
+
+  @override
+  String get imageCacheLimit => 'Beeldkas-limiet';
+
+  @override
+  String get clearImageCache => 'Maak beeldkas skoon';
+
+  @override
+  String get imageCacheCleared => 'Beeldkas skoongemaak';
+
+  @override
+  String get clear => 'Vee uit';
+
+  @override
+  String get browse => 'Blaai deur';
+
+  @override
+  String get seerr => 'Ontdek';
+
+  @override
+  String get noResults => 'Geen resultate nie';
+
+  @override
+  String get seerrAvailableStatus => 'Beskikbaar';
+
+  @override
+  String get seerrRequestedStatus => 'Versoek';
+
+  @override
+  String get seerrDownloading => 'Downloading';
+
+  @override
+  String seerrDownloadingSize(String done, String total) {
+    return 'Downloading · $done / $total';
+  }
+
+  @override
+  String seerrDownloadedOfTotal(String done, String total) {
+    return '$done / $total';
+  }
+
+  @override
+  String seerrPercentValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String seerrDownloadingPercent(int percent) {
+    return 'Laai af · $percent%';
+  }
+
+  @override
+  String get seerrImportingStatus => 'Voer in';
+
+  @override
+  String itemsCount(int count) {
+    return '$count Items';
+  }
+
+  @override
+  String get seerrSettings => 'Ontdek-instellings';
+
+  @override
+  String get requestMore => 'Versoek meer';
+
+  @override
+  String get requestMore4k => 'Request More in 4K';
+
+  @override
+  String get request => 'Versoek';
+
+  @override
+  String get request4k => 'Request 4K';
+
+  @override
+  String get requested4k => '4K Requested';
+
+  @override
+  String get cancelRequest => 'Kanselleer versoek';
+
+  @override
+  String get cancelRequest4k => 'Cancel 4K Request';
+
+  @override
+  String get playInMoonfin => 'Speel in Moon TV';
+
+  @override
+  String requestedByName(String name) {
+    return 'Versoek deur $name';
+  }
+
+  @override
+  String get manageRequests => 'Manage Requests';
+
+  @override
+  String get watchlist => 'Watchlist';
+
+  @override
+  String get onWatchlist => 'On Watchlist';
+
+  @override
+  String get approve => 'Keur goed';
+
+  @override
+  String get declineAction => 'Weier';
+
+  @override
+  String get similar => 'Soortgelyk';
+
+  @override
+  String get recommendations => 'Aanbevelings';
+
+  @override
+  String cancelRequestForTitle(String title) {
+    return 'Kanselleer versoek vir \"$title\"?';
+  }
+
+  @override
+  String cancelCountRequestsForTitle(int count, String title) {
+    return 'Kanselleer $count versoeke vir \"$title\"?';
+  }
+
+  @override
+  String get keep => 'Hou';
+
+  @override
+  String get itemNotFoundInLibrary =>
+      'Item nie in jou Moon TV-biblioteek gevind nie';
+
+  @override
+  String get errorSearchingLibrary => 'Kon nie biblioteek soek nie';
+
+  @override
+  String budgetAmount(String amount) {
+    return 'Begroting: \$$amount';
+  }
+
+  @override
+  String revenueAmount(String amount) {
+    return 'Inkomste: \$$amount';
+  }
+
+  @override
+  String seasonsCount(int count, String label) {
+    return '$count $label';
+  }
+
+  @override
+  String requestSeriesOrMovie(String type) {
+    return 'Versoek $type';
+  }
+
+  @override
+  String requestSeriesOrMovie4k(String type) {
+    return 'Request 4K $type';
+  }
+
+  @override
+  String get submitRequest => 'Dien Versoek in';
+
+  @override
+  String get allSeasons => 'Alle Seisoene';
+
+  @override
+  String get seerrSeriesContinuing =>
+      'Series Continuing · Future Seasons Can Be Requested';
+
+  @override
+  String get advancedOptions => 'Gevorderde Opsies';
+
+  @override
+  String get noServiceServersConfigured =>
+      'Geen diensbedieners is opgestel nie';
+
+  @override
+  String get server => 'Bediener';
+
+  @override
+  String get qualityProfile => 'Kwaliteit profiel';
+
+  @override
+  String get rootFolder => 'Wortelgids';
+
+  @override
+  String get showMore => 'Wys meer';
+
+  @override
+  String get appearances => 'Verskynings';
+
+  @override
+  String get crewSection => 'Bemanning';
+
+  @override
+  String ageValue(int age) {
+    return 'ouderdom $age';
+  }
+
+  @override
+  String get noRequests => 'Geen versoeke nie';
+
+  @override
+  String get pendingStatus => 'Hangende';
+
+  @override
+  String get declinedStatus => 'Geweier';
+
+  @override
+  String get partiallyAvailable => 'Gedeeltelik beskikbaar';
+
+  @override
+  String get downloadingStatus => 'Laai tans af';
+
+  @override
+  String get approvedStatus => 'Goedgekeur';
+
+  @override
+  String get notRequestedStatus => 'Nie versoek nie';
+
+  @override
+  String get blocklistedStatus => 'Geblokkeer';
+
+  @override
+  String get deletedStatus => 'Geskrap';
+
+  @override
+  String get failedStatus => 'Misluk';
+
+  @override
+  String get processingStatus => 'Verwerk tans';
+
+  @override
+  String modifiedByName(String name) {
+    return 'Gewysig deur $name';
+  }
+
+  @override
+  String get completedStatus => 'Voltooi';
+
+  @override
+  String get requestErrorDuplicate => 'Hierdie titel is reeds versoek';
+
+  @override
+  String get requestErrorQuota => 'Versoeklimiet bereik';
+
+  @override
+  String get requestErrorBlocklisted => 'Hierdie titel is geblokkeer';
+
+  @override
+  String get requestErrorNoSeasons => 'Geen seisoene oor om te versoek nie';
+
+  @override
+  String get requestErrorPermission =>
+      'Jy het nie toestemming om hierdie versoek te maak nie';
+
+  @override
+  String get seerrRequestsTitle => 'Versoeke';
+
+  @override
+  String get seerrIssuesTitle => 'Kwessies';
+
+  @override
+  String get sortNewest => 'Nuutste';
+
+  @override
+  String get sortLastModified => 'Laas gewysig';
+
+  @override
+  String get noIssues => 'Geen kwessies nie';
+
+  @override
+  String movieQuotaRemaining(int remaining, int limit) {
+    return '$remaining van $limit fliekversoeke oor';
+  }
+
+  @override
+  String seasonQuotaRemaining(int remaining, int limit) {
+    return '$remaining van $limit seisoenversoeke oor';
+  }
+
+  @override
+  String partOfCollectionName(String name) {
+    return 'Deel van $name';
+  }
+
+  @override
+  String get viewCollection => 'Bekyk versameling';
+
+  @override
+  String get requestCollection => 'Versoek versameling';
+
+  @override
+  String collectionMoviesSummary(int total, int available) {
+    return '$total flieks · $available beskikbaar';
+  }
+
+  @override
+  String requestMoviesCount(int count) {
+    return 'Versoek $count flieks';
+  }
+
+  @override
+  String requestingProgress(int current, int total) {
+    return 'Versoek tans $current van $total...';
+  }
+
+  @override
+  String requestedMoviesCount(int count) {
+    return '$count flieks versoek';
+  }
+
+  @override
+  String requestedMoviesPartial(int ok, int total) {
+    return '$ok van $total flieks versoek';
+  }
+
+  @override
+  String get collectionAllRequested =>
+      'Alle flieks is reeds beskikbaar of versoek';
+
+  @override
+  String get reportIssue => 'Rapporteer kwessie';
+
+  @override
+  String get issueTypeVideo => 'Video';
+
+  @override
+  String get issueTypeAudio => 'Oudio';
+
+  @override
+  String get whatsWrong => 'Wat is verkeerd?';
+
+  @override
+  String get allEpisodes => 'Alle episodes';
+
+  @override
+  String get episode => 'Episode';
+
+  @override
+  String get openStatus => 'Oop';
+
+  @override
+  String get resolvedStatus => 'Opgelos';
+
+  @override
+  String get resolveAction => 'Los op';
+
+  @override
+  String get reopenAction => 'Heropen';
+
+  @override
+  String reportedByName(String name) {
+    return 'Gerapporteer deur $name';
+  }
+
+  @override
+  String commentsCount(int count) {
+    return '$count kommentare';
+  }
+
+  @override
+  String get addComment => 'Voeg \'n kommentaar by';
+
+  @override
+  String get deleteIssueConfirm => 'Vee hierdie kwessie uit?';
+
+  @override
+  String get submitReport => 'Dien verslag in';
+
+  @override
+  String get tmdbScore => 'TMDB-telling';
+
+  @override
+  String get releaseDateLabel => 'Vrystellingsdatum';
+
+  @override
+  String get firstAirDateLabel => 'Eerste lugdatum';
+
+  @override
+  String get revenueLabel => 'Inkomste';
+
+  @override
+  String get runtimeLabel => 'Looptyd';
+
+  @override
+  String get budgetLabel => 'Begroting';
+
+  @override
+  String get originalLanguageLabel => 'Oorspronklike taal';
+
+  @override
+  String get seasonsLabel => 'Seisoene';
+
+  @override
+  String get episodesLabel => 'Episodes';
+
+  @override
+  String get access => 'Toegang';
+
+  @override
+  String get add => 'Voeg by';
+
+  @override
+  String get address => 'Adres';
+
+  @override
+  String get analytics => 'Ontleding';
+
+  @override
+  String get catalog => 'Katalogus';
+
+  @override
+  String get content => 'Inhoud';
+
+  @override
+  String get copy => 'Kopieer';
+
+  @override
+  String get create => 'Skep';
+
+  @override
+  String get disable => 'Deaktiveer';
+
+  @override
+  String get done => 'Klaar';
+
+  @override
+  String get edit => 'Wysig';
+
+  @override
+  String get encoding => 'Enkodering';
+
+  @override
+  String get error => 'Fout';
+
+  @override
+  String get forward => 'Vorentoe';
+
+  @override
+  String get general => 'Algemeen';
+
+  @override
+  String get go => 'Gaan';
+
+  @override
+  String get install => 'Installeer';
+
+  @override
+  String get installed => 'Geïnstalleer';
+
+  @override
+  String get interval => 'Interval';
+
+  @override
+  String get name => 'Naam';
+
+  @override
+  String get networking => 'Netwerk';
+
+  @override
+  String get next => 'Volgende';
+
+  @override
+  String get path => 'Pad';
+
+  @override
+  String get paused => 'Onderbreek';
+
+  @override
+  String get permissions => 'Toestemmings';
+
+  @override
+  String get play => 'Speel';
+
+  @override
+  String get pause => 'Onderbreek';
+
+  @override
+  String get processing => 'Verwerking';
+
+  @override
+  String get profile => 'Profiel';
+
+  @override
+  String get provider => 'Verskaffer';
+
+  @override
+  String get refresh => 'Verfris';
+
+  @override
+  String get remote => 'Afstandsbeheer';
+
+  @override
+  String get rename => 'Hernoem';
+
+  @override
+  String get revoke => 'Herroep';
+
+  @override
+  String get role => 'Rol';
+
+  @override
+  String get root => 'Wortel';
+
+  @override
+  String get run => 'Hardloop';
+
+  @override
+  String get search => 'Soek';
+
+  @override
+  String get select => 'Kies';
+
+  @override
+  String get send => 'Stuur';
+
+  @override
+  String get sessions => 'Sessies';
+
+  @override
+  String get set => 'Stel';
+
+  @override
+  String get status => 'Status';
+
+  @override
+  String get stop => 'Stop';
+
+  @override
+  String get streaming => 'Stroom';
+
+  @override
+  String get time => 'Tyd';
+
+  @override
+  String get trickplay => 'Trickplay';
+
+  @override
+  String get uninstall => 'Deïnstalleer';
+
+  @override
+  String get up => 'Op';
+
+  @override
+  String get update => 'Dateer op';
+
+  @override
+  String get upload => 'Laai op';
+
+  @override
+  String get unmute => 'Ontdemp';
+
+  @override
+  String get mute => 'Demp';
+
+  @override
+  String get branding => 'Handelsmerk';
+
+  @override
+  String get adminDrawerDashboard => 'Kontrolepaneel';
+
+  @override
+  String get adminDrawerAnalytics => 'Ontleding';
+
+  @override
+  String get adminDrawerSettings => 'Instellings';
+
+  @override
+  String get adminDrawerBranding => 'Handelsmerk';
+
+  @override
+  String get adminDrawerUsers => 'Gebruikers';
+
+  @override
+  String get adminDrawerLibraries => 'Biblioteke';
+
+  @override
+  String get adminDrawerDisplay => 'Vertoon';
+
+  @override
+  String get adminDrawerMetadata => 'Metadata';
+
+  @override
+  String get adminDrawerNfo => 'NFO-instellings';
+
+  @override
+  String get adminDrawerTranscoding => 'Transkodering';
+
+  @override
+  String get adminDrawerResume => 'Hervat';
+
+  @override
+  String get adminDrawerStreaming => 'Stroom';
+
+  @override
+  String get adminDrawerTrickplay => 'Trickplay';
+
+  @override
+  String get adminDrawerDevices => 'Toestelle';
+
+  @override
+  String get adminDrawerActivity => 'Aktiwiteit';
+
+  @override
+  String get adminDrawerNetworking => 'Netwerk';
+
+  @override
+  String get adminDrawerApiKeys => 'API-sleutels';
+
+  @override
+  String get adminDrawerBackups => 'Rugsteun';
+
+  @override
+  String get adminDrawerLogs => 'Logboeke';
+
+  @override
+  String get adminDrawerScheduledTasks => 'Geskeduleerde take';
+
+  @override
+  String get adminDrawerPlugins => 'Inproppe';
+
+  @override
+  String get adminDrawerRepositories => 'Bewaarplekke';
+
+  @override
+  String get adminDrawerLiveTv => 'Regstreekse TV';
+
+  @override
+  String get adminExitTooltip => 'Verlaat Admin';
+
+  @override
+  String get adminDashboardLoadFailed => 'Kon nie kontroleskerm laai nie';
+
+  @override
+  String get adminMediaOverview => 'Media-oorsig';
+
+  @override
+  String get adminMediaTotalsError => 'Kon nie bedienermediatotale laai nie.';
+
+  @override
+  String get adminMediaOverviewSubtitle =>
+      '\'n Vinnige lees oor hoeveel inhoud op hierdie bediener is.';
+
+  @override
+  String adminPluginUpdatesAvailable(int count) {
+    return 'Inpropopdaterings beskikbaar: $count';
+  }
+
+  @override
+  String adminPluginsRequiringRestart(int count) {
+    return 'Inproppe wat herbegin vereis: $count';
+  }
+
+  @override
+  String adminFailedScheduledTasks(int count) {
+    return 'Mislukte geskeduleerde take: $count';
+  }
+
+  @override
+  String adminRecentAlertEntries(int count) {
+    return 'Onlangse waarskuwing/foutinskrywings: $count';
+  }
+
+  @override
+  String get analyticsMediaDistribution => 'Mediaverspreiding';
+
+  @override
+  String get analyticsVideoCodecs => 'Video-kodeks';
+
+  @override
+  String get analyticsAudioCodecs => 'Oudio-kodeks';
+
+  @override
+  String get analyticsContainers => 'Houers';
+
+  @override
+  String get analyticsTopGenres => 'Topgenres';
+
+  @override
+  String get analyticsReleaseYears => 'Vrystellingsjare';
+
+  @override
+  String get analyticsContentRatings => 'Inhoudgraderings';
+
+  @override
+  String get analyticsRuntimeBuckets => 'Runtime Emmers';
+
+  @override
+  String get analyticsFileFormats => 'Lêerformate';
+
+  @override
+  String get analyticsNoData => 'Geen data beskikbaar nie.';
+
+  @override
+  String get adminServerInfo => 'Bediener inligting';
+
+  @override
+  String get adminRestartPending => 'Herbegin Hangende';
+
+  @override
+  String get adminServerPaths => 'Bedienerpaaie';
+
+  @override
+  String get adminServerActions => 'Bedieneraksies';
+
+  @override
+  String get adminRestartServer => 'Herbegin bediener';
+
+  @override
+  String get adminShutdownServer => 'Sluit bediener af';
+
+  @override
+  String get adminScanLibraries => 'Skandeer biblioteke';
+
+  @override
+  String get adminLibraryScanStarted => 'Biblioteekskandering het begin';
+
+  @override
+  String errorGeneric(String error) {
+    return 'Fout: $error';
+  }
+
+  @override
+  String get adminServerRebootInProgress => 'Bediener herlaai aan die gang';
+
+  @override
+  String get adminServerRebootMessage =>
+      'Bediener herlaai aan die gang, herbegin asseblief Moon TV';
+
+  @override
+  String get adminActiveSessions => 'Aktiewe sessies';
+
+  @override
+  String get adminSessionsLoadFailed => 'Kon nie sessies laai nie';
+
+  @override
+  String get adminNoActiveSessions => 'Geen aktiewe sessies nie';
+
+  @override
+  String get adminRecentActivity => 'Onlangse aktiwiteit';
+
+  @override
+  String get adminNoRecentActivity => 'Geen onlangse aktiwiteit nie';
+
+  @override
+  String adminCommandFailed(String error) {
+    return 'Opdrag misluk: $error';
+  }
+
+  @override
+  String get adminSendMessage => 'Stuur Boodskap';
+
+  @override
+  String get adminMessageTextHint => 'Boodskap teks';
+
+  @override
+  String get adminSetVolume => 'Stel volume';
+
+  @override
+  String get sessionPrev => 'Vorige';
+
+  @override
+  String get sessionRewind => 'Spoel terug';
+
+  @override
+  String get sessionForward => 'Vorentoe';
+
+  @override
+  String get sessionNext => 'Volgende';
+
+  @override
+  String get sessionVolumeDown => 'Vol -';
+
+  @override
+  String get sessionVolumeUp => 'Vol +';
+
+  @override
+  String get uhd4k => '4K';
+
+  @override
+  String get nowPlaying => 'Speel nou';
+
+  @override
+  String get volume => 'Volume';
+
+  @override
+  String get actions => 'Aksies';
+
+  @override
+  String get videoCodec => 'Video-kodek';
+
+  @override
+  String get audioCodec => 'Oudio-kodek';
+
+  @override
+  String get hwAccel => 'HW-versnelling';
+
+  @override
+  String get completion => 'Voltooiing';
+
+  @override
+  String get direct => 'Direkte';
+
+  @override
+  String get adminDisconnect => 'Ontkoppel';
+
+  @override
+  String get failedToLoad => 'Kon nie laai nie';
+
+  @override
+  String get adminClearDates => 'Duidelike datums';
+
+  @override
+  String get adminActivitySeverityAll => 'Alle ernsgrade';
+
+  @override
+  String get adminActivityDateRange => 'Datumreeks';
+
+  @override
+  String adminActivityLoadFailed(String error) {
+    return 'Kon nie aktiwiteitlogboek laai nie: $error';
+  }
+
+  @override
+  String get adminNoActivityEntries => 'Geen aktiwiteitsinskrywings nie';
+
+  @override
+  String get adminEditDeviceName => 'Wysig Toestelnaam';
+
+  @override
+  String get adminCustomName => 'Gepasmaakte naam';
+
+  @override
+  String get adminDeviceNameUpdated => 'Toestelnaam is opgedateer';
+
+  @override
+  String adminDeviceUpdateFailed(String error) {
+    return 'Kon nie toestel opdateer nie: $error';
+  }
+
+  @override
+  String get adminDeleteDevice => 'Vee Toestel uit';
+
+  @override
+  String get adminDeviceDeleted => 'Toestel is uitgevee';
+
+  @override
+  String adminDeviceDeleteFailed(String error) {
+    return 'Kon nie toestel uitvee nie: $error';
+  }
+
+  @override
+  String adminRemoveDeviceConfirm(String name) {
+    return 'Verwyder toestel \'$name\'? Die gebruiker sal weer op hierdie toestel moet aanmeld.';
+  }
+
+  @override
+  String get adminDeleteAllDevices => 'Vee alle toestelle uit';
+
+  @override
+  String adminDeleteAllDevicesConfirm(int count) {
+    return 'Verwyder $count toestelle? Geaffekteerde gebruikers sal weer moet aanmeld. Jou huidige toestel word nie geraak nie.';
+  }
+
+  @override
+  String get adminDevicesDeletedAll => 'Toestelle verwyder';
+
+  @override
+  String adminDevicesDeletedPartial(int count) {
+    return 'Sommige toestelle is verwyder; $count kon nie verwyder word nie.';
+  }
+
+  @override
+  String get adminDevicesLoadFailed => 'Kon nie toestelle laai nie';
+
+  @override
+  String get adminSearchDevices => 'Soek toestelle';
+
+  @override
+  String get adminThisDevice => 'Hierdie Toestel';
+
+  @override
+  String get adminEditName => 'Wysig Naam';
+
+  @override
+  String get adminLibrariesLoadFailed => 'Kon nie biblioteke laai nie';
+
+  @override
+  String get adminNoLibraries => 'Geen biblioteke opgestel nie';
+
+  @override
+  String get adminScanAllLibraries => 'Skandeer alle biblioteke';
+
+  @override
+  String get adminAddLibrary => 'Voeg biblioteek by';
+
+  @override
+  String adminScanFailed(String error) {
+    return 'Kon nie skandering begin nie: $error';
+  }
+
+  @override
+  String get adminRenameLibrary => 'Hernoem biblioteek';
+
+  @override
+  String get adminNewName => 'Nuwe naam';
+
+  @override
+  String adminLibraryRenamed(String name) {
+    return 'Biblioteek hernoem na \"$name\"';
+  }
+
+  @override
+  String adminRenameFailed(String error) {
+    return 'Kon nie hernoem nie: $error';
+  }
+
+  @override
+  String get adminDeleteLibrary => 'Vee biblioteek uit';
+
+  @override
+  String adminLibraryDeleted(String name) {
+    return 'Biblioteek \"$name\" is uitgevee';
+  }
+
+  @override
+  String adminLibraryDeleteFailed(String error) {
+    return 'Kon nie biblioteek uitvee nie: $error';
+  }
+
+  @override
+  String adminAddPathFailed(String error) {
+    return 'Kon nie pad byvoeg nie: $error';
+  }
+
+  @override
+  String get adminRemovePath => 'Verwyder Pad';
+
+  @override
+  String adminRemovePathConfirm(String path) {
+    return 'Verwyder \"$path\" uit hierdie biblioteek?';
+  }
+
+  @override
+  String adminRemovePathFailed(String error) {
+    return 'Kon nie pad verwyder nie: $error';
+  }
+
+  @override
+  String get adminLibraryOptionsSaved => 'Biblioteekopsies gestoor';
+
+  @override
+  String adminLibraryOptionsSaveFailed(String error) {
+    return 'Kon nie opsies stoor nie: $error';
+  }
+
+  @override
+  String get adminLibraryLoadFailed => 'Kon nie biblioteek laai nie';
+
+  @override
+  String get adminNoMediaPaths => 'Geen mediapaaie is opgestel nie';
+
+  @override
+  String get adminAddPath => 'Voeg pad by';
+
+  @override
+  String get adminBrowseFilesystem => 'Blaai deur bedienerlêerstelsel:';
+
+  @override
+  String get adminSaveOptions => 'Stoor opsies';
+
+  @override
+  String get adminPreferredMetadataLanguage => 'Voorkeur metadatataal';
+
+  @override
+  String get adminMetadataLanguageHint => 'bv. en, de, fr';
+
+  @override
+  String get adminMetadataCountryCode => 'Metadata landkode';
+
+  @override
+  String get adminMetadataCountryHint => 'bv. VSA, DE, FR';
+
+  @override
+  String get adminLibraryTabPaths => 'Paaie';
+
+  @override
+  String get adminLibraryTabOptions => 'Opsies';
+
+  @override
+  String get adminLibraryTabDownloaders => 'Aflaaiers';
+
+  @override
+  String get adminLibMetadataSavers => 'Metadata-stoorders';
+
+  @override
+  String get adminLibSubtitleDownloaders => 'Onderskrif-aflaaiers';
+
+  @override
+  String get adminLibLyricDownloaders => 'Lirieke-aflaaiers';
+
+  @override
+  String adminLibMetadataDownloadersFor(String type) {
+    return 'Metadata-aflaaiers: $type';
+  }
+
+  @override
+  String adminLibImageFetchersFor(String type) {
+    return 'Beeldophalers: $type';
+  }
+
+  @override
+  String get adminLibNoDownloaders =>
+      'Hierdie bediener bied geen aflaaiers vir hierdie biblioteektipe nie.';
+
+  @override
+  String get adminLibrarySectionGeneral => 'Algemeen';
+
+  @override
+  String get adminLibrarySectionMetadata => 'Metadata';
+
+  @override
+  String get adminLibrarySectionEmbedded => 'Ingebedde inligting';
+
+  @override
+  String get adminLibrarySectionSubtitles => 'Onderskrifte';
+
+  @override
+  String get adminLibrarySectionImages => 'Beelde';
+
+  @override
+  String get adminLibrarySectionSeries => 'Reekse';
+
+  @override
+  String get adminLibrarySectionMusic => 'Musiek';
+
+  @override
+  String get adminLibrarySectionMovies => 'Flieks';
+
+  @override
+  String get adminLibRealtimeMonitor => 'Aktiveer intydse monitering';
+
+  @override
+  String get adminLibRealtimeMonitorHint =>
+      'Bespeur lêerveranderinge en verwerk hulle outomaties.';
+
+  @override
+  String get adminLibArchiveMediaFiles => 'Hanteer argiewe as medialêers';
+
+  @override
+  String get adminLibEnablePhotos => 'Wys foto\'s';
+
+  @override
+  String get adminLibSaveLocalMetadata => 'Stoor kunswerk in mediavouers';
+
+  @override
+  String get adminLibRefreshInterval => 'Outomatiese metadata-verfrissing';
+
+  @override
+  String get adminLibRefreshNever => 'Nooit';
+
+  @override
+  String get adminLibDefault => 'Verstek';
+
+  @override
+  String get adminLibDisplayTitle => 'Vertoon';
+
+  @override
+  String get adminLibDisplaySection => 'Biblioteekvertoning';
+
+  @override
+  String get adminLibFolderView =>
+      'Wys \'n vouer-aansig om gewone mediavouers te vertoon';
+
+  @override
+  String get adminLibSpecialsInSeasons =>
+      'Wys spesiale episodes binne die seisoene waarin hulle uitgesaai is';
+
+  @override
+  String get adminLibGroupMovies => 'Groepeer flieks in versamelings';
+
+  @override
+  String get adminLibGroupShows => 'Groepeer reekse in versamelings';
+
+  @override
+  String get adminLibExternalSuggestions => 'Wys eksterne inhoud in voorstelle';
+
+  @override
+  String get adminLibDateAddedSection => 'Gedrag van datum bygevoeg';
+
+  @override
+  String get adminLibDateAddedLabel => 'Gebruik datum bygevoeg vanaf';
+
+  @override
+  String get adminLibDateAddedImport =>
+      'Datum waarop dit in die biblioteek geskandeer is';
+
+  @override
+  String get adminLibDateAddedFile => 'Datum waarop die lêer geskep is';
+
+  @override
+  String get adminLibMetadataTitle => 'Metadata en beelde';
+
+  @override
+  String get adminLibMetadataLangSection => 'Voorkeurtaal vir metadata';
+
+  @override
+  String get adminLibChaptersSection => 'Hoofstukke';
+
+  @override
+  String get adminLibDummyChapterDuration =>
+      'Duur van plekhouer-hoofstukke (sekondes)';
+
+  @override
+  String get adminLibDummyChapterDurationHint =>
+      'Lengte van hoofstukke wat geskep word vir media wat geen het nie. Stel op 0 om af te skakel.';
+
+  @override
+  String get adminLibChapterImageResolution => 'Resolusie van hoofstukbeelde';
+
+  @override
+  String get adminLibNfoTitle => 'NFO-instellings';
+
+  @override
+  String get adminLibNfoHelp =>
+      'NFO-metadata is versoenbaar met Kodi en soortgelyke kliënte. Instellings geld vir alle biblioteke wat NFO-metadata stoor.';
+
+  @override
+  String get adminLibKodiUser =>
+      'Gebruiker vir wie kykdata in NFO-lêers gestoor word';
+
+  @override
+  String get adminLibSaveImagePaths => 'Stoor beeldpaaie in NFO-lêers';
+
+  @override
+  String get adminLibPathSubstitution =>
+      'Aktiveer padvervanging vir NFO-beeldpaaie';
+
+  @override
+  String get adminLibExtraThumbs =>
+      'Kopieer extrafanart-beelde na \'n extrathumbs-vouer';
+
+  @override
+  String get adminLibNone => 'Geen';
+
+  @override
+  String adminLibRefreshDays(int days) {
+    return '$days dae';
+  }
+
+  @override
+  String get adminLibEmbeddedTitles => 'Gebruik ingebedde titels';
+
+  @override
+  String get adminLibEmbeddedExtrasTitles =>
+      'Gebruik ingebedde titels vir ekstras';
+
+  @override
+  String get adminLibEmbeddedEpisodeInfos =>
+      'Gebruik ingebedde episode-inligting';
+
+  @override
+  String get adminLibAllowEmbeddedSubtitles =>
+      'Laat ingebedde onderskrifte toe';
+
+  @override
+  String get adminLibEmbeddedAllowAll => 'Laat alles toe';
+
+  @override
+  String get adminLibEmbeddedAllowText => 'Slegs teks';
+
+  @override
+  String get adminLibEmbeddedAllowImage => 'Slegs beeld';
+
+  @override
+  String get adminLibEmbeddedAllowNone => 'Geen';
+
+  @override
+  String get adminLibSkipIfEmbeddedSubs =>
+      'Slaan aflaai oor as ingebedde onderskrifte teenwoordig is';
+
+  @override
+  String get adminLibSkipIfAudioMatches =>
+      'Slaan aflaai oor as die oudiosnit met die aflaaitaal ooreenstem';
+
+  @override
+  String get adminLibRequirePerfectMatch =>
+      'Vereis \'n perfekte onderskrif-passing';
+
+  @override
+  String get adminLibSaveSubtitlesWithMedia =>
+      'Stoor onderskrifte in mediavouers';
+
+  @override
+  String get adminLibChapterImageExtraction => 'Onttrek hoofstukbeelde';
+
+  @override
+  String get adminLibChapterImagesDuringScan =>
+      'Onttrek hoofstukbeelde tydens die biblioteekskandering';
+
+  @override
+  String get adminLibTrickplayExtraction =>
+      'Aktiveer onttrekking van Trickplay-beelde';
+
+  @override
+  String get adminLibTrickplayDuringScan =>
+      'Onttrek Trickplay-beelde tydens die biblioteekskandering';
+
+  @override
+  String get adminLibSaveTrickplayWithMedia =>
+      'Stoor Trickplay-beelde in mediavouers';
+
+  @override
+  String get adminLibAutomaticSeriesGrouping =>
+      'Voeg reekse wat oor verskeie vouers versprei is outomaties saam';
+
+  @override
+  String get adminLibSeasonZeroName => 'Vertoonnaam vir seisoen nul';
+
+  @override
+  String get adminLibLufsScan =>
+      'Aktiveer LUFS-skandering vir oudionormalisering';
+
+  @override
+  String get adminLibPreferNonstandardArtist =>
+      'Verkies nie-standaard kunstenaarsetiket';
+
+  @override
+  String get adminLibAutoAddToCollection =>
+      'Voeg flieks outomaties by versamelings';
+
+  @override
+  String get adminLibraryNameRequired => 'Biblioteeknaam word vereis';
+
+  @override
+  String adminLibraryCreateFailed(String error) {
+    return 'Kon nie biblioteek skep nie: $error';
+  }
+
+  @override
+  String get adminLibraryName => 'Biblioteek Naam';
+
+  @override
+  String get adminSelectedPaths => 'Geselekteerde paaie:';
+
+  @override
+  String get adminNoPathsAdded =>
+      'Geen paaie bygevoeg nie (kan later bygevoeg word)';
+
+  @override
+  String get adminCreateLibrary => 'Skep biblioteek';
+
+  @override
+  String get paths => 'Paadjies:';
+
+  @override
+  String get adminDisableUser => 'Deaktiveer gebruiker';
+
+  @override
+  String get adminEnableUser => 'Aktiveer gebruiker';
+
+  @override
+  String adminDisableUserConfirm(String name) {
+    return 'Deaktiveer $name? Hulle sal nie kan aanmeld nie.';
+  }
+
+  @override
+  String adminEnableUserConfirm(String name) {
+    return 'Aktiveer $name? Hulle sal weer kan aanmeld.';
+  }
+
+  @override
+  String adminUserDisabled(String name) {
+    return 'Gebruiker \"$name\" gedeaktiveer';
+  }
+
+  @override
+  String adminUserEnabled(String name) {
+    return 'Gebruiker \"$name\" geaktiveer';
+  }
+
+  @override
+  String adminUserPolicyUpdateFailed(String error) {
+    return 'Kon nie gebruikersbeleid opdateer nie: $error';
+  }
+
+  @override
+  String get adminUsersLoadFailed => 'Kon nie gebruikers laai nie';
+
+  @override
+  String get adminSearchUsers => 'Soek gebruikers';
+
+  @override
+  String get adminEditUser => 'Wysig gebruiker';
+
+  @override
+  String get adminAddUser => 'Voeg gebruiker by';
+
+  @override
+  String adminUserCreateFailed(String error) {
+    return 'Kon nie gebruiker skep nie: $error';
+  }
+
+  @override
+  String get adminCreateUser => 'Skep gebruiker';
+
+  @override
+  String get adminPasswordOptional => 'Wagwoord (opsioneel)';
+
+  @override
+  String get adminUsernameRequired => 'Gebruikersnaam kan nie leeg wees nie';
+
+  @override
+  String get adminNoProfileChanges =>
+      'Geen profielveranderinge om te stoor nie';
+
+  @override
+  String get adminProfileSaved => 'Profiel gestoor';
+
+  @override
+  String adminSaveFailed(String error) {
+    return 'Kon nie stoor nie: $error';
+  }
+
+  @override
+  String get adminPermissionsSaved => 'Toestemmings gestoor';
+
+  @override
+  String get adminPasswordsMismatch => 'Wagwoorde stem nie ooreen nie';
+
+  @override
+  String adminFailed(String error) {
+    return 'Misluk: $error';
+  }
+
+  @override
+  String get adminUserLoadFailed => 'Kon nie gebruiker laai nie';
+
+  @override
+  String get adminBackToUsers => 'Terug na Gebruikers';
+
+  @override
+  String get adminSaveProfile => 'Stoor profiel';
+
+  @override
+  String get adminDeleteUser => 'Vee gebruiker uit';
+
+  @override
+  String get admin => 'Admin';
+
+  @override
+  String get adminFullAccessWarning =>
+      'Administrateurs het volledige toegang tot die bediener. Gee met omsigtigheid.';
+
+  @override
+  String get administrator => 'Administrateur';
+
+  @override
+  String get adminHiddenUser => 'Versteekte gebruiker';
+
+  @override
+  String get disabled => 'Gedeaktiveer';
+
+  @override
+  String get adminAllowMediaPlayback => 'Laat mediaterugspeel toe';
+
+  @override
+  String get adminAllowAudioTranscoding => 'Laat oudio-transkodering toe';
+
+  @override
+  String get adminAllowVideoTranscoding => 'Laat video-transkodering toe';
+
+  @override
+  String get adminAllowRemuxing => 'Laat hermenging toe';
+
+  @override
+  String get adminForceRemoteTranscoding =>
+      'Dwing afgeleë brontranskodering af';
+
+  @override
+  String get adminAllowContentDeletion => 'Laat inhouduitvee toe';
+
+  @override
+  String get adminAllowContentDownloading => 'Laat inhoud aflaai toe';
+
+  @override
+  String get adminAllowPublicSharing => 'Laat publieke deling toe';
+
+  @override
+  String get adminAllowRemoteControl =>
+      'Laat afstandbeheer van ander gebruikers toe';
+
+  @override
+  String get adminAllowSharedDeviceControl => 'Laat gedeelde toestelbeheer toe';
+
+  @override
+  String get adminAllowRemoteAccess => 'Laat afstandtoegang toe';
+
+  @override
+  String get adminRemoteBitrateLimit =>
+      'Afgeleë kliënt bitsnelheid limiet (bps)';
+
+  @override
+  String get adminLeaveEmptyNoLimit => 'Laat leeg vir geen beperking nie';
+
+  @override
+  String get adminMaxActiveSessions => 'Maksimum aktiewe sessies';
+
+  @override
+  String get adminAllowLiveTvAccess => 'Laat regstreekse TV-toegang toe';
+
+  @override
+  String get adminAllowLiveTvManagement => 'Laat regstreekse TV-bestuur toe';
+
+  @override
+  String get adminAllowCollectionManagement => 'Laat versamelingsbestuur toe';
+
+  @override
+  String get adminAllowSubtitleManagement => 'Laat onderskrifbestuur toe';
+
+  @override
+  String get adminAllowLyricManagement => 'Laat liriekbestuur toe';
+
+  @override
+  String get adminSavePermissions => 'Stoor toestemmings';
+
+  @override
+  String get adminEnableAllLibraryAccess =>
+      'Aktiveer toegang tot alle biblioteke';
+
+  @override
+  String get adminSaveAccess => 'Stoor toegang';
+
+  @override
+  String get adminChangePassword => 'Verander wagwoord';
+
+  @override
+  String get adminNewPassword => 'Nuwe wagwoord';
+
+  @override
+  String get adminConfirmPassword => 'Bevestig wagwoord';
+
+  @override
+  String get adminSetPassword => 'Stel wagwoord in';
+
+  @override
+  String get adminResetPassword => 'Stel wagwoord terug';
+
+  @override
+  String get adminPasswordReset => 'Wagwoord herstel';
+
+  @override
+  String get adminPasswordUpdated => 'Wagwoord is opgedateer';
+
+  @override
+  String get adminUserSettings => 'Gebruikerinstellings';
+
+  @override
+  String get adminLibraryAccess => 'Biblioteektoegang';
+
+  @override
+  String get adminDeviceAndChannelAccess => 'Toestel- en kanaaltoegang';
+
+  @override
+  String get adminEnableAllDevices => 'Aktiveer toegang tot alle toestelle';
+
+  @override
+  String get adminEnableAllChannels => 'Aktiveer toegang tot alle kanale';
+
+  @override
+  String get adminParentalControl => 'Ouerbeheer';
+
+  @override
+  String get adminMaxParentalRating => 'Maksimum toegelate ouderdomsgradering';
+
+  @override
+  String get adminMaxParentalRatingHint =>
+      'Inhoud met \'n hoër gradering word vir hierdie gebruiker versteek.';
+
+  @override
+  String get adminParentalRatingNone => 'Geen';
+
+  @override
+  String get adminBlockUnratedItems =>
+      'Blokkeer items sonder of met onherkenbare graderingsinligting';
+
+  @override
+  String get adminUnratedBook => 'Boeke';
+
+  @override
+  String get adminUnratedChannelContent => 'Kanale';
+
+  @override
+  String get adminUnratedLiveTvChannel => 'Regstreekse TV';
+
+  @override
+  String get adminUnratedMovie => 'Flieks';
+
+  @override
+  String get adminUnratedMusic => 'Musiek';
+
+  @override
+  String get adminUnratedTrailer => 'Lokprente';
+
+  @override
+  String get adminUnratedSeries => 'Reekse';
+
+  @override
+  String get adminAccessSchedules => 'Toegangskedules';
+
+  @override
+  String get adminAccessSchedulesHint =>
+      'Laat toegang slegs gedurende die geskeduleerde tye hieronder toe. Wanneer geen skedule gestel is nie, word toegang die hele dag toegelaat.';
+
+  @override
+  String get adminAddSchedule => 'Voeg skedule by';
+
+  @override
+  String get adminScheduleDay => 'Dag';
+
+  @override
+  String get adminScheduleStart => 'Begin';
+
+  @override
+  String get adminScheduleEnd => 'Einde';
+
+  @override
+  String get adminDayEveryday => 'Elke dag';
+
+  @override
+  String get adminDayWeekday => 'Weeksdag';
+
+  @override
+  String get adminDayWeekend => 'Naweek';
+
+  @override
+  String get adminDaySunday => 'Sondag';
+
+  @override
+  String get adminDayMonday => 'Maandag';
+
+  @override
+  String get adminDayTuesday => 'Dinsdag';
+
+  @override
+  String get adminDayWednesday => 'Woensdag';
+
+  @override
+  String get adminDayThursday => 'Donderdag';
+
+  @override
+  String get adminDayFriday => 'Vrydag';
+
+  @override
+  String get adminDaySaturday => 'Saterdag';
+
+  @override
+  String get adminAllowedTags => 'Toegelate etikette';
+
+  @override
+  String get adminAllowedTagsHint =>
+      'Slegs inhoud met hierdie etikette word gewys. Los leeg om alles toe te laat.';
+
+  @override
+  String get adminBlockedTags => 'Geblokkeerde etikette';
+
+  @override
+  String get adminBlockedTagsHint =>
+      'Inhoud met hierdie etikette word vir hierdie gebruiker versteek.';
+
+  @override
+  String get adminAddTag => 'Voeg etiket by';
+
+  @override
+  String get adminEnabledDevices => 'Geaktiveerde toestelle';
+
+  @override
+  String get adminEnabledChannels => 'Geaktiveerde kanale';
+
+  @override
+  String get adminAuthProvider => 'Verifikasieverskaffer';
+
+  @override
+  String get adminPasswordResetProvider => 'Verskaffer vir wagwoordherstel';
+
+  @override
+  String get adminLoginAttemptsBeforeLockout =>
+      'Maksimum mislukte aanmeldpogings voor uitsluiting';
+
+  @override
+  String get adminLoginAttemptsHint =>
+      'Stel op 0 vir die verstek, of -1 om uitsluiting af te skakel.';
+
+  @override
+  String get adminSyncPlayAccess => 'SyncPlay-toegang';
+
+  @override
+  String get adminSyncPlayCreateAndJoin =>
+      'Laat toe om groepe te skep en by groepe aan te sluit';
+
+  @override
+  String get adminSyncPlayJoin => 'Laat toe om by groepe aan te sluit';
+
+  @override
+  String get adminSyncPlayNone => 'Geen toegang';
+
+  @override
+  String get adminContentDeletionFolders => 'Laat inhoud uitgevee word uit';
+
+  @override
+  String get adminResetPasswordWarning =>
+      'Dit sal die wagwoord verwyder. Die gebruiker sal sonder \'n wagwoord kan aanmeld.';
+
+  @override
+  String adminServerReturnedHttp(int status) {
+    return 'Bediener het HTTP $status teruggestuur';
+  }
+
+  @override
+  String adminDeleteUserConfirm(String name) {
+    return 'Is jy seker jy wil $name uitvee?';
+  }
+
+  @override
+  String adminUserDeleted(String name) {
+    return 'Gebruiker \"$name\" is uitgevee';
+  }
+
+  @override
+  String adminUserDeleteFailed(String error) {
+    return 'Kon nie gebruiker uitvee nie: $error';
+  }
+
+  @override
+  String get adminCreateApiKey => 'Skep API-sleutel';
+
+  @override
+  String get adminAppName => 'Programnaam';
+
+  @override
+  String get adminApiKeyCreated => 'API-sleutel geskep';
+
+  @override
+  String get adminApiKeyCreatedNoToken =>
+      'Sleutel suksesvol geskep. Die bediener het nie die token teruggestuur nie. Gaan bediener API-sleutels na.';
+
+  @override
+  String get adminKeyCopied => 'Sleutel is na knipbord gekopieer';
+
+  @override
+  String adminApiKeyCreateFailed(String error) {
+    return 'Kon nie sleutel skep nie: $error';
+  }
+
+  @override
+  String get adminKeyTokenMissing =>
+      'Sleuteltoken ontbreek in bedienerantwoord';
+
+  @override
+  String get adminRevokeApiKey => 'Herroep API-sleutel';
+
+  @override
+  String adminRevokeKeyConfirm(String name) {
+    return 'Herroep sleutel vir $name?';
+  }
+
+  @override
+  String get adminApiKeyRevoked => 'API-sleutel herroep';
+
+  @override
+  String adminApiKeyRevokeFailed(String error) {
+    return 'Kon nie sleutel herroep nie: $error';
+  }
+
+  @override
+  String get adminApiKeysLoadFailed => 'Kon nie API-sleutels laai nie';
+
+  @override
+  String get adminApiKeysTitle => 'API-sleutels';
+
+  @override
+  String get adminCreateKey => 'Skep sleutel';
+
+  @override
+  String get adminNoApiKeys => 'Geen API-sleutels gevind nie';
+
+  @override
+  String get adminUnknownApp => 'Onbekende toepassing';
+
+  @override
+  String adminApiKeyTokenCreated(String token, String created) {
+    return 'Teken: $token\\nGeskep: $created';
+  }
+
+  @override
+  String get adminBackupOptionsTitle => 'Skep rugsteun';
+
+  @override
+  String get adminBackupInclude =>
+      'Kies wat in die rugsteun ingesluit moet word.';
+
+  @override
+  String get adminBackupDatabase => 'Databasis';
+
+  @override
+  String get adminBackupDatabaseAlways => 'Altyd ingesluit';
+
+  @override
+  String get adminBackupMetadata => 'Metadata';
+
+  @override
+  String get adminBackupSubtitles => 'Onderskrifte';
+
+  @override
+  String get adminBackupTrickplay => 'Trickplay-beelde';
+
+  @override
+  String get adminCreatingBackup => 'Skep tans rugsteun …';
+
+  @override
+  String get adminBackupCreated => 'Rugsteun suksesvol geskep';
+
+  @override
+  String adminBackupCreateFailed(String error) {
+    return 'Kon nie rugsteun skep nie: $error';
+  }
+
+  @override
+  String get adminBackupPathMissing =>
+      'Rugsteunpad ontbreek in bedienerantwoord';
+
+  @override
+  String adminBackupManifest(String name) {
+    return 'Manifes: $name';
+  }
+
+  @override
+  String adminManifestLoadFailed(String error) {
+    return 'Kon nie manifes laai nie: $error';
+  }
+
+  @override
+  String get adminConfirmRestore => 'Bevestig herstel';
+
+  @override
+  String get adminRestoringBackup => 'Laai tans rugsteun terug …';
+
+  @override
+  String adminRestoreFailed(String error) {
+    return 'Kon nie rugsteun herstel nie: $error';
+  }
+
+  @override
+  String get adminBackupsLoadFailed => 'Kon nie rugsteune laai nie';
+
+  @override
+  String get adminCreateBackup => 'Skep rugsteun';
+
+  @override
+  String get adminNoBackups => 'Geen rugsteun gevind nie';
+
+  @override
+  String get adminViewDetails => 'Bekyk besonderhede';
+
+  @override
+  String get restore => 'Herstel';
+
+  @override
+  String get adminLogsLoadFailed => 'Kon nie bedienerloglêers laai nie';
+
+  @override
+  String get adminNoLogFiles => 'Geen loglêers gevind nie';
+
+  @override
+  String get adminLogCopied => 'Logboek is na knipbord gekopieer';
+
+  @override
+  String get adminSaveLogFile => 'Stoor loglêer';
+
+  @override
+  String adminSavedTo(String path) {
+    return 'Gestoor na $path';
+  }
+
+  @override
+  String adminFileSaveFailed(String error) {
+    return 'Kon nie lêer stoor nie: $error';
+  }
+
+  @override
+  String adminLogFileLoadFailed(String fileName) {
+    return 'Kon nie $fileName laai nie';
+  }
+
+  @override
+  String get adminSearchInLog => 'Soek in log';
+
+  @override
+  String get adminNoMatchingLines => 'Geen ooreenstemmende lyne nie';
+
+  @override
+  String adminTasksLoadFailed(String error) {
+    return 'Kon nie take laai nie: $error';
+  }
+
+  @override
+  String get adminNoScheduledTasks => 'Geen geskeduleerde take gevind nie';
+
+  @override
+  String get adminNoTasksMatchFilter =>
+      'Geen take pas by die huidige filter nie';
+
+  @override
+  String adminTaskStartFailed(String error) {
+    return 'Kon nie taak begin nie: $error';
+  }
+
+  @override
+  String adminTaskStopFailed(String error) {
+    return 'Kon nie taak stop nie: $error';
+  }
+
+  @override
+  String adminTaskLoadFailed(String error) {
+    return 'Kon nie taak laai nie: $error';
+  }
+
+  @override
+  String get adminRunNow => 'Hardloop nou';
+
+  @override
+  String adminTriggerRemoveFailed(String error) {
+    return 'Kon nie sneller verwyder nie: $error';
+  }
+
+  @override
+  String adminTriggerAddFailed(String error) {
+    return 'Kon nie sneller byvoeg nie: $error';
+  }
+
+  @override
+  String get adminLastExecution => 'Laaste uitvoering';
+
+  @override
+  String get adminTriggers => 'Snellers';
+
+  @override
+  String get adminAddTrigger => 'Voeg sneller by';
+
+  @override
+  String get adminNoTriggers => 'Geen snellers is opgestel nie';
+
+  @override
+  String get adminTriggerType => 'Sneller tipe';
+
+  @override
+  String get adminTimeLimit => 'Tydsbeperking (opsioneel)';
+
+  @override
+  String get adminNoLimit => 'Geen beperking nie';
+
+  @override
+  String adminHours(String hours) {
+    return '$hours uur(te)';
+  }
+
+  @override
+  String get adminDayOfWeek => 'Dag van die week';
+
+  @override
+  String get adminSearchPlugins => 'Soek inproppe...';
+
+  @override
+  String adminPluginToggleFailed(String error) {
+    return 'Kon nie inprop verander nie: $error';
+  }
+
+  @override
+  String get adminUninstallPlugin => 'Verwyder inprop';
+
+  @override
+  String adminUninstallPluginConfirm(String name) {
+    return 'Is jy seker jy wil \"$name\" deïnstalleer?';
+  }
+
+  @override
+  String adminPluginUninstallFailed(String error) {
+    return 'Kon nie inprop deïnstalleer nie: $error';
+  }
+
+  @override
+  String adminPackageInstallFailed(String error) {
+    return 'Kon nie pakket installeer: $error';
+  }
+
+  @override
+  String adminPluginUpdateFailed(String error) {
+    return 'Kon nie opdatering installeer nie: $error';
+  }
+
+  @override
+  String adminPluginsLoadFailed(String error) {
+    return 'Kon nie inproppe laai nie: $error';
+  }
+
+  @override
+  String get adminNoPluginsMatchSearch => 'Geen plugins pas by jou soektog nie';
+
+  @override
+  String get adminNoPluginsInstalled => 'Geen plugins geïnstalleer nie';
+
+  @override
+  String adminInstallUpdate(String version) {
+    return 'Installeer opdatering (v$version)';
+  }
+
+  @override
+  String adminCatalogLoadFailed(String error) {
+    return 'Kon nie katalogus laai nie: $error';
+  }
+
+  @override
+  String get adminNoPackagesMatchSearch =>
+      'Geen pakkette pas by jou soektog nie';
+
+  @override
+  String get adminNoPackagesAvailable => 'Geen pakkette beskikbaar nie';
+
+  @override
+  String get adminExperimentalIntegration => 'Eksperimentele integrasie';
+
+  @override
+  String get adminExperimentalWarning =>
+      'Inpropinstellingsintegrasie is steeds eksperimenteel. Sommige instellingsbladsye sal dalk nie korrek weergee nie.';
+
+  @override
+  String get continueAction => 'Gaan voort';
+
+  @override
+  String adminPluginRemoveAfterRestart(String name) {
+    return '\"$name\" sal verwyder word nadat bediener herbegin het';
+  }
+
+  @override
+  String adminUninstallFailed(String error) {
+    return 'Kon nie deïnstalleer nie: $error';
+  }
+
+  @override
+  String adminPluginUpdating(String name, String version) {
+    return 'Dateer tans \"$name\" op na v$version...';
+  }
+
+  @override
+  String get adminMissingAuthToken =>
+      'Kan nie instellings oopmaak nie: outoriteittoken ontbreek.';
+
+  @override
+  String adminPluginLoadFailed(String error) {
+    return 'Kon nie inprop laai nie: $error';
+  }
+
+  @override
+  String get adminPluginNotFound => 'Inprop nie gevind nie';
+
+  @override
+  String adminPluginVersion(String version) {
+    return 'Weergawe $version';
+  }
+
+  @override
+  String get adminEnablePlugin => 'Aktiveer inprop';
+
+  @override
+  String get adminPluginSettingsPage => 'Inpropinstellingsbladsy';
+
+  @override
+  String get adminRevisionHistory => 'Hersieningsgeskiedenis';
+
+  @override
+  String get adminNoChangelog => 'Geen veranderingslog beskikbaar nie.';
+
+  @override
+  String get adminRemoveRepository => 'Verwyder bewaarplek';
+
+  @override
+  String adminRemoveRepositoryConfirm(String name) {
+    return 'Is jy seker jy wil \"$name\" verwyder?';
+  }
+
+  @override
+  String adminRepositoriesSaveFailed(String error) {
+    return 'Kon nie bewaarplekke stoor nie: $error';
+  }
+
+  @override
+  String adminRepositoriesLoadFailed(String error) {
+    return 'Kon nie bewaarplekke laai nie: $error';
+  }
+
+  @override
+  String get adminRepositoryNameHint => 'bv. Jellyfin Stabiel';
+
+  @override
+  String get adminRepositoryUrl => 'Bewaar-URL';
+
+  @override
+  String get adminAddEntry => 'Voeg inskrywing by';
+
+  @override
+  String get adminInvalidUrl => 'Ongeldige URL';
+
+  @override
+  String adminPluginSettingsLoadFailed(String error) {
+    return 'Kan nie inpropinstellings laai nie: $error';
+  }
+
+  @override
+  String adminCouldNotOpenUrl(String uri) {
+    return 'Kon nie $uri oopmaak nie';
+  }
+
+  @override
+  String get adminOpenInBrowser => 'Maak oop in blaaier';
+
+  @override
+  String get adminOpenExternally => 'Maak ekstern oop';
+
+  @override
+  String get adminGeneralSettings => 'Algemene instellings';
+
+  @override
+  String get adminServerName => 'Bediener naam';
+
+  @override
+  String get adminPreferredMetadataCountry => 'Voorkeur metadata-land';
+
+  @override
+  String get adminCachePath => 'Kas pad';
+
+  @override
+  String get adminMetadataPath => 'Metadata pad';
+
+  @override
+  String get adminLibraryScanConcurrency => 'Biblioteekskandering gelyktydig';
+
+  @override
+  String get adminParallelImageEncodingLimit =>
+      'Parallelle prentenkoderingslimiet';
+
+  @override
+  String get adminSlowResponseThreshold => 'Stadige reaksie drempel (ms)';
+
+  @override
+  String get adminBrandingSaved => 'Handelsmerkinstellings is gestoor';
+
+  @override
+  String get adminBrandingLoadFailed =>
+      'Kon nie handelsmerkinstellings laai nie';
+
+  @override
+  String get adminLoginDisclaimer => 'Teken in vrywaring';
+
+  @override
+  String get adminLoginDisclaimerHint =>
+      'HTML wat onder die aanmeldvorm vertoon word';
+
+  @override
+  String get adminCustomCss => 'Pasgemaakte CSS';
+
+  @override
+  String get adminCustomCssHint =>
+      'Pasgemaakte CSS toegepas op die webkoppelvlak';
+
+  @override
+  String get adminEnableSplashScreen => 'Aktiveer plonsskerm';
+
+  @override
+  String get adminStreamingSaved => 'Stroominstellings is gestoor';
+
+  @override
+  String get adminStreamingLoadFailed => 'Kon nie strominginstellings laai nie';
+
+  @override
+  String get adminStreamingDescription =>
+      'Stel globale stroom-bitsnelheidlimiete vir afgeleë verbindings.';
+
+  @override
+  String get adminRemoteBitrateLimitMbps =>
+      'Afgeleë kliënt bitsnelheid limiet (Mbps)';
+
+  @override
+  String get adminLeaveEmptyForUnlimited => 'Laat leeg of 0 vir onbeperk';
+
+  @override
+  String get adminPlaybackSaved => 'Afspeelinstellings gestoor';
+
+  @override
+  String get adminPlaybackLoadFailed =>
+      'Kon nie terugspeelinstellings laai nie';
+
+  @override
+  String get adminPlaybackTranscoding => 'Afspeel / Transkodering';
+
+  @override
+  String get adminHardwareAcceleration => 'Hardeware versnelling';
+
+  @override
+  String get adminVaapiDevice => 'VA-API toestel';
+
+  @override
+  String get adminEnableHardwareEncoding => 'Aktiveer hardeware-kodering';
+
+  @override
+  String get adminEnableHardwareDecoding =>
+      'Aktiveer hardeware-dekodering vir:';
+
+  @override
+  String get adminEncodingThreads => 'Enkodering drade';
+
+  @override
+  String get adminAutomatic => '0 = outomaties';
+
+  @override
+  String get adminTranscodingTempPath => 'Transkodering temp pad';
+
+  @override
+  String get adminEnableFallbackFont => 'Aktiveer terugvalfont';
+
+  @override
+  String get adminFallbackFontPath => 'Terugval font pad';
+
+  @override
+  String get adminAllowSegmentDeletion => 'Laat segmentuitvee toe';
+
+  @override
+  String get adminSegmentKeepSeconds => 'Segment hou (sekondes)';
+
+  @override
+  String get adminThrottleBuffering => 'Beperk buffering';
+
+  @override
+  String get adminTrickplaySaved => 'Trickplay-instellings gestoor';
+
+  @override
+  String get adminTrickplayLoadFailed =>
+      'Kon nie trickplay-instellings laai nie';
+
+  @override
+  String get adminEnableHardwareAcceleration => 'Aktiveer hardewareversnelling';
+
+  @override
+  String get adminEnableKeyFrameExtraction =>
+      'Aktiveer slegs sleutelraam-onttrekking';
+
+  @override
+  String get adminKeyFrameSubtitle => 'Vinniger maar laer akkuraatheid';
+
+  @override
+  String get adminScanBehavior => 'Skandeer gedrag';
+
+  @override
+  String get adminProcessPriority => 'Proses prioriteit';
+
+  @override
+  String get adminImageSettings => 'Beeldinstellings';
+
+  @override
+  String get adminIntervalMs => 'Interval (ms)';
+
+  @override
+  String get adminCaptureFrameSubtitle => 'Hoe gereeld om rame vas te vang';
+
+  @override
+  String get adminWidthResolutions => 'Breedte resolusies';
+
+  @override
+  String get adminTileWidth => 'Teël breedte';
+
+  @override
+  String get adminTileHeight => 'Teël hoogte';
+
+  @override
+  String get adminQualitySubtitle =>
+      'Laer waardes = beter kwaliteit, groter lêers';
+
+  @override
+  String get adminProcessThreads => 'Verwerk drade';
+
+  @override
+  String get adminResumeSaved => 'Hervat instellings gestoor';
+
+  @override
+  String get adminResumeLoadFailed => 'Kon nie CV-instellings laai nie';
+
+  @override
+  String get adminResumeDescription =>
+      'Stel op wanneer inhoud gemerk moet word as gedeeltelik gespeel of volledig gespeel.';
+
+  @override
+  String get adminMinResumePercentage => 'Minimum hervat persentasie';
+
+  @override
+  String get adminMinResumeSubtitle =>
+      'Inhoud moet verby hierdie persentasie gespeel word om vordering te bespaar';
+
+  @override
+  String get adminMaxResumePercentage => 'Maksimum hervat persentasie';
+
+  @override
+  String get adminMaxResumeSubtitle =>
+      'Inhoud word beskou as volledig gespeel na hierdie persentasie';
+
+  @override
+  String get adminMinResumeDuration => 'Minimum duur van hervat (sekondes)';
+
+  @override
+  String get adminMinResumeDurationSubtitle =>
+      'Items korter as dit kan nie hervat word nie';
+
+  @override
+  String get audiobooks => 'Oudioboeke';
+
+  @override
+  String get adminMinAudiobookResume => 'Minimum oudioboek hervat persentasie';
+
+  @override
+  String get adminMaxAudiobookResume => 'Maksimum oudioboek hervat persentasie';
+
+  @override
+  String get adminNetworkingSaved =>
+      'Netwerkinstellings gestoor. \'n Bediener herbegin kan nodig wees.';
+
+  @override
+  String get adminNetworkingLoadFailed => 'Kon nie netwerkinstellings laai nie';
+
+  @override
+  String get adminNetworkingWarning =>
+      'Veranderinge aan netwerkinstellings kan dalk \'n bediener herbegin vereis.';
+
+  @override
+  String get adminEnableRemoteAccess => 'Aktiveer afstandtoegang';
+
+  @override
+  String get ports => 'Hawens';
+
+  @override
+  String get adminHttpPort => 'HTTP-poort';
+
+  @override
+  String get adminHttpsPort => 'HTTPS-poort';
+
+  @override
+  String get adminPublicHttpsPort => 'Openbare HTTPS-poort';
+
+  @override
+  String get adminBaseUrl => 'Basis URL';
+
+  @override
+  String get adminBaseUrlHint => 'bv. /jellyfin';
+
+  @override
+  String get https => 'HTTPS';
+
+  @override
+  String get adminEnableHttps => 'Aktiveer HTTPS';
+
+  @override
+  String get adminLocalNetwork => 'Plaaslike netwerk';
+
+  @override
+  String get adminLocalNetworkAddresses => 'Plaaslike netwerkadresse';
+
+  @override
+  String get adminKnownProxies => 'Bekende gevolmagtigdes';
+
+  @override
+  String get adminRemoteIpFilter => 'Afgeleë IP-filter';
+
+  @override
+  String get adminRemoteIpFilterEntries => 'Afgeleë IP-filter';
+
+  @override
+  String get adminCertificatePath => 'Sertifikaat pad';
+
+  @override
+  String get whitelist => 'Witlys';
+
+  @override
+  String get blacklist => 'Swartlys';
+
+  @override
+  String get notSet => 'Nie gestel nie';
+
+  @override
+  String get adminMetadataSaved => 'Metadata gestoor';
+
+  @override
+  String adminMetadataLoadFailed(String error) {
+    return 'Kon nie metadata laai nie: $error';
+  }
+
+  @override
+  String adminMetadataSaveFailed(String error) {
+    return 'Kon nie metadata stoor nie: $error';
+  }
+
+  @override
+  String get adminRefreshMetadata => 'Herlaai metadata';
+
+  @override
+  String get recursive => 'Rekursief';
+
+  @override
+  String get adminReplaceAllMetadata => 'Vervang alle metadata';
+
+  @override
+  String get adminReplaceAllImages => 'Vervang alle beelde';
+
+  @override
+  String get adminMetadataRefreshRequested => 'Metadata-herlaai is versoek';
+
+  @override
+  String adminMetadataRefreshFailed(String error) {
+    return 'Kon nie metadata herlaai nie: $error';
+  }
+
+  @override
+  String get adminNoRemoteMatches => 'Geen afstandpassings gevind nie';
+
+  @override
+  String get adminRemoteResults => 'Afgeleë resultate';
+
+  @override
+  String get adminRemoteMetadataApplied => 'Afgeleë metadata toegepas';
+
+  @override
+  String adminRemoteSearchFailed(String error) {
+    return 'Afstandsoektog het misluk: $error';
+  }
+
+  @override
+  String get adminUpdateContentType => 'Dateer inhoudtipe op';
+
+  @override
+  String get adminContentType => 'Inhoud tipe';
+
+  @override
+  String get adminContentTypeUpdated => 'Inhoudtipe opgedateer';
+
+  @override
+  String adminContentTypeUpdateFailed(String error) {
+    return 'Kon nie inhoudtipe opdateer nie: $error';
+  }
+
+  @override
+  String get adminMetadataEditorLoadFailed =>
+      'Kon nie metadataredigeerder laai nie';
+
+  @override
+  String get adminNoPeopleEntries => 'Geen mense inskrywings nie';
+
+  @override
+  String get adminNoExternalIds => 'Geen eksterne ID\'s beskikbaar nie';
+
+  @override
+  String adminImageUpdated(String imageType) {
+    return '$imageType beeld opgedateer';
+  }
+
+  @override
+  String adminImageDownloadFailed(String error) {
+    return 'Kon nie prent aflaai nie: $error';
+  }
+
+  @override
+  String get adminUnsupportedImageFormat => 'Onondersteunde prentformaat';
+
+  @override
+  String get adminImageReadFailed => 'Kon nie geselekteerde prent lees nie';
+
+  @override
+  String adminImageUploaded(String imageType) {
+    return '$imageType prent opgelaai';
+  }
+
+  @override
+  String adminImageUploadFailed(String error) {
+    return 'Kon nie prent oplaai nie: $error';
+  }
+
+  @override
+  String adminDeleteImage(String imageType) {
+    return 'Vee $imageType prent uit';
+  }
+
+  @override
+  String adminImageDeleted(String imageType) {
+    return '$imageType prent uitgevee';
+  }
+
+  @override
+  String adminImageDeleteFailed(String error) {
+    return 'Kon nie prent uitvee nie: $error';
+  }
+
+  @override
+  String get adminAllProviders => 'Alle verskaffers';
+
+  @override
+  String get adminNoRemoteImages => 'Geen afgeleë prente gevind nie';
+
+  @override
+  String adminTunerDiscoveryFailed(String error) {
+    return 'Ontdekking van ontvanger het misluk: $error';
+  }
+
+  @override
+  String get adminAddTuner => 'Voeg Tuner by';
+
+  @override
+  String get adminEditTuner => 'Wysig tuner';
+
+  @override
+  String get adminTunerTypeM3u => 'M3U-tuner';
+
+  @override
+  String get adminTunerTypeHdHomerun => 'HDHomeRun';
+
+  @override
+  String get adminTunerFileOrUrl => 'Lêer of URL';
+
+  @override
+  String get adminTunerIpAddress => 'Tuner se IP-adres';
+
+  @override
+  String get adminTunerFriendlyName => 'Vriendelike naam';
+
+  @override
+  String get adminTunerUserAgent => 'Gebruikeragent';
+
+  @override
+  String get adminTunerCount => 'Limiet vir gelyktydige verbindings';
+
+  @override
+  String get adminTunerCountHelp =>
+      'Die maksimum aantal strome wat die tuner gelyktydig toelaat. Stel op 0 vir onbeperk.';
+
+  @override
+  String get adminTunerFallbackBitrate => 'Terugval-maksimum stroom-bistempo';
+
+  @override
+  String get adminTunerImportFavoritesOnly => 'Voer slegs gunsteling-kanale in';
+
+  @override
+  String get adminTunerAllowHwTranscoding => 'Laat hardeware-transkodering toe';
+
+  @override
+  String get adminTunerAllowFmp4 => 'Laat fMP4-transkoderingshouer toe';
+
+  @override
+  String get adminTunerAllowStreamSharing => 'Laat stroomdeling toe';
+
+  @override
+  String get adminTunerEnableStreamLooping => 'Aktiveer stroomherhaling';
+
+  @override
+  String get adminTunerIgnoreDts => 'Ignoreer DTS';
+
+  @override
+  String get adminTunerReadAtNativeFramerate =>
+      'Lees inset teen inheemse raamtempo';
+
+  @override
+  String get adminEditProvider => 'Wysig verskaffer';
+
+  @override
+  String get adminProviderXmltv => 'XMLTV';
+
+  @override
+  String get adminProviderSchedulesDirect => 'Schedules Direct';
+
+  @override
+  String get adminXmltvPath => 'Lêer of URL';
+
+  @override
+  String get adminXmltvMoviePrefix => 'Fliekvoorvoegsel';
+
+  @override
+  String get adminXmltvMovieCategories => 'Fliekkategorieë';
+
+  @override
+  String get adminXmltvCategoriesHelp =>
+      'Skei veelvuldige kategorieë met \'n vertikale streep.';
+
+  @override
+  String get adminXmltvKidsCategories => 'Kinderkategorieë';
+
+  @override
+  String get adminXmltvNewsCategories => 'Nuuskategorieë';
+
+  @override
+  String get adminXmltvSportsCategories => 'Sportkategorieë';
+
+  @override
+  String get adminSdUsername => 'Gebruikersnaam';
+
+  @override
+  String get adminSdPassword => 'Wagwoord';
+
+  @override
+  String get adminSdCountry => 'Land';
+
+  @override
+  String get adminSdCountrySelect => 'Kies \'n land';
+
+  @override
+  String get adminSdPostalCode => 'Poskode';
+
+  @override
+  String get adminSdGetListings => 'Kry lyste';
+
+  @override
+  String get adminSdListings => 'Lyste';
+
+  @override
+  String get adminEnableAllTuners => 'Aktiveer alle tuners';
+
+  @override
+  String get adminTunerType => 'Tuner Tipe';
+
+  @override
+  String get adminTunerAdded => 'Tuner bygevoeg';
+
+  @override
+  String adminTunerAddFailed(String error) {
+    return 'Kon nie ontvanger byvoeg nie: $error';
+  }
+
+  @override
+  String get adminAddGuideProvider => 'Voeg gidsverskaffer by';
+
+  @override
+  String get adminProviderType => 'Verskaffer tipe';
+
+  @override
+  String get adminProviderAdded => 'Verskaffer bygevoeg';
+
+  @override
+  String adminProviderAddFailed(String error) {
+    return 'Kon nie verskaffer byvoeg nie: $error';
+  }
+
+  @override
+  String adminTunerRemoveFailed(String error) {
+    return 'Kon nie ontvanger verwyder nie: $error';
+  }
+
+  @override
+  String get adminTunerResetRequested => 'Tunerterugstelling versoek';
+
+  @override
+  String adminTunerResetFailed(String error) {
+    return 'Kon nie ontvanger terugstel nie: $error';
+  }
+
+  @override
+  String get adminTunerResetNotSupported =>
+      'Hierdie tunertipe ondersteun nie terugstelling nie.';
+
+  @override
+  String adminProviderRemoveFailed(String error) {
+    return 'Kon nie verskaffer verwyder nie: $error';
+  }
+
+  @override
+  String get adminRecordingSettings => 'Opname-instellings';
+
+  @override
+  String get adminPrePadding => 'Voorafvulling (minute)';
+
+  @override
+  String get adminPostPadding => 'Na-opvulling (minute)';
+
+  @override
+  String get adminRecordingPath => 'Opname pad';
+
+  @override
+  String get adminSeriesRecordingPath => 'Reeks opname pad';
+
+  @override
+  String get adminMovieRecordingPath => 'Opnamepad vir flieks';
+
+  @override
+  String get adminGuideDays => 'Dae se gidsdata';
+
+  @override
+  String get adminGuideDaysAuto => 'Outomaties';
+
+  @override
+  String adminGuideDaysValue(int days) {
+    return '$days dae';
+  }
+
+  @override
+  String get adminRecordingPostProcessor => 'Pad na naverwerkingstoepassing';
+
+  @override
+  String get adminRecordingPostProcessorArgs => 'Naverwerker-argumente';
+
+  @override
+  String get adminSaveRecordingNfo => 'Stoor NFO-metadata vir opnames';
+
+  @override
+  String get adminSaveRecordingImages => 'Stoor opnamebeelde';
+
+  @override
+  String get adminLiveTvSectionTiming => 'Tydsberekening';
+
+  @override
+  String get adminLiveTvSectionPaths => 'Opnamepaaie';
+
+  @override
+  String get adminLiveTvSectionPostProcessing => 'Naverwerking';
+
+  @override
+  String adminGuideDaysDisplay(String value) {
+    return 'Gidsdata: $value';
+  }
+
+  @override
+  String get adminRecordingSettingsSaved => 'Opname-instellings gestoor';
+
+  @override
+  String adminSettingsSaveFailed(String error) {
+    return 'Kon nie instellings stoor nie: $error';
+  }
+
+  @override
+  String get adminSetChannelMappings => 'Stel kanaalkaarte in';
+
+  @override
+  String get adminMappingJson => 'Kartering van JSON';
+
+  @override
+  String get adminMappingJsonHint => 'Voorbeeld: kartering van JSON loonvrag';
+
+  @override
+  String get adminChannelMappingsUpdated => 'Kanaalkaarte is opgedateer';
+
+  @override
+  String adminMappingsUpdateFailed(String error) {
+    return 'Kon nie kartering opdateer nie: $error';
+  }
+
+  @override
+  String get adminLiveTvLoadFailed =>
+      'Kon nie regstreekse TV-administrasie laai nie';
+
+  @override
+  String get adminTunerDevices => 'Tuner toestelle';
+
+  @override
+  String get adminNoTunerHosts => 'Geen ontvangergashere is opgestel nie';
+
+  @override
+  String get adminGuideProviders => 'Gidsverskaffers';
+
+  @override
+  String get adminRefreshGuideData => 'Verfris gidsdata';
+
+  @override
+  String get adminGuideRefreshStarted => 'Verfrissing van gidsdata het begin';
+
+  @override
+  String get adminGuideRefreshUnavailable =>
+      'Die taak om die gids te verfris is nie op hierdie bediener beskikbaar nie.';
+
+  @override
+  String get adminAddProvider => 'Voeg verskaffer by';
+
+  @override
+  String get adminNoListingProviders => 'Geen lysverskaffers is opgestel nie';
+
+  @override
+  String adminRecordingPathDisplay(String path) {
+    return 'Opnamepad: $path';
+  }
+
+  @override
+  String adminSeriesPathDisplay(String path) {
+    return 'Reekspad: $path';
+  }
+
+  @override
+  String adminPrePaddingDisplay(int minutes) {
+    return 'Voorafvulling: $minutes min';
+  }
+
+  @override
+  String adminPostPaddingDisplay(int minutes) {
+    return 'Navulling: $minutes min';
+  }
+
+  @override
+  String get adminTunerDiscovery => 'Tuner-ontdekking';
+
+  @override
+  String get adminChannelMappings => 'Kanaalkaarte';
+
+  @override
+  String get adminNoDiscoveredTuners => 'Nog geen tuners ontdek nie';
+
+  @override
+  String get adminSettingsSaved => 'Instellings gestoor';
+
+  @override
+  String get adminBackupsNotAvailable =>
+      'Rugsteun is nie beskikbaar op hierdie bedienerbou nie.';
+
+  @override
+  String get adminRestoreWarning1 =>
+      'Herstel sal ALLE huidige bedienerdata vervang met die rugsteundata.';
+
+  @override
+  String get adminRestoreWarning2 =>
+      'Huidige bedienerinstellings, gebruikers en biblioteekdata sal oorskryf word.';
+
+  @override
+  String get adminRestoreWarning3 => 'Die bediener sal na herstel herbegin.';
+
+  @override
+  String adminRestoreConfirmMessage(String name) {
+    return 'Herstel rugsteun $name nou?';
+  }
+
+  @override
+  String get adminRestoreRequested =>
+      'Herstel versoek. Bediener herbegin kan hierdie sessie ontkoppel.';
+
+  @override
+  String get adminBackupsTitle => 'Rugsteun';
+
+  @override
+  String get adminUnknownDate => 'Onbekende datum';
+
+  @override
+  String get adminUnnamedBackup => 'Naamlose rugsteun';
+
+  @override
+  String get adminLiveTvNotAvailable =>
+      'Regstreekse TV-administrasie is nie beskikbaar op hierdie bedienerbou nie.';
+
+  @override
+  String get adminLiveTvTitle => 'Regstreekse TV-administrasie';
+
+  @override
+  String get adminApply => 'Pas toe';
+
+  @override
+  String get adminNotSet => 'Nie gestel nie';
+
+  @override
+  String get adminReset => 'Herstel';
+
+  @override
+  String get adminLogsTitle => 'Bediener logs';
+
+  @override
+  String get adminLogsNewestFirst => 'Nuutste Eerste';
+
+  @override
+  String get adminLogsOldestFirst => 'Oudste Eerste';
+
+  @override
+  String get adminLogsJustNow => 'Netnou';
+
+  @override
+  String adminLogsMinutesAgo(int minutes) {
+    return '${minutes}m gelede';
+  }
+
+  @override
+  String adminLogsHoursAgo(int hours) {
+    return '${hours}h gelede';
+  }
+
+  @override
+  String adminLogsDaysAgo(int days) {
+    return '${days}d gelede';
+  }
+
+  @override
+  String adminLogViewerLoadFailed(String fileName) {
+    return 'Kon nie $fileName laai nie';
+  }
+
+  @override
+  String adminLogViewerMatches(int count) {
+    return '$count pas by';
+  }
+
+  @override
+  String get adminLogViewerNoMatches => 'Geen ooreenstemmende lyne nie';
+
+  @override
+  String get adminMetadataEditorTitle => 'Metadata-redigeerder';
+
+  @override
+  String get adminMetadataIdentify => 'Identifiseer';
+
+  @override
+  String get adminMetadataType => 'Tik';
+
+  @override
+  String get adminMetadataDetails => 'Besonderhede';
+
+  @override
+  String get adminMetadataExternalIds => 'Eksterne ID\'s';
+
+  @override
+  String get adminMetadataImages => 'Beelde';
+
+  @override
+  String get adminMetadataFieldTitle => 'Titel';
+
+  @override
+  String get adminMetadataFieldSortTitle => 'Sorteer titel';
+
+  @override
+  String get adminMetadataFieldOriginalTitle => 'Oorspronklike titel';
+
+  @override
+  String get adminMetadataFieldPremiereDate => 'Premièredatum (JJJJ-MM-DD)';
+
+  @override
+  String get adminMetadataFieldEndDate => 'Einddatum (JJJJ-MM-DD)';
+
+  @override
+  String get adminMetadataFieldProductionYear => 'Produksie jaar';
+
+  @override
+  String get adminMetadataFieldOfficialRating => 'Amptelike gradering';
+
+  @override
+  String get adminMetadataFieldCommunityRating => 'Gemeenskapsgradering';
+
+  @override
+  String get adminMetadataFieldCriticRating => 'Kritici gradering';
+
+  @override
+  String get adminMetadataFieldCustomRating => 'Custom rating';
+
+  @override
+  String get adminMetadataFieldTagline => 'Byskrif';
+
+  @override
+  String get adminMetadataFieldOverview => 'Oorsig';
+
+  @override
+  String get adminMetadataFieldDisplayOrder => 'Display order';
+
+  @override
+  String get adminMetadataDisplayOrderAired => 'Aired';
+
+  @override
+  String get adminMetadataDisplayOrderOriginalAirDate => 'Original air date';
+
+  @override
+  String get adminMetadataDisplayOrderAbsolute => 'Absolute';
+
+  @override
+  String get adminMetadataDisplayOrderDvd => 'DVD';
+
+  @override
+  String get adminMetadataDisplayOrderDigital => 'Digital';
+
+  @override
+  String get adminMetadataDisplayOrderStoryArc => 'Story arc';
+
+  @override
+  String get adminMetadataDisplayOrderProduction => 'Production';
+
+  @override
+  String get adminMetadataDisplayOrderTv => 'TV';
+
+  @override
+  String get adminMetadataDisplayOrderAlternate => 'Alternate';
+
+  @override
+  String get adminMetadataDisplayOrderRegional => 'Regional';
+
+  @override
+  String get adminMetadataDisplayOrderAlternateDvd => 'Alternate DVD';
+
+  @override
+  String get adminMetadataDisplayOrderDateModified => 'Date modified';
+
+  @override
+  String get adminMetadataDisplayOrderSortName => 'Sort name';
+
+  @override
+  String get adminMetadataDisplayOrderReleaseDate => 'Release date';
+
+  @override
+  String get adminMetadataSettings => 'Metadata Settings';
+
+  @override
+  String get adminMetadataDownloadLanguage => 'Preferred download language';
+
+  @override
+  String get adminMetadataCountryRegion => 'Country/Region';
+
+  @override
+  String get adminMetadataInheritHelp =>
+      'Leave this on Default to inherit the setting from a parent item, or from the server default.';
+
+  @override
+  String get adminMetadataField3DFormat => '3D format';
+
+  @override
+  String get adminMetadataPersonKindUnknown => 'Unknown';
+
+  @override
+  String get adminMetadataPersonKindActor => 'Actor';
+
+  @override
+  String get adminMetadataPersonKindDirector => 'Director';
+
+  @override
+  String get adminMetadataPersonKindComposer => 'Composer';
+
+  @override
+  String get adminMetadataPersonKindWriter => 'Writer';
+
+  @override
+  String get adminMetadataPersonKindGuestStar => 'Guest star';
+
+  @override
+  String get adminMetadataPersonKindProducer => 'Producer';
+
+  @override
+  String get adminMetadataPersonKindConductor => 'Conductor';
+
+  @override
+  String get adminMetadataPersonKindLyricist => 'Lyricist';
+
+  @override
+  String get adminMetadataPersonKindArranger => 'Arranger';
+
+  @override
+  String get adminMetadataPersonKindEngineer => 'Engineer';
+
+  @override
+  String get adminMetadataPersonKindMixer => 'Mixer';
+
+  @override
+  String get adminMetadataPersonKindRemixer => 'Remixer';
+
+  @override
+  String get adminMetadataPersonKindCreator => 'Creator';
+
+  @override
+  String get adminMetadataPersonKindArtist => 'Artist';
+
+  @override
+  String get adminMetadataPersonKindAlbumArtist => 'Album artist';
+
+  @override
+  String get adminMetadataPersonKindAuthor => 'Author';
+
+  @override
+  String get adminMetadataPersonKindIllustrator => 'Illustrator';
+
+  @override
+  String get adminMetadataPersonKindPenciller => 'Penciller';
+
+  @override
+  String get adminMetadataPersonKindInker => 'Inker';
+
+  @override
+  String get adminMetadataPersonKindColorist => 'Colorist';
+
+  @override
+  String get adminMetadataPersonKindLetterer => 'Letterer';
+
+  @override
+  String get adminMetadataPersonKindCoverArtist => 'Cover artist';
+
+  @override
+  String get adminMetadataPersonKindEditor => 'Editor';
+
+  @override
+  String get adminMetadataPersonKindTranslator => 'Translator';
+
+  @override
+  String get adminMetadataPersonKindNarrator => 'Narrator';
+
+  @override
+  String get adminMetadataAirDays => 'Air days';
+
+  @override
+  String get adminMetadataLockItem =>
+      'Lock this item to prevent future metadata changes';
+
+  @override
+  String get adminMetadataEnabledFields => 'Enabled Fields';
+
+  @override
+  String get adminMetadataEnabledFieldsHelp =>
+      'Uncheck a field to lock it and prevent its data from being changed.';
+
+  @override
+  String get adminMetadataLockFieldName => 'Name';
+
+  @override
+  String get adminMetadataLockFieldOverview => 'Overview';
+
+  @override
+  String get adminMetadataLockFieldGenres => 'Genres';
+
+  @override
+  String get adminMetadataLockFieldOfficialRating => 'Parental rating';
+
+  @override
+  String get adminMetadataLockFieldCast => 'People';
+
+  @override
+  String get adminMetadataLockFieldProductionLocations =>
+      'Production locations';
+
+  @override
+  String get adminMetadataLockFieldBirthLocation => 'Birth location';
+
+  @override
+  String get adminMetadataLockFieldRuntime => 'Runtime';
+
+  @override
+  String get adminMetadataLockFieldStudios => 'Studios';
+
+  @override
+  String get adminMetadataLockFieldTags => 'Tags';
+
+  @override
+  String get adminMetadataGenres => 'Genres';
+
+  @override
+  String get adminMetadataTags => 'Merkers';
+
+  @override
+  String get adminMetadataStudios => 'Ateljees';
+
+  @override
+  String get adminMetadataPeople => 'Mense';
+
+  @override
+  String get adminMetadataAddGenre => 'Voeg genre by';
+
+  @override
+  String get adminMetadataAddTag => 'Voeg merker by';
+
+  @override
+  String get adminMetadataAddStudio => 'Voeg ateljee by';
+
+  @override
+  String get adminMetadataAddPerson => 'Voeg persoon by';
+
+  @override
+  String get adminMetadataEditPerson => 'Wysig persoon';
+
+  @override
+  String get adminMetadataRole => 'Rol';
+
+  @override
+  String get adminMetadataImagePrimary => 'Primêr';
+
+  @override
+  String get adminMetadataImageBackdrop => 'Agtergrond';
+
+  @override
+  String get adminMetadataImageLogo => 'Logo';
+
+  @override
+  String get adminMetadataImageBanner => 'Banier';
+
+  @override
+  String get adminMetadataImageThumb => 'Duim';
+
+  @override
+  String get adminMetadataRecursive => 'Rekursief';
+
+  @override
+  String get adminMetadataProvider => 'Verskaffer';
+
+  @override
+  String adminMetadataImageUpdated(String imageType) {
+    return '$imageType beeld opgedateer';
+  }
+
+  @override
+  String adminMetadataImageUploaded(String imageType) {
+    return '$imageType prent opgelaai';
+  }
+
+  @override
+  String adminMetadataImageDeleted(String imageType) {
+    return '$imageType prent uitgevee';
+  }
+
+  @override
+  String adminMetadataImageDownloadFailed(String error) {
+    return 'Kon nie prent aflaai nie: $error';
+  }
+
+  @override
+  String get adminMetadataImageReadFailed =>
+      'Kon nie geselekteerde prent lees nie';
+
+  @override
+  String adminMetadataImageUploadFailed(String error) {
+    return 'Kon nie prent oplaai nie: $error';
+  }
+
+  @override
+  String adminMetadataDeleteImageTitle(String imageType) {
+    return 'Vee $imageType prent uit';
+  }
+
+  @override
+  String get adminMetadataDeleteImageContent =>
+      'Dit verwyder die huidige prent van die item.';
+
+  @override
+  String adminMetadataImageDeleteFailed(String error) {
+    return 'Kon nie prent uitvee nie: $error';
+  }
+
+  @override
+  String adminMetadataChooseImage(String imageType) {
+    return 'Kies $imageType prent';
+  }
+
+  @override
+  String get adminMetadataUpload => 'Laai op';
+
+  @override
+  String get adminMetadataUpdate => 'Dateer op';
+
+  @override
+  String get adminMetadataRemoteImage => 'Afgeleë beeld';
+
+  @override
+  String get adminPluginsInstalled => 'Geïnstalleer';
+
+  @override
+  String get adminPluginsCatalog => 'Katalogus';
+
+  @override
+  String get adminPluginsActive => 'Aktief';
+
+  @override
+  String get adminPluginsRestart => 'Herbegin';
+
+  @override
+  String get adminPluginsRestartRequired => 'Restart required';
+
+  @override
+  String get adminPluginsNoSearchResults =>
+      'Geen plugins pas by jou soektog nie';
+
+  @override
+  String get adminPluginsNoneInstalled => 'Geen plugins geïnstalleer nie';
+
+  @override
+  String get adminPluginsNoneActive => 'No active plugins';
+
+  @override
+  String get adminPluginsNoneRequireRestart =>
+      'No plugins require a server restart';
+
+  @override
+  String adminPluginsUpdateAvailable(String version) {
+    return 'Opdatering beskikbaar: v$version';
+  }
+
+  @override
+  String get adminPluginsUpdateAvailableGeneric => 'Opdatering beskikbaar';
+
+  @override
+  String get adminPluginsPendingRemoval => 'Hangende verwydering na herbegin';
+
+  @override
+  String get adminPluginsChangesPending => 'Veranderinge hangende herbegin';
+
+  @override
+  String get adminPluginsEnable => 'Aktiveer';
+
+  @override
+  String get adminPluginsDisable => 'Deaktiveer';
+
+  @override
+  String get adminPluginsInstallUpdate => 'Installeer opdatering';
+
+  @override
+  String adminPluginsInstallUpdateVersioned(String version) {
+    return 'Installeer opdatering (v$version)';
+  }
+
+  @override
+  String get adminPluginsCatalogNoSearchResults =>
+      'Geen pakkette pas by jou soektog nie';
+
+  @override
+  String get adminPluginsCatalogEmpty => 'Geen pakkette beskikbaar nie';
+
+  @override
+  String adminPluginsInstalling(String name) {
+    return '\"$name\" word geïnstalleer...';
+  }
+
+  @override
+  String get adminPluginDetailExperimental => 'Eksperimentele integrasie';
+
+  @override
+  String get adminPluginDetailExperimentalContent =>
+      'Inpropinstellingsintegrasie is steeds eksperimenteel. Sommige velde of uitlegte sal dalk nog nie korrek weergee nie.';
+
+  @override
+  String get adminPluginDetailToggle404 =>
+      'Kon nie inprop verander nie. Die bediener kon nie hierdie inpropweergawe vind nie. Probeer plugins te verfris en probeer dan weer.';
+
+  @override
+  String get adminPluginDetailToggleDioError =>
+      'Kon nie inprop verander nie. Gaan asseblief bedienerlogs na vir besonderhede.';
+
+  @override
+  String adminPluginDetailSettingsTitle(String name) {
+    return '$name Instellings';
+  }
+
+  @override
+  String get adminPluginDetailDetails => 'Besonderhede';
+
+  @override
+  String get adminPluginDetailDeveloper => 'Ontwikkelaar';
+
+  @override
+  String get adminPluginDetailRepository => 'Bewaarplek';
+
+  @override
+  String get adminPluginDetailBundled => 'Gebondel';
+
+  @override
+  String get adminPluginDetailEnablePlugin => 'Aktiveer inprop';
+
+  @override
+  String get adminPluginDetailRestartRequired =>
+      '\'n Bediener herbegin word vereis vir veranderinge om in werking te tree.';
+
+  @override
+  String get adminPluginDetailRemovalPending =>
+      'Hierdie inprop sal verwyder word nadat die bediener herbegin het.';
+
+  @override
+  String get adminPluginDetailMalfunctioned =>
+      'Hierdie inprop het wanfunksioneer en sal dalk nie reg werk nie.';
+
+  @override
+  String get adminPluginDetailNotSupported =>
+      'Hierdie inprop word nie deur die huidige bedienerweergawe ondersteun nie.';
+
+  @override
+  String get adminPluginDetailSuperseded =>
+      'Hierdie inprop is vervang deur \'n nuwer weergawe.';
+
+  @override
+  String adminReposLoadFailed(String error) {
+    return 'Kon nie bewaarplekke laai nie: $error';
+  }
+
+  @override
+  String get adminReposRemoveTitle => 'Verwyder bewaarplek';
+
+  @override
+  String adminReposRemoveConfirm(String name) {
+    return 'Is jy seker jy wil \"$name\" verwyder?';
+  }
+
+  @override
+  String get adminReposRemove => 'Verwyder';
+
+  @override
+  String adminReposSaveFailed(String error) {
+    return 'Kon nie bewaarplekke stoor nie: $error';
+  }
+
+  @override
+  String get adminReposEmpty => 'Geen bewaarplekke opgestel nie';
+
+  @override
+  String get adminReposEmptySubtitle =>
+      'Voeg \'n bewaarplek by om deur beskikbare inproppe te blaai';
+
+  @override
+  String get adminReposUnnamed => '(onnaam)';
+
+  @override
+  String get adminReposEditTitle => 'Wysig bewaarplek';
+
+  @override
+  String get adminReposAddTitle => 'Voeg bewaarplek by';
+
+  @override
+  String get adminReposUrl => 'Bewaar-URL';
+
+  @override
+  String get adminReposNameHint => 'bv. Jellyfin Stabiel';
+
+  @override
+  String get adminPluginSettingsInvalidUrl => 'Ongeldige URL';
+
+  @override
+  String get adminGeneralSettingsTitle => 'Algemene instellings';
+
+  @override
+  String get adminGeneralMetadataLanguage => 'Voorkeur metadatataal';
+
+  @override
+  String get adminGeneralMetadataLanguageHint => 'bv. en, de, fr';
+
+  @override
+  String get adminGeneralMetadataCountry => 'Voorkeur metadata-land';
+
+  @override
+  String get adminGeneralMetadataCountryHint => 'bv. VSA, DE, FR';
+
+  @override
+  String get adminGeneralLibraryScanConcurrency =>
+      'Biblioteekskandering gelyktydig';
+
+  @override
+  String get adminGeneralImageEncodingLimit =>
+      'Parallelle prentenkoderingslimiet';
+
+  @override
+  String get adminUnknownError => 'Onbekende fout';
+
+  @override
+  String get adminBrowse => 'Blaai deur';
+
+  @override
+  String get adminCloseBrowser => 'Maak blaaier toe';
+
+  @override
+  String get adminNetworkingTitle => 'Netwerk';
+
+  @override
+  String get adminNetworkingRestartWarning =>
+      'Veranderinge aan netwerkinstellings kan dalk \'n bediener herbegin vereis.';
+
+  @override
+  String get adminNetworkingRemoteAccess => 'Aktiveer afstandtoegang';
+
+  @override
+  String get adminNetworkingPorts => 'Hawens';
+
+  @override
+  String get adminNetworkingHttpPort => 'HTTP-poort';
+
+  @override
+  String get adminNetworkingHttpsPort => 'HTTPS-poort';
+
+  @override
+  String get adminNetworkingEnableHttps => 'Aktiveer HTTPS';
+
+  @override
+  String get adminNetworkingLocalNetwork => 'Plaaslike netwerk';
+
+  @override
+  String get adminNetworkingLocalAddresses => 'Plaaslike netwerkadresse';
+
+  @override
+  String get adminNetworkingAddressHint => 'bv. 192.168.1.0/24';
+
+  @override
+  String get adminNetworkingKnownProxies => 'Bekende gevolmagtigdes';
+
+  @override
+  String get adminNetworkingProxyHint => 'bv. 10.0.0.1';
+
+  @override
+  String get adminNetworkingWhitelist => 'Witlys';
+
+  @override
+  String get adminNetworkingBlacklist => 'Swartlys';
+
+  @override
+  String get adminNetworkingAddEntry => 'Voeg inskrywing by';
+
+  @override
+  String get adminBrandingTitle => 'Handelsmerk';
+
+  @override
+  String get adminBrandingLoginDisclaimer => 'Teken in vrywaring';
+
+  @override
+  String get adminBrandingLoginDisclaimerHint =>
+      'HTML wat onder die aanmeldvorm vertoon word';
+
+  @override
+  String get adminBrandingCustomCss => 'Pasgemaakte CSS';
+
+  @override
+  String get adminBrandingCustomCssHint =>
+      'Pasgemaakte CSS toegepas op die webkoppelvlak';
+
+  @override
+  String get adminBrandingEnableSplash => 'Aktiveer plonsskerm';
+
+  @override
+  String get adminBrandingSplashUpload => 'Laai beeld op';
+
+  @override
+  String get adminBrandingSplashUploaded => 'Plonsskerm opgedateer';
+
+  @override
+  String get adminBrandingSplashUploadFailed => 'Kon nie plonsskerm oplaai nie';
+
+  @override
+  String get adminBrandingSplashDeleted => 'Plonsskerm verwyder';
+
+  @override
+  String get adminBrandingNoSplash => 'Geen pasgemaakte plonsskerm';
+
+  @override
+  String get adminPlaybackHwAccel => 'Hardeware versnelling';
+
+  @override
+  String get adminPlaybackHwAccelLabel => 'Hardeware versnelling';
+
+  @override
+  String get adminPlaybackEnableHwEncoding => 'Aktiveer hardeware-kodering';
+
+  @override
+  String get adminPlaybackEnableHwDecoding =>
+      'Aktiveer hardeware-dekodering vir:';
+
+  @override
+  String get adminPlaybackQsvDevice => 'QSV-toestel';
+
+  @override
+  String get adminPlaybackEnhancedNvdec =>
+      'Aktiveer verbeterde NVDEC-dekodeerder';
+
+  @override
+  String get adminPlaybackPreferNativeDecoder =>
+      'Verkies die stelsel se inheemse hardeware-dekodeerder';
+
+  @override
+  String get adminPlaybackColorDepth => 'Kleurdiepte vir hardeware-dekodering';
+
+  @override
+  String get adminPlaybackColorDepth10Hevc => '10-bis HEVC-dekodering';
+
+  @override
+  String get adminPlaybackColorDepth10Vp9 => '10-bis VP9-dekodering';
+
+  @override
+  String get adminPlaybackColorDepth10HevcRext =>
+      'HEVC RExt 8/10-bis-dekodering';
+
+  @override
+  String get adminPlaybackColorDepth12HevcRext => 'HEVC RExt 12-bis-dekodering';
+
+  @override
+  String get adminPlaybackHwEncodingSection => 'Hardeware-enkodering';
+
+  @override
+  String get adminPlaybackAllowHevcEncoding => 'Laat HEVC-enkodering toe';
+
+  @override
+  String get adminPlaybackAllowAv1Encoding => 'Laat AV1-enkodering toe';
+
+  @override
+  String get adminPlaybackIntelLowPowerH264 =>
+      'Aktiveer Intel se laekrag-H.264-enkodeerder';
+
+  @override
+  String get adminPlaybackIntelLowPowerHevc =>
+      'Aktiveer Intel se laekrag-HEVC-enkodeerder';
+
+  @override
+  String get adminPlaybackToneMapping => 'Toonkartering';
+
+  @override
+  String get adminPlaybackEnableTonemapping => 'Aktiveer toonkartering';
+
+  @override
+  String get adminPlaybackEnableVppTonemapping => 'Aktiveer VPP-toonkartering';
+
+  @override
+  String get adminPlaybackEnableVtTonemapping =>
+      'Aktiveer VideoToolbox-toonkartering';
+
+  @override
+  String get adminPlaybackTonemappingAlgorithm => 'Toonkarteringsalgoritme';
+
+  @override
+  String get adminPlaybackTonemappingMode => 'Toonkarteringsmodus';
+
+  @override
+  String get adminPlaybackTonemappingRange => 'Toonkarteringsbereik';
+
+  @override
+  String get adminPlaybackTonemappingDesat => 'Toonkartering-ontversadiging';
+
+  @override
+  String get adminPlaybackTonemappingPeak => 'Toonkarteringspiek';
+
+  @override
+  String get adminPlaybackTonemappingParam => 'Toonkarteringsparameter';
+
+  @override
+  String get adminPlaybackVppTonemappingBrightness =>
+      'VPP-toonkartering se helderheid';
+
+  @override
+  String get adminPlaybackVppTonemappingContrast =>
+      'VPP-toonkartering se kontras';
+
+  @override
+  String get adminPlaybackPresetsQuality => 'Voorinstellings en kwaliteit';
+
+  @override
+  String get adminPlaybackEncoderPreset => 'Enkodeerder-voorinstelling';
+
+  @override
+  String get adminPlaybackH264Crf => 'H.264-enkodering se CRF';
+
+  @override
+  String get adminPlaybackH265Crf => 'H.265 (HEVC)-enkodering se CRF';
+
+  @override
+  String get adminPlaybackDeinterlaceMethod => 'Ontvlegtingsmetode';
+
+  @override
+  String get adminPlaybackDeinterlaceDoubleRate =>
+      'Verdubbel die raamtempo tydens ontvlegting';
+
+  @override
+  String get adminPlaybackAudioSection => 'Oudio';
+
+  @override
+  String get adminPlaybackEnableAudioVbr => 'Aktiveer VBR-enkodering vir oudio';
+
+  @override
+  String get adminPlaybackDownmixBoost => 'Versterking vir oudio-afmenging';
+
+  @override
+  String get adminPlaybackDownmixAlgorithm => 'Algoritme vir stereo-afmenging';
+
+  @override
+  String get adminPlaybackMaxMuxingQueue => 'Maksimum grootte van muxing-tou';
+
+  @override
+  String get adminPlaybackAutoOption => 'Outo';
+
+  @override
+  String get adminPlaybackEncoding => 'Enkodering';
+
+  @override
+  String get adminPlaybackEncodingThreads => 'Enkodering drade';
+
+  @override
+  String get adminPlaybackFallbackFont => 'Aktiveer terugvalfont';
+
+  @override
+  String get adminPlaybackFallbackFontPath => 'Terugval font pad';
+
+  @override
+  String get adminPlaybackStreaming => 'Stroom';
+
+  @override
+  String get adminResumeVideo => 'Video';
+
+  @override
+  String get adminResumeAudiobooks => 'Oudioboeke';
+
+  @override
+  String get adminResumeMinAudiobookPct =>
+      'Minimum oudioboek hervat persentasie';
+
+  @override
+  String get adminResumeMaxAudiobookPct =>
+      'Maksimum oudioboek hervat persentasie';
+
+  @override
+  String get adminStreamingBitrateLimit =>
+      'Afgeleë kliënt bitsnelheid limiet (Mbps)';
+
+  @override
+  String get adminStreamingBitrateLimitHint => 'Laat leeg of 0 vir onbeperk';
+
+  @override
+  String get adminTrickplayHwAccel => 'Aktiveer hardewareversnelling';
+
+  @override
+  String get adminTrickplayHwEncoding => 'Aktiveer hardeware-kodering';
+
+  @override
+  String get adminTrickplayKeyFrameOnly =>
+      'Aktiveer slegs sleutelraam-onttrekking';
+
+  @override
+  String get adminTrickplayKeyFrameOnlySubtitle =>
+      'Vinniger maar laer akkuraatheid';
+
+  @override
+  String get adminTrickplayNonBlocking => 'Nie-Blokkering';
+
+  @override
+  String get adminTrickplayBlocking => 'Blokkering';
+
+  @override
+  String get adminTrickplayPriorityHigh => 'Hoog';
+
+  @override
+  String get adminTrickplayPriorityAboveNormal => 'Bo Normaal';
+
+  @override
+  String get adminTrickplayPriorityNormal => 'Normaal';
+
+  @override
+  String get adminTrickplayPriorityBelowNormal => 'Onder Normaal';
+
+  @override
+  String get adminTrickplayPriorityIdle => 'Ledig';
+
+  @override
+  String get adminTrickplayImageSettings => 'Beeldinstellings';
+
+  @override
+  String get adminTrickplayInterval => 'Interval (ms)';
+
+  @override
+  String get adminTrickplayIntervalSubtitle =>
+      'Hoe gereeld om rame vas te vang';
+
+  @override
+  String get adminTrickplayWidthResolutionsHint =>
+      'Komma-geskeide piekselwydtes (bv. 320)';
+
+  @override
+  String get adminTrickplayQuality => 'Kwaliteit';
+
+  @override
+  String get adminTrickplayQScale => 'Kwaliteit skaal';
+
+  @override
+  String get adminTrickplayQScaleSubtitle =>
+      'Laer waardes = beter kwaliteit, groter lêers';
+
+  @override
+  String get adminTrickplayJpegQuality => 'JPEG kwaliteit';
+
+  @override
+  String get adminTrickplayProcessing => 'Verwerking';
+
+  @override
+  String get adminTasksEmpty => 'Geen geskeduleerde take gevind nie';
+
+  @override
+  String get adminTasksNoFilterMatch =>
+      'Geen take pas by die huidige filter nie';
+
+  @override
+  String get adminTaskCancelling => 'Kanselleer tans …';
+
+  @override
+  String get adminTaskRunning => 'Aan die gang...';
+
+  @override
+  String get adminTaskNeverRun => 'Moet nooit hardloop nie';
+
+  @override
+  String get adminTaskStop => 'Stop';
+
+  @override
+  String get adminRunningTasks => 'Lopende take';
+
+  @override
+  String get adminTaskRun => 'Hardloop';
+
+  @override
+  String get adminTaskDetailLastExecution => 'Laaste uitvoering';
+
+  @override
+  String get adminTaskDetailStarted => 'Het begin';
+
+  @override
+  String get adminTaskDetailEnded => 'Geëindig';
+
+  @override
+  String get adminTaskDetailDuration => 'Duur';
+
+  @override
+  String get adminTaskDetailErrorLabel => 'Fout:';
+
+  @override
+  String adminTaskTriggerDaily(String time) {
+    return 'Daagliks by $time';
+  }
+
+  @override
+  String adminTaskTriggerWeekly(String day, String time) {
+    return 'Elke $day by $time';
+  }
+
+  @override
+  String adminTaskTriggerInterval(String duration) {
+    return 'Elke $duration';
+  }
+
+  @override
+  String get adminTaskTriggerStartup => 'By die opstart van die toepassing';
+
+  @override
+  String get adminTaskTriggerTypeDaily => 'Daagliks';
+
+  @override
+  String get adminTaskTriggerTypeWeekly => 'Weekliks';
+
+  @override
+  String get adminTaskTriggerTypeInterval => 'Op \'n interval';
+
+  @override
+  String get adminTaskTriggerIntervalLabel => 'Interval';
+
+  @override
+  String get adminTaskTriggerEveryHour => 'Elke uur';
+
+  @override
+  String get adminTaskTriggerEvery6Hours => 'Elke 6 uur';
+
+  @override
+  String get adminTaskTriggerEvery12Hours => 'Elke 12 uur';
+
+  @override
+  String get adminTaskTriggerEvery24Hours => 'Elke 24 uur';
+
+  @override
+  String get adminTaskTriggerEvery2Days => 'Elke 2 dae';
+
+  @override
+  String adminTaskTriggerHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ure',
+      one: '1 uur',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get adminTaskTriggerTime => 'Tyd';
+
+  @override
+  String get adminTaskTriggerNoLimit => 'Geen beperking nie';
+
+  @override
+  String get adminActivityJustNow => 'Netnou';
+
+  @override
+  String get adminActivityLastHour => 'Laaste uur';
+
+  @override
+  String get adminActivityToday => 'Vandag';
+
+  @override
+  String get adminActivityYesterday => 'Gister';
+
+  @override
+  String get adminActivityOlder => 'Ouer';
+
+  @override
+  String adminActivityDaysAgo(int days) {
+    return '${days}d gelede';
+  }
+
+  @override
+  String adminActivityHoursAgo(int hours) {
+    return '${hours}h gelede';
+  }
+
+  @override
+  String adminActivityMinutesAgo(int minutes) {
+    return '${minutes}m gelede';
+  }
+
+  @override
+  String get adminActivityNow => 'nou';
+
+  @override
+  String adminActivityMinutesShort(int minutes) {
+    return '${minutes}m';
+  }
+
+  @override
+  String adminActivityHoursShort(int hours) {
+    return '${hours}u';
+  }
+
+  @override
+  String adminActivityDaysShort(int days) {
+    return '${days}d';
+  }
+
+  @override
+  String adminActivityDateShort(int month, int day) {
+    return '$day/$month';
+  }
+
+  @override
+  String get adminTrickplayDescription =>
+      'Stel trickplay-beeldgenerering op vir soekvoorskou-kleinkiekies.';
+
+  @override
+  String get adminNetworkingPublicHttpsPort => 'Openbare HTTPS-poort';
+
+  @override
+  String get adminNetworkingBaseUrl => 'Basis URL';
+
+  @override
+  String get adminNetworkingBaseUrlHint => 'bv. /jellyfin';
+
+  @override
+  String get adminNetworkingHttps => 'HTTPS';
+
+  @override
+  String get adminNetworkingPublicHttpPort => 'Openbare HTTP-poort';
+
+  @override
+  String get adminNetworkingRequireHttps => 'Vereis HTTPS';
+
+  @override
+  String get adminNetworkingRequireHttpsHint =>
+      'Herlei alle afgeleë versoeke na HTTPS. Het geen effek as die bediener nie \'n geldige sertifikaat het nie.';
+
+  @override
+  String get adminNetworkingCertPassword => 'Sertifikaatwagwoord';
+
+  @override
+  String get adminNetworkingIpSettings => 'IP-instellings';
+
+  @override
+  String get adminNetworkingEnableIpv4 => 'Aktiveer IPv4';
+
+  @override
+  String get adminNetworkingEnableIpv6 => 'Aktiveer IPv6';
+
+  @override
+  String get adminNetworkingAutoDiscovery =>
+      'Aktiveer outomatiese poortkartering';
+
+  @override
+  String get adminNetworkingLocalSubnets => 'LAN-netwerke';
+
+  @override
+  String get adminNetworkingLocalSubnetsHint =>
+      'Komma- of reëlgeskeide lys van IP-adresse of CIDR-subnette wat as deel van die plaaslike netwerk hanteer word.';
+
+  @override
+  String get adminNetworkingPublishedUris => 'Gepubliseerde bediener-URI\'s';
+
+  @override
+  String get adminNetworkingPublishedUriHint =>
+      'Karteer \'n subnet of adres na \'n gepubliseerde URL, bv. all=https://example.com';
+
+  @override
+  String get adminNetworkingCertPath => 'Sertifikaat pad';
+
+  @override
+  String get adminNetworkingRemoteIpFilter => 'Afgeleë IP-filter';
+
+  @override
+  String get adminNetworkingRemoteIpFilterLabel => 'Afgeleë IP-filter';
+
+  @override
+  String get adminPlaybackVaapiDevice => 'VA-API toestel';
+
+  @override
+  String get adminPlaybackAutomatic => '0 = outomaties';
+
+  @override
+  String get adminPlaybackTranscodeTempPath => 'Transkodering temp pad';
+
+  @override
+  String get adminPlaybackSegmentDeletion => 'Laat segmentuitvee toe';
+
+  @override
+  String get adminPlaybackSegmentKeep => 'Segment hou (sekondes)';
+
+  @override
+  String get adminPlaybackThrottleBuffering => 'Beperk buffering';
+
+  @override
+  String get adminPlaybackThrottleDelay => 'Beperkingsvertraging (sekondes)';
+
+  @override
+  String get adminPlaybackEnableSubtitleExtraction =>
+      'Laat intydse onttrekking van onderskrifte toe';
+
+  @override
+  String get adminResumeMinPct => 'Minimum hervat persentasie';
+
+  @override
+  String get adminResumeMinPctSubtitle =>
+      'Inhoud moet verby hierdie persentasie gespeel word om vordering te bespaar';
+
+  @override
+  String get adminResumeMaxPct => 'Maksimum hervat persentasie';
+
+  @override
+  String get adminResumeMaxPctSubtitle =>
+      'Inhoud word beskou as volledig gespeel na hierdie persentasie';
+
+  @override
+  String get adminResumeMinDuration => 'Minimum duur van hervat (sekondes)';
+
+  @override
+  String get adminResumeMinDurationSubtitle =>
+      'Items korter as dit kan nie hervat word nie';
+
+  @override
+  String get adminTrickplayScanBehavior => 'Skandeer gedrag';
+
+  @override
+  String get adminTrickplayProcessPriority => 'Proses prioriteit';
+
+  @override
+  String get adminTrickplayTileWidth => 'Teël breedte';
+
+  @override
+  String get adminTrickplayTileHeight => 'Teël hoogte';
+
+  @override
+  String get adminTrickplayProcessThreads => 'Verwerk drade';
+
+  @override
+  String get adminTrickplayWidthResolutions => 'Breedte resolusies';
+
+  @override
+  String get adminMetadataDefault => 'Verstek';
+
+  @override
+  String get adminMetadataContentTypeUpdated => 'Inhoudtipe opgedateer';
+
+  @override
+  String adminMetadataContentTypeFailed(String error) {
+    return 'Kon nie inhoudtipe opdateer nie: $error';
+  }
+
+  @override
+  String get adminGeneralSlowResponseThreshold =>
+      'Stadige reaksie drempel (ms)';
+
+  @override
+  String get adminGeneralEnableSlowResponse =>
+      'Aktiveer waarskuwings oor stadige response';
+
+  @override
+  String get adminGeneralQuickConnect => 'Aktiveer Quick Connect';
+
+  @override
+  String get adminGeneralSectionServer => 'Bediener';
+
+  @override
+  String get adminGeneralSectionMetadata => 'Metadata';
+
+  @override
+  String get adminGeneralSectionPaths => 'Paaie';
+
+  @override
+  String get adminGeneralSectionPerformance => 'Werkverrigting';
+
+  @override
+  String get adminGeneralCachePath => 'Kas pad';
+
+  @override
+  String get adminGeneralMetadataPath => 'Metadata pad';
+
+  @override
+  String get adminGeneralServerName => 'Bediener naam';
+
+  @override
+  String get adminGeneralDisplayLanguage => 'Voorkeurtaal vir vertoning';
+
+  @override
+  String get adminSettingsLoadFailed => 'Kon nie instellings laai nie';
+
+  @override
+  String get adminDiscover => 'Ontdek';
+
+  @override
+  String adminChannelMappingsUpdateFailed(String error) {
+    return 'Kon nie kartering opdateer nie: $error';
+  }
+
+  @override
+  String adminTimeLimitDuration(String duration) {
+    return 'Tydsbeperking: $duration';
+  }
+
+  @override
+  String get folders => 'Dopsies';
+
+  @override
+  String get libraries => 'Biblioteke';
+
+  @override
+  String get syncPlay => 'SyncPlay';
+
+  @override
+  String get syncPlayDisabledTitle => 'SyncPlay gedeaktiveer';
+
+  @override
+  String get syncPlayDisabledMessage =>
+      'Aktiveer SyncPlay in Instellings om gesinchroniseerde terugspeel te gebruik.';
+
+  @override
+  String get syncPlayServerUnsupportedTitle =>
+      'Bediener word nie ondersteun nie';
+
+  @override
+  String get syncPlayServerUnsupportedMessage =>
+      'SyncPlay vereis \'n Jellyfin-bediener. Die huidige bediener ondersteun dit nie.';
+
+  @override
+  String get syncPlayGroupFallbackName => 'SyncPlay Groep';
+
+  @override
+  String get syncPlayGroupTooltip => 'SyncPlay-groep';
+
+  @override
+  String syncPlayParticipantCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# deelnemers',
+      one: '# deelnemer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncPlayIgnoreWait => 'Ignoreer wag';
+
+  @override
+  String get syncPlayIgnoreWaitSubtitle =>
+      'Moenie die groep omhoog hou terwyl hierdie toestel buffer nie';
+
+  @override
+  String get syncPlayContinueLocallyNoWait =>
+      'Gaan plaaslik voort sonder om te wag vir stadige lede';
+
+  @override
+  String get syncPlayRepeat => 'Herhaal';
+
+  @override
+  String get syncPlayRepeatOne => 'Een';
+
+  @override
+  String get syncPlayShuffleModeShuffled => 'Geskommel';
+
+  @override
+  String get syncPlayShuffleModeSorted => 'Gesorteer';
+
+  @override
+  String get syncPlaySyncCurrentQueue => 'Sinkroniseer huidige afspeelwag';
+
+  @override
+  String get syncPlaySyncCurrentQueueSubtitle =>
+      'Vervang die groep tou met wat plaaslik speel';
+
+  @override
+  String get syncPlayLeaveGroup => 'Verlaat groep';
+
+  @override
+  String get syncPlayGroupQueue => 'Groep tou';
+
+  @override
+  String syncPlayQueueItemFallback(int index) {
+    return 'Item $index';
+  }
+
+  @override
+  String get syncPlayPlayNow => 'Speel nou';
+
+  @override
+  String get syncPlayCreateNewGroup => 'Skep \'n nuwe groep';
+
+  @override
+  String get syncPlayGroupName => 'Groepnaam';
+
+  @override
+  String get syncPlayDefaultGroupName => 'My SyncPlay-groep';
+
+  @override
+  String get syncPlayCreateGroup => 'Skep groep';
+
+  @override
+  String get syncPlayAvailableGroups => 'Beskikbare groepe';
+
+  @override
+  String get syncPlayNoGroupsAvailable => 'Geen groepe beskikbaar nie';
+
+  @override
+  String get syncPlayJoinGroupQuestion => 'Sluit aan by SyncPlay-groep?';
+
+  @override
+  String get syncPlayJoinGroupWarning =>
+      'Om by \'n SyncPlay-groep aan te sluit, kan dalk jou huidige terugspeelwaglys vervang. Gaan voort?';
+
+  @override
+  String get syncPlayJoin => 'Sluit aan';
+
+  @override
+  String get syncPlayStateIdle => 'Ledig';
+
+  @override
+  String get syncPlayStateWaiting => 'Wag';
+
+  @override
+  String get syncPlayStatePaused => 'Onderbreek';
+
+  @override
+  String get syncPlayStatePlaying => 'Speel';
+
+  @override
+  String syncPlayUserJoinedGroup(String userName) {
+    return '$userName het by SyncPlay-groep aangesluit';
+  }
+
+  @override
+  String syncPlayUserLeftGroup(String userName) {
+    return '$userName links SyncPlay groep';
+  }
+
+  @override
+  String get syncPlayAccessDeniedTitle => 'SyncPlay-toegang geweier';
+
+  @override
+  String get syncPlayAccessDeniedMessage =>
+      'Jy het nie toegang tot een of meer items in hierdie SyncPlay-groep nie. Vra die groepeienaar om biblioteektoestemmings te verifieer of om \'n ander tou te kies.';
+
+  @override
+  String syncPlaySyncingPlaybackToGroup(String groupName) {
+    return 'Sinkroniseer tans terugspeel na $groupName';
+  }
+
+  @override
+  String get voiceSearchUnavailable => 'Stemsoektog is nie beskikbaar nie.';
+
+  @override
+  String get dolbyVisionDirectPlayFailedTitle =>
+      'Hierdie video het nie begin nie';
+
+  @override
+  String get dolbyVisionDirectPlayFailedMessage =>
+      'Hierdie Dolby Vision-video het nie op hierdie toestel begin nie. Probeer weer met \'n weergawe wat vir hierdie toestel gemaak is?';
+
+  @override
+  String get retryWithTranscode => 'Speel versoenbare weergawe';
+
+  @override
+  String get dolbyVisionNotSupportedTitle =>
+      'Dolby Vision word nie ondersteun nie';
+
+  @override
+  String get dolbyVisionNotSupportedMessage =>
+      'Hierdie toestel kan nie Dolby Vision direk wys nie. Speel dit eerder in HDR10, of speel \'n weergawe wat vir hierdie toestel gemaak is.';
+
+  @override
+  String get rememberMyChoice => 'Onthou my keuse';
+
+  @override
+  String get playHdr10Fallback => 'Speel HDR10 terugval';
+
+  @override
+  String get requestTranscode => 'Speel versoenbare weergawe';
+
+  @override
+  String integrationRowsDiscoveredCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# rye ontdek',
+      one: '# ry ontdek',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get seeAll => 'Sien Alles';
+
+  @override
+  String get noItems => 'Geen items nie';
+
+  @override
+  String get switchUser => 'Verander gebruiker';
+
+  @override
+  String get remoteControl => 'Afstandbeheer';
+
+  @override
+  String get mediaBarLoading => 'Laai tans mediabalk …';
+
+  @override
+  String get mediaBarError => 'Mediabalk kon nie laai nie';
+
+  @override
+  String get mediaBarCouldNotLoad => 'Featured titles couldn\'t be loaded.';
+
+  @override
+  String get offlineServerUnavailable =>
+      'Gekoppel aan die internet, maar die huidige bediener is nie beskikbaar nie.';
+
+  @override
+  String get offlineNoInternet =>
+      'Jy is vanlyn. Slegs afgelaaide inhoud is beskikbaar.';
+
+  @override
+  String get offlineFileNotAvailable => 'Lêer nie beskikbaar nie';
+
+  @override
+  String get offlineSwitchServer => 'Skakel bediener';
+
+  @override
+  String get offlineSavedMedia => 'Gestoorde media';
+
+  @override
+  String get offlineBannerTitle => 'Jy is aflyn';
+
+  @override
+  String get offlineBannerSubtitle => 'Wys jou aflaaie';
+
+  @override
+  String get offlineBannerAction => 'Aflaaie';
+
+  @override
+  String get serverUnreachableBannerTitle => 'Kan nie jou bediener bereik nie';
+
+  @override
+  String get serverUnreachableBannerSubtitle =>
+      'Speel uit jou aflaaie totdat dit terug is';
+
+  @override
+  String get castGoogleCast => 'Google Cast';
+
+  @override
+  String get castAirPlay => 'AirPlay';
+
+  @override
+  String get castDlna => 'DLNA';
+
+  @override
+  String get castRemotePlayback => 'Afstandweergawe';
+
+  @override
+  String castControlFailed(String error) {
+    return 'Uitsaaibeheer het misluk: $error';
+  }
+
+  @override
+  String castKindControls(String kind) {
+    return '$kind Kontroles';
+  }
+
+  @override
+  String get castDeviceVolume => 'Toestelvolume';
+
+  @override
+  String get castVolumeUnavailable => 'Onbeskikbaar';
+
+  @override
+  String castStopKind(String kind) {
+    return 'Stop $kind';
+  }
+
+  @override
+  String get audioLabel => 'Oudio';
+
+  @override
+  String get subtitlesLabel => 'Onderskrifte';
+
+  @override
+  String get pinConfirmTitle => 'Bevestig PIN';
+
+  @override
+  String get pinSetTitle => 'Stel PIN';
+
+  @override
+  String get pinEnterTitle => 'Voer PIN in';
+
+  @override
+  String get pinReenterToConfirm => 'Voer jou PIN weer in om te bevestig';
+
+  @override
+  String pinEnterNDigit(int length) {
+    return 'Voer \'n $length-syfer-PIN in';
+  }
+
+  @override
+  String pinEnterYourNDigit(int length) {
+    return 'Voer jou $length-syfer-PIN in';
+  }
+
+  @override
+  String get pinIncorrect => 'Verkeerde PIN';
+
+  @override
+  String get pinTooManyTries => 'Too many wrong tries. Try again in a moment.';
+
+  @override
+  String get pinMismatch => 'PIN\'s stem nie ooreen nie';
+
+  @override
+  String get pinForgot => 'PIN vergeet?';
+
+  @override
+  String get pinClear => 'Vee uit';
+
+  @override
+  String get pinBackspace => 'Terugvee';
+
+  @override
+  String get quickConnectAuthorized => 'Quick Connect-versoek gemagtig.';
+
+  @override
+  String get quickConnectInvalidOrExpired =>
+      'Quick Connect-kode is ongeldig of het verval.';
+
+  @override
+  String get quickConnectNotSupported =>
+      'Quick Connect word nie op hierdie bediener ondersteun nie.';
+
+  @override
+  String get quickConnectAuthorizeFailed =>
+      'Kon nie Quick Connect-kode magtig nie.';
+
+  @override
+  String get quickConnectDisabled =>
+      'Quick Connect is op hierdie bediener gedeaktiveer.';
+
+  @override
+  String get quickConnectForbidden =>
+      'Jou rekening kan nie hierdie Quick Connect-versoek magtig nie.';
+
+  @override
+  String get quickConnectNotFound =>
+      'Quick Connect-kode is nie gevind nie. Probeer \'n nuwe kode.';
+
+  @override
+  String quickConnectFailedWithMessage(String message) {
+    return 'Quick Connect het misluk: $message';
+  }
+
+  @override
+  String get quickConnectEnterCode => 'Voer kode in';
+
+  @override
+  String get quickConnectAuthorize => 'Magtig';
+
+  @override
+  String remoteCommandFailed(String error) {
+    return 'Opdrag misluk: $error';
+  }
+
+  @override
+  String get remoteControlTitle => 'Afstandbeheer';
+
+  @override
+  String get remoteFailedToLoadSessions => 'Kon nie sessies laai nie';
+
+  @override
+  String get remoteNoSessions => 'Geen beheerbare sessies nie';
+
+  @override
+  String get remoteStartPlayback => 'Begin afspeel op \'n ander toestel';
+
+  @override
+  String get unknownUser => 'Onbekend';
+
+  @override
+  String get unknownItem => 'Onbekend';
+
+  @override
+  String get remoteNothingPlaying => 'Niks speel op hierdie sessie nie';
+
+  @override
+  String get castingStarted => 'Uitsaai het op geselekteerde toestel begin';
+
+  @override
+  String castingFailed(String error) {
+    return 'Kon nie begin uitsaai nie: $error';
+  }
+
+  @override
+  String get castingDidNotWork =>
+      'Playing on the other device didn\'t work. Try again in a moment.';
+
+  @override
+  String get castDeviceDidNotRespond =>
+      'The other device didn\'t respond. Try again in a moment.';
+
+  @override
+  String get noRemoteDevices => 'Geen afgeleë afspeeltoestelle beskikbaar nie.';
+
+  @override
+  String get noRemoteDevicesIos =>
+      'Geen afgeleë afspeeltoestelle beskikbaar nie.\n\nOp iOS kan AirPlay-teikens dalk nie in die simulator beskikbaar wees nie.';
+
+  @override
+  String get trackActionPlayNext => 'Speel Volgende';
+
+  @override
+  String get trackActionAddToQueue => 'Voeg by waglys';
+
+  @override
+  String get trackActionAddToPlaylist => 'Voeg by snitlys';
+
+  @override
+  String get trackActionCancelDownload => 'Kanselleer aflaai';
+
+  @override
+  String get trackActionDeleteFromPlaylist => 'Vee uit snitlys';
+
+  @override
+  String get trackActionMoveUp => 'Beweeg op';
+
+  @override
+  String get trackActionMoveDown => 'Beweeg af';
+
+  @override
+  String get trackActionRemoveFromFavorites => 'Verwyder uit gunstelinge';
+
+  @override
+  String get trackActionAddToFavorites => 'Voeg by gunstelinge';
+
+  @override
+  String get trackActionGoToAlbum => 'Gaan na Album';
+
+  @override
+  String get trackActionGoToArtist => 'Gaan na Kunstenaar';
+
+  @override
+  String trackActionDownloading(String name) {
+    return 'Laai tans $name af...';
+  }
+
+  @override
+  String get trackActionDeletedFile => 'Het afgelaaide lêer uitgevee';
+
+  @override
+  String get trackActionDeleteFileFailed =>
+      'Kon nie afgelaaide lêer uitvee nie';
+
+  @override
+  String get shuffleBy => 'Skommel deur';
+
+  @override
+  String get shuffleSelectLibrary => 'Kies Biblioteek';
+
+  @override
+  String get shuffleSelectGenre => 'Kies Genre';
+
+  @override
+  String get shuffleLibrary => 'Biblioteek';
+
+  @override
+  String get shuffleGenre => 'Genre';
+
+  @override
+  String get shuffleNoLibraries =>
+      'Geen versoenbare biblioteke beskikbaar nie.';
+
+  @override
+  String get shuffleNoGenres =>
+      'Geen genres gevind vir hierdie skuifmodus nie.';
+
+  @override
+  String get posterDisplayTitle => 'Vertoon';
+
+  @override
+  String get posterImageType => 'Tipe beeld';
+
+  @override
+  String get imageTypePoster => 'Plakkaat';
+
+  @override
+  String get imageTypeThumbnail => 'Kleinkiekie';
+
+  @override
+  String get imageTypeBanner => 'Banier';
+
+  @override
+  String get playlistAddFailed => 'Kon nie by snitlys voeg nie';
+
+  @override
+  String get playlistCreateFailed => 'Kon nie snitlys skep nie';
+
+  @override
+  String get playlistNew => 'Nuwe snitlys';
+
+  @override
+  String get playlistCreate => 'Skep';
+
+  @override
+  String get playlistCreateNew => 'Skep nuwe snitlys';
+
+  @override
+  String get playlistNoneFound => 'Geen snitlyste gevind nie';
+
+  @override
+  String get addToPlaylist => 'Voeg by snitlys';
+
+  @override
+  String get lyricsNotAvailable => 'Geen lirieke beskikbaar nie';
+
+  @override
+  String get upNext => 'Volgende';
+
+  @override
+  String get playNext => 'Speel Volgende';
+
+  @override
+  String get stillWatchingContent => 'Afspeel is onderbreek. Kyk jy nog?';
+
+  @override
+  String get stillWatchingStop => 'Stop';
+
+  @override
+  String get stillWatchingContinue => 'Gaan voort';
+
+  @override
+  String skipSegment(String segment) {
+    return 'Slaan $segment oor';
+  }
+
+  @override
+  String get liveTv => 'Regstreekse TV';
+
+  @override
+  String get continueWatchingAndNextUp => 'Hou aan kyk en volgende';
+
+  @override
+  String downloadingBatchProgress(int current, int total, String fileName) {
+    return 'Laai tans af $current/$total — $fileName';
+  }
+
+  @override
+  String downloadingFile(String fileName) {
+    return 'Laai tans af $fileName';
+  }
+
+  @override
+  String get nextEpisode => 'Volgende episode';
+
+  @override
+  String get moreFromThisSeason => 'Meer van hierdie seisoen';
+
+  @override
+  String get playerTooltipPlaybackSpeed => 'Speelspoed';
+
+  @override
+  String get playerTooltipCastControls => 'Cast kontroles';
+
+  @override
+  String get playerTooltipPlaybackQuality => 'Bitsnelheid';
+
+  @override
+  String get playerTooltipEnterFullscreen => 'Voer volskerm in';
+
+  @override
+  String get playerTooltipExitFullscreen => 'Verlaat volskerm';
+
+  @override
+  String get playerTooltipFloatOnTop => 'Vryf bo-op';
+
+  @override
+  String get playerTooltipExitFloatOnTop => 'Deaktiveer vlotter bo-op';
+
+  @override
+  String get playerTooltipLockLandscape => 'Sluit landskap';
+
+  @override
+  String get playerTooltipUnlockOrientation => 'Laat rotasie toe';
+
+  @override
+  String get playerTooltipPrevious => 'Vorige';
+
+  @override
+  String get playerTooltipSeekBack => 'Soek terug';
+
+  @override
+  String get playerTooltipSeekForward => 'Soek vorentoe';
+
+  @override
+  String get contextMenuMarkWatched => 'Merk as gekyk';
+
+  @override
+  String get contextMenuMarkUnwatched => 'Merk as ongekyk';
+
+  @override
+  String get contextMenuAddToFavorites => 'Voeg by gunstelinge';
+
+  @override
+  String get contextMenuRemoveFromFavorites => 'Verwyder uit gunstelinge';
+
+  @override
+  String get contextMenuGoToSeries => 'Gaan na Reeks';
+
+  @override
+  String get contextMenuHideFromContinueWatching => 'Versteek uit Hou aan kyk';
+
+  @override
+  String get contextMenuHideFromNextUp => 'Versteek uit Volgende';
+
+  @override
+  String get contextMenuRemoveFromHomeScreen => 'Remove from Home';
+
+  @override
+  String get contextMenuAddToCollection => 'Voeg by versameling';
+
+  @override
+  String get settingsAdministrationSubtitle =>
+      'Toegang tot die bedieneradministrasiepaneel';
+
+  @override
+  String get settingsAccountSecurity => 'Rekening en sekuriteit';
+
+  @override
+  String get settingsAccountSecuritySubtitle =>
+      'Stawing, PIN-kode en ouerkontroles';
+
+  @override
+  String get settingsPersonalization => 'Verpersoonliking';
+
+  @override
+  String get settingsPersonalizationSubtitle =>
+      'Tema, navigasie, tuisrye en biblioteeksigbaarheid';
+
+  @override
+  String get settingsDynamicContent => 'Dinamiese inhoud';
+
+  @override
+  String get settingsDynamicContentSubtitle =>
+      'Mediabalk en visuele oorlegsels';
+
+  @override
+  String get settingsPlaybackSyncplay => 'Speel en SyncPlay';
+
+  @override
+  String get settingsPlaybackSyncplaySubtitle =>
+      'Oudio/video-instellings, onderskrifte, aflaaie en SyncPlay-kontroles';
+
+  @override
+  String get settingsIntegrationsSubtitle =>
+      'Instellingsinkronisering, Ontdek, graderings en meer';
+
+  @override
+  String get settingsAboutSubtitle =>
+      'Programweergawe, regsinligting en krediete';
+
+  @override
+  String get settingsAuthenticationSection => 'STASIFIKASIE';
+
+  @override
+  String get settingsSortServersBy => 'Sorteer bedieners volgens';
+
+  @override
+  String get settingsLastUsed => 'Laas gebruik';
+
+  @override
+  String get settingsAlphabetical => 'Alfabeties';
+
+  @override
+  String get settingsConnectionSection => 'VERBINDING';
+
+  @override
+  String get settingsAllowSelfSignedCerts =>
+      'Laat selfondertekende sertifikate toe';
+
+  @override
+  String get settingsAllowSelfSignedCertsSubtitle =>
+      'Vertrou bedieners wat selfondertekende of privaat-CA TLS-sertifikate gebruik. Aktiveer dit slegs vir bedieners wat jy self beheer. Dit skakel sertifikaatvalidering vir alle verbindings af.';
+
+  @override
+  String get settingsAllowSelfSignedCertsPinnedSubtitle =>
+      'Trust your own servers\' certificates. Moon TV remembers each server\'s certificate the first time it connects and asks you if it ever changes. Every other connection is still checked as usual.';
+
+  @override
+  String get certificateChangedTitle =>
+      'This server\'s certificate has changed';
+
+  @override
+  String certificateChangedBody(String host) {
+    return 'Moon TV remembered the certificate $host used before. It is now using a different one, so Moon TV has stopped connecting to it. If you replaced the certificate yourself, trust the new one. If you did not, someone may be pretending to be your server: choose Not now.';
+  }
+
+  @override
+  String get certificateChangedTrust => 'Trust the new certificate';
+
+  @override
+  String get certificateChangedNotNow => 'Not now';
+
+  @override
+  String get settingsPrivacyAndSafetySection => 'PRIVAATHEID EN VEILIGHEID';
+
+  @override
+  String get settingsBlockedRatings => 'Geblokkeerde graderings';
+
+  @override
+  String get settingsGeneralStyle => 'Algemene styl';
+
+  @override
+  String get settingsGeneralStyleSubtitle =>
+      'Tema-aksente, agtergronde, gekykte aanwysers en temamusiek';
+
+  @override
+  String get settingsDetailsScreen => 'Besonderhedeskerm';
+
+  @override
+  String get settingsDetailsScreenSubtitle =>
+      'Styl, agtergrondvervaging en oortjiegedrag';
+
+  @override
+  String get settingsHomePage => 'Tuisblad';
+
+  @override
+  String get settingsHomePageSubtitle =>
+      'Afdelings, beeldtipes, oorlegsels en mediavoorskoue';
+
+  @override
+  String get settingsLibrariesSubtitle =>
+      'Biblioteeksigbaarheid, voueraansig en multibedienergedrag';
+
+  @override
+  String get settingsTwentyFourHourClock => '24-uur klok';
+
+  @override
+  String get settingsTwentyFourHourClockSubtitle =>
+      'Gebruik 24-uur tydformatering waar ook al die horlosie gewys word';
+
+  @override
+  String get settingsShowShuffleButtonInNavigation =>
+      'Wys die skuifknoppie in die navigasiebalk';
+
+  @override
+  String get settingsShowGenresButtonInNavigation =>
+      'Wys die genres-knoppie in die navigasiebalk';
+
+  @override
+  String get settingsShowFavoritesButtonInNavigation =>
+      'Wys die gunstelinge-knoppie in die navigasiebalk';
+
+  @override
+  String get settingsShowLibrariesButtonInNavigation =>
+      'Wys die biblioteke-knoppie in die navigasiebalk';
+
+  @override
+  String get settingsShowSeerrButtonInNavigation =>
+      'Wys die Ontdek-knoppie in die navigasiebalk';
+
+  @override
+  String get settingsAlwaysExpandNavbarLabels =>
+      'Wys altyd teksetikette in die boonste navigasiebalk';
+
+  @override
+  String get settingsLibraryVisibilitySubtitle =>
+      'Wissel tuisbladsigbaarheid per biblioteek. Herbegin Moon TV vir veranderinge om in werking te tree.';
+
+  @override
+  String get settingsMediaBarAndLocalPreviews =>
+      'Mediabalk en plaaslike voorskoue';
+
+  @override
+  String get settingsVisualOverlays => 'Visuele oorlegsels';
+
+  @override
+  String get settingsSeasonalSurprise => 'Seisoenale verrassing';
+
+  @override
+  String get settingsMetadataAndRatings => 'Metadata en graderings';
+
+  @override
+  String get settingsPluginScreenDescription =>
+      'Moonbase dryf bedienerkant-integrasies aan, insluitend bykomende graderingsbronne, Ontdek-versoeke en gesinkroniseerde voorkeure.';
+
+  @override
+  String get settingsOfflineDownloads => 'Vanlyn aflaaie';
+
+  @override
+  String get useNativeEmulator => 'Native Emulation';
+
+  @override
+  String get useNativeEmulatorSubtitle =>
+      'Play games in the app\'s own built-in game player instead of the one that runs in a web page.';
+
+  @override
+  String get emulatorCores => 'Emulator Cores';
+
+  @override
+  String get emulatorCoresSubtitle => 'Download systems to play games natively';
+
+  @override
+  String get emulatorCoresDescription =>
+      'Choose which systems to install. Cores are provided by the libretro project and let games run natively instead of in a browser view.';
+
+  @override
+  String get emulatorCoreDownloading => 'Downloading';
+
+  @override
+  String get emulatorCoreUnavailable => 'Not available for this device';
+
+  @override
+  String get emulatorCoreDownloadFailed =>
+      'Could not download the core. Check your connection and try again.';
+
+  @override
+  String emulatorCoreResetSettings(String system) {
+    return 'Reset $system settings to defaults';
+  }
+
+  @override
+  String get emulatorCoreSettingsReset => 'Settings reset to defaults.';
+
+  @override
+  String get emulatorCoreResetSettingsFailed =>
+      'Could not reset settings. Check your connection and try again.';
+
+  @override
+  String get downloadedGames => 'Downloaded Games';
+
+  @override
+  String get downloadedGamesSubtitle => 'Free up space used by game files';
+
+  @override
+  String get downloadedGamesDescription =>
+      'Games are copied to this device before they play. Remove the ones you have finished to free up space. Saves are kept on the server and are not deleted.';
+
+  @override
+  String get downloadedGamesEmpty =>
+      'No games have been downloaded to this device yet.';
+
+  @override
+  String downloadedGamesTotal(int count, String size) {
+    return '$count games, $size';
+  }
+
+  @override
+  String get removeAllDownloadedGames => 'Remove All';
+
+  @override
+  String removeDownloadedGameConfirm(String title) {
+    return 'Remove $title from this device? It will download again the next time you play it.';
+  }
+
+  @override
+  String get removeAllDownloadedGamesConfirm =>
+      'Remove all downloaded games from this device? They will download again the next time you play them.';
+
+  @override
+  String get settingsHigh => 'Hoog';
+
+  @override
+  String get settingsLow => 'Laag';
+
+  @override
+  String get settingsCustomPath => 'Pasgemaakte pad';
+
+  @override
+  String get settingsEnterDownloadFolderPath => 'Voer aflaai-vouerpad in';
+
+  @override
+  String get settingsConcurrentDownloads => 'Gelyktydige aflaaie';
+
+  @override
+  String get settingsConcurrentDownloadsDescription =>
+      'Maksimum aantal items om gelyktydig af te laai.';
+
+  @override
+  String get settingsAppInfo => 'APP INLIGTING';
+
+  @override
+  String get settingsJoinDiscord => 'Sluit aan by Discord';
+
+  @override
+  String get settingsJoinDiscordSubtitle => 'Gesels met die gemeenskap';
+
+  @override
+  String get settingsJoinTheDiscord => 'Sluit aan by die Discord';
+
+  @override
+  String get settingsSupportMoonfin => 'Ondersteun Moon TV';
+
+  @override
+  String get settingsSupportMoonfinSubtitle =>
+      'Skenk \'n koffie aan die ontwikkelaar';
+
+  @override
+  String get settingsLegal => 'WETLIK';
+
+  @override
+  String get settingsLicenses => 'Lisensies';
+
+  @override
+  String get settingsOpenSourceLicenseNotices =>
+      'Oopbron lisensie kennisgewings';
+
+  @override
+  String get settingsPrivacyPolicy => 'Privaatheidsbeleid';
+
+  @override
+  String get settingsPrivacyPolicySubtitle => 'Hoe Moon TV jou data hanteer';
+
+  @override
+  String get privacyPolicyBody =>
+      'This app talks only to the media server you connect it to. Browsing, watching, and any settings you change all stay between this device and that server.\n\nIt does not use analytics, advertising, or any outside service that tracks what you watch or how you use it. It does not collect your information and does not sell it.\n\nA few optional features, such as fetching artwork for a Discover screen or playing a trailer, may briefly reach an outside service, but only if you turn that feature on. None of them are given your name, your account, or your viewing history.\n\nIf the app ever crashes, a report is saved on this device. By default, that report is sent to your own server the next time the app connects, and nowhere else. You can turn this off, or turn on extra diagnostic logging, from Settings > About > Diagnostics & Logging.\n\nThis screen describes what this app itself does. It is not the privacy policy of the Moonfin project this app was built from.';
+
+  @override
+  String get settingsCheckForUpdates => 'Kyk vir opdaterings';
+
+  @override
+  String get settingsCheckForUpdatesSubtitle =>
+      'Kyk vir die nuutste Moon TV-vrystelling';
+
+  @override
+  String get settingsPoweredByFlutter => 'Aangedryf deur Flutter';
+
+  @override
+  String settingsLicenseNoticesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '# lisensiekennisgewings',
+      one: '# lisensiekennisgewing',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsShuffleContentTypeFilter => 'Skommel inhoudtipe filter';
+
+  @override
+  String get settingsVideoPlaybackPreferences => 'Videospeelvoorkeure';
+
+  @override
+  String get settingsVideoPlaybackPreferencesSubtitle =>
+      'Kern video-enjin en streaming kwaliteit instellings';
+
+  @override
+  String get settingsAudioPreferences => 'Oudiovoorkeure';
+
+  @override
+  String get settingsAudioPreferencesSubtitle =>
+      'Oudiosnitte, verwerking en deurlaatopsies';
+
+  @override
+  String get settingsAutomationAndQueue => 'Outomatisering en tou';
+
+  @override
+  String get settingsAutomationAndQueueSubtitle =>
+      'Outomatiese afspeel en volgordebepaling';
+
+  @override
+  String get settingsOfflineDownloadsSubtitle =>
+      'Aflaaikwaliteit, bergingslimiete en tougrootte';
+
+  @override
+  String get settingsSyncplaySubtitle =>
+      'Sinchronisasie logika vir groepsessies';
+
+  @override
+  String get settingsAdvancedOptionsSubtitle =>
+      'Gespesialiseerde speler kenmerke. Gebruik met omsigtigheid, aangesien sommige opsies terugspeelprobleme kan veroorsaak';
+
+  @override
+  String get settingsSkipIntrosAndOutros => 'Slaan Intro\'s en Outros oor?';
+
+  @override
+  String settingsMediaSegmentTypeAction(String segment) {
+    return '$segment Segments';
+  }
+
+  @override
+  String get settingsMediaSegmentCountdown => 'Aftelling vir mediasegmente';
+
+  @override
+  String get settingsProgressBar => 'Vorderingsbalk';
+
+  @override
+  String get settingsTimer => 'Tydteller';
+
+  @override
+  String get settingsBoth => 'Albei';
+
+  @override
+  String get settingsNone => 'Geen';
+
+  @override
+  String get settingsSkipButtonAutoHide => 'Auto Hide Skip Button';
+
+  @override
+  String get settingsSkipButtonAutoHideDescription =>
+      'Automatically dismiss the skip intro and outro button after a few seconds.';
+
+  @override
+  String get settingsPromptUser => 'Vinnige gebruiker';
+
+  @override
+  String get settingsSkip => 'Slaan oor';
+
+  @override
+  String get settingsDoNothing => 'Doen niks';
+
+  @override
+  String get settingsMaxBitrateDescription =>
+      'Beperk die stroom-bitsnelheid. Enigiets daarbo word omgeskakel om te pas.';
+
+  @override
+  String get settingsMaxResolutionDescription =>
+      'Beperk die maksimum resolusie wat die speler sal versoek. Enigiets met \'n hoër resolusie word na hierdie resolusie omgeskakel.';
+
+  @override
+  String get settingsPlayerZoomDescription =>
+      'Hoe video geskaal moet word om by die skerm te pas.';
+
+  @override
+  String get settingsPlaybackEngineAndroidTv => 'Afspeel-enjin (Android TV)';
+
+  @override
+  String get settingsPlaybackEngineAndroidTvDescription =>
+      'Kies die verstekterugspeelenjin op Android TV-toestelle. Veranderinge geld vir die volgende terugspeelsessie.';
+
+  @override
+  String get settingsPlaybackEngineMedia3Recommended => 'Media3 (aanbeveel)';
+
+  @override
+  String get settingsPlaybackEngineMpvLegacy => 'mpv (nalatenskap)';
+
+  @override
+  String get settingsDolbyVisionFallback => 'Dolby Vision Terugval';
+
+  @override
+  String get settingsDolbyVisionFallbackDescription =>
+      'Gedrag vir Dolby Vision-titels op toestelle sonder Dolby Vision-dekodering.';
+
+  @override
+  String get settingsAskEachTime => 'Vra elke keer';
+
+  @override
+  String get settingsPreferHdr10Fallback => 'Verkies HDR10-terugval';
+
+  @override
+  String get settingsPreferServerTranscode =>
+      'Verkies \'n versoenbare weergawe';
+
+  @override
+  String get settingsDolbyVisionProfile7DirectPlay =>
+      'Dolby Vision Profiel 7 Direkte speel';
+
+  @override
+  String get settingsDolbyVisionProfile7DirectPlayDescription =>
+      'Beheer of Dolby Vision-profiel 7-verbeteringslaagstrome speel moet rig.';
+
+  @override
+  String get settingsAutoAftkrtEnabled => 'Outo (AFTKRT geaktiveer)';
+
+  @override
+  String get settingsEnabledOnThisDevice => 'Geaktiveer op hierdie toestel';
+
+  @override
+  String get settingsDisabledPreferTranscode =>
+      'Gedeaktiveer (verkies transkodeer)';
+
+  @override
+  String get settingsResumeRewindDescription =>
+      'Hoeveel sekondes moet teruggedraai word wanneer terugspeel (vanaf Hou aan kyk of \'n media-itembladsy af) hervat word?';
+
+  @override
+  String get settingsUnpauseRewindDescription =>
+      'Hoeveel sekondes moet teruggedraai word wanneer die afspeel hervat word nadat die pouse-knoppie gedruk is?';
+
+  @override
+  String get settingsSkipBackLengthDescription =>
+      'Hoeveel sekondes om terug te spring nadat jy die terugspoelknoppie gedruk het.';
+
+  @override
+  String get settingsOneSecond => '1 sekonde';
+
+  @override
+  String get settingsThreeSeconds => '3 sekondes';
+
+  @override
+  String get settingsFortyFiveSeconds => '45 sekondes';
+
+  @override
+  String get settingsSixtySeconds => '60 sekondes';
+
+  @override
+  String get settingsSkipForwardLengthDescription =>
+      'Hoeveel sekondes om vorentoe te spring nadat jy die vinnig vorentoe-knoppie gedruk het.';
+
+  @override
+  String get settingsBitstreamAc3ToExternalDecoder =>
+      'Bitstroom AC3 na eksterne dekodeerder';
+
+  @override
+  String get settingsCinemaMode => 'Bioskoopmodus';
+
+  @override
+  String get settingsCinemaModeSubtitle =>
+      'Speel lokprente/prerolls voor \'n hoofkenmerk';
+
+  @override
+  String get settingsCinemaModeEpisodes => 'Cinema Mode for episodes';
+
+  @override
+  String get settingsCinemaModeEpisodesSubtitle =>
+      'Also play prerolls before TV episodes';
+
+  @override
+  String get settingsNextUpDisplayDescription =>
+      'Uitgebreid wys \'n volledige kaart met episodekunswerk en beskrywing. Minimaal toon \'n kompakte aftelling-oorleg. Gedeaktiveer versteek die boodskap heeltemal.';
+
+  @override
+  String get settingsShort => 'Kort';
+
+  @override
+  String get settingsLong => 'Lank';
+
+  @override
+  String get settingsVeryLong => 'Baie lank';
+
+  @override
+  String get settingsVideoStartDelay => 'Video begin vertraging';
+
+  @override
+  String get nextUpTimeoutNoCountdown => 'No countdown';
+
+  @override
+  String get settingsVideoStartDelaySubtitle =>
+      'A film or episode waits this long before it starts, so a TV or sound system that is still switching on does not miss the opening. Live TV and music start at once.';
+
+  @override
+  String settingsMillisecondsValue(int value) {
+    return '$value ms';
+  }
+
+  @override
+  String get settingsLiveTvDirect => 'Regstreekse TV';
+
+  @override
+  String get settingsLiveTvDirectSubtitle =>
+      'Aktiveer direkte speel vir regstreekse TV';
+
+  @override
+  String get sharperPicture => 'Sharper picture';
+
+  @override
+  String get sharperPictureDescription =>
+      'Makes lower-resolution channels and recordings look sharper when this Apple TV can';
+
+  @override
+  String get sharperPictureAutomatic => 'Automatic';
+
+  @override
+  String get sharperPictureAutomaticDetail =>
+      'Sharpens lower-resolution channels and recordings when this Apple TV can. If the picture cannot keep up, it goes back to normal for the rest of that program.';
+
+  @override
+  String get sharperPictureOffDetail => 'Plays every picture as it comes.';
+
+  @override
+  String sharperPictureLineOn(String factor) {
+    return 'Sharper picture: On ($factor)';
+  }
+
+  @override
+  String get sharperPictureLineOffSetting =>
+      'Sharper picture: Off (switched off in Settings)';
+
+  @override
+  String get sharperPictureLineOffAlreadySharp =>
+      'Sharper picture: Off (this channel is already sharp)';
+
+  @override
+  String get sharperPictureLineOffAppleTv =>
+      'Sharper picture: Off (not available on this Apple TV)';
+
+  @override
+  String get sharperPictureLineOffKind =>
+      'Sharper picture: Off (not available for this kind of video)';
+
+  @override
+  String get sharperPictureLineOffKeepUp =>
+      'Sharper picture: Off (this Apple TV could not keep up)';
+
+  @override
+  String get sharperPictureLineOffStopped =>
+      'Sharper picture: Off (it stopped working on this program)';
+
+  @override
+  String get sharperPictureLineOff => 'Sharper picture: Off';
+
+  @override
+  String get settingsOpenGroups => 'Maak Groepe oop';
+
+  @override
+  String get settingsOpenGroupsSubtitle =>
+      'Skep, sluit aan of bestuur SyncPlay-groepe';
+
+  @override
+  String get settingsSyncplayEnabled => 'SyncPlay geaktiveer';
+
+  @override
+  String get settingsSyncplayEnabledSubtitle => 'Aktiveer groepkykkenmerke';
+
+  @override
+  String get settingsSyncplayButton => 'SyncPlay-knoppie';
+
+  @override
+  String get settingsSyncplayButtonSubtitle =>
+      'Wys die SyncPlay-knoppie op die navigasiebalk';
+
+  @override
+  String get houseSyncButtonSetting => 'Sync screens button';
+
+  @override
+  String get houseSyncButtonSettingSubtitle =>
+      'In the playback drawer: keep other screens in the house watching this with you.';
+
+  @override
+  String get settingsSyncplayAdvancedCorrection => 'Gevorderde regstelling';
+
+  @override
+  String get settingsSyncplayAdvancedCorrectionSubtitle =>
+      'Aktiveer fynkorrelige sinkroniseringslogika';
+
+  @override
+  String get settingsSyncplaySyncCorrection => 'Sinkronisering regstelling';
+
+  @override
+  String get settingsSyncplaySyncCorrectionSubtitle =>
+      'Pas afspeel outomaties aan om gesinchroniseer te bly';
+
+  @override
+  String get settingsSyncplaySpeedToSync => 'Spoed om te sinkroniseer';
+
+  @override
+  String get settingsSyncplaySpeedToSyncSubtitle =>
+      'Gebruik terugspeelspoedaanpassing om te sinkroniseer';
+
+  @override
+  String get settingsSyncplaySkipToSync => 'Slaan oor na sinkronisering';
+
+  @override
+  String get settingsSyncplaySkipToSyncSubtitle =>
+      'Gebruik soek om te sinkroniseer';
+
+  @override
+  String get settingsSyncplayMinimumSpeedDelay => 'Minimum spoed vertraging';
+
+  @override
+  String get settingsSyncplayMaximumSpeedDelay => 'Maksimum spoed vertraging';
+
+  @override
+  String get settingsSyncplaySpeedDuration => 'Spoed Duur';
+
+  @override
+  String get settingsSyncplayMinimumSkipDelay => 'Minimum oorslaan vertraging';
+
+  @override
+  String get settingsSyncplayExtraOffset => 'SyncPlay Ekstra offset';
+
+  @override
+  String get onNow => 'Aan Nou';
+
+  @override
+  String get collections => 'Versamelings';
+
+  @override
+  String get lastPlayed => 'Laas gespeel';
+
+  @override
+  String libraryNameWithServer(String libraryName, String serverName) {
+    return '$libraryName ($serverName)';
+  }
+
+  @override
+  String latestLibraryName(String libraryName) {
+    return 'Nuutste $libraryName';
+  }
+
+  @override
+  String recentlyReleasedLibraryName(String libraryName) {
+    return 'Onlangs vrygestelde $libraryName';
+  }
+
+  @override
+  String get autoplayNextEpisode => 'Outospeel volgende episode';
+
+  @override
+  String get autoplayNextEpisodeSubtitle =>
+      'Speel die volgende episode outomaties wanneer beskikbaar.';
+
+  @override
+  String get skipSilenceTitle => 'Slaan stilte oor';
+
+  @override
+  String get skipSilenceSubtitle =>
+      'Slaan stil oudio-segmente outomaties oor wanneer dit deur die stroom ondersteun word.';
+
+  @override
+  String get allowExternalAudioEffectsTitle =>
+      'Laat eksterne oudio-effekte toe';
+
+  @override
+  String get allowExternalAudioEffectsSubtitle =>
+      'Laat gelykmaker- en effekteprogramme (bv. Wavelet) toe om aan Media3 terugspeelsessies te heg.';
+
+  @override
+  String get disableTunnelingTitle => 'Deaktiveer tonnel';
+
+  @override
+  String get disableTunnelingSubtitle =>
+      'Forseer nie-getonnelde afspeel. Nuttig op toestelle met klank-/videodiskontinuïteite.';
+
+  @override
+  String get enableTunnelingTitle => 'Aktiveer tonneling';
+
+  @override
+  String get enableTunnelingSubtitle =>
+      'Gevorderd. Stuur oudio en video deur \'n gekoppelde hardewarepad. Standaard af, want dit veroorsaak oudio-/videowegvalle op sommige toestelle.';
+
+  @override
+  String get mapDolbyVisionP7Title => 'Kaart Dolby Vision profiel 7 aan HEVC';
+
+  @override
+  String get mapDolbyVisionP7Subtitle =>
+      'Speel Dolby Vision profiel 7-strome as HDR10-versoenbare HEVC op nie-DV-toestelle.';
+
+  @override
+  String get subtitlesUseEmbeddedStyles => 'Gebruik ingebedde onderskrifstyle';
+
+  @override
+  String get subtitlesUseEmbeddedStylesSubtitle =>
+      'Pas kleure, lettertipes en posisionering toe wat in die ondertitelsnit ingebed is. Deaktiveer om eerder jou onderskrifstylvoorkeure te gebruik.';
+
+  @override
+  String get subtitlesUseEmbeddedFontSizes =>
+      'Gebruik ingeboude onderskriflettertipes';
+
+  @override
+  String get subtitlesUseEmbeddedFontSizesSubtitle =>
+      'Pas lettergrootte-wenke toe wat in die onderskrifsnit ingebed is. Deaktiveer om die ondertitelgrootte van jou stylvoorkeure te gebruik.';
+
+  @override
+  String get showMediaDetailsOnLibraryPage => 'Wys mediabesonderhede';
+
+  @override
+  String get showMediaDetailsOnLibraryPageDescription =>
+      'Wys besonderhede van die gekose item boaan biblioteekbladsye.';
+
+  @override
+  String get hideBackdropsInLibraries => 'Versteek agtergronde tydens blaai?';
+
+  @override
+  String get useDetailedSubHeadings => 'Gebruik gedetailleerde subopskrifte';
+
+  @override
+  String get useDetailedSubHeadingsDescription =>
+      'Wys gedetailleerde of minimale subry op Biblioteekbladsye.';
+
+  @override
+  String get savedThemesDeleteDialogTitle => 'Vee gestoorde tema uit?';
+
+  @override
+  String savedThemesDeleteDialogMessage(String themeName) {
+    return 'Verwyder \"$themeName\" uit hierdie toestelkas?';
+  }
+
+  @override
+  String get themeStore => 'Temawinkel';
+
+  @override
+  String get themeStoreSubtitle => 'Blaai deur en stoor gemeenskapstemas';
+
+  @override
+  String get themeStoreDescription =>
+      'Stoor \'n tema om dit soos jou ander gestoorde temas te gebruik.';
+
+  @override
+  String get themeStoreEmpty => 'Geen temas is tans beskikbaar nie.';
+
+  @override
+  String get themeStoreLoadFailed =>
+      'Kon nie die Temawinkel laai nie. Gaan jou verbinding na en probeer weer.';
+
+  @override
+  String get themeStoreSave => 'Stoor';
+
+  @override
+  String get themeStoreSaveAndApply => 'Stoor en pas toe';
+
+  @override
+  String get themeStoreSaved => 'Gestoor';
+
+  @override
+  String get themeStoreInvalidMessage =>
+      'Hierdie tema kon nie gelaai word nie.';
+
+  @override
+  String themeStoreSavedMessage(String themeName) {
+    return '\"$themeName\" gestoor.';
+  }
+
+  @override
+  String savedThemesDeletedMessage(String themeName) {
+    return 'Het \"$themeName\" van hierdie toestel uitgevee.';
+  }
+
+  @override
+  String savedThemesDeleteFailedMessage(String themeName) {
+    return 'Kon nie \"$themeName\" uitvee nie.';
+  }
+
+  @override
+  String get savedThemesTitle => 'Gestoorde temas';
+
+  @override
+  String get savedThemesDescription =>
+      'Dit is temas wat vanaf die huidige bediener afgelaai is. Uitvee verwyder slegs hierdie plaaslike kopie.';
+
+  @override
+  String get savedThemesEmpty =>
+      'Geen gestoorde temas is vir hierdie bediener gevind nie.';
+
+  @override
+  String savedThemesCurrentThemeId(String themeId) {
+    return '$themeId • Tans aktief';
+  }
+
+  @override
+  String get savedThemesDeleteTooltip => 'Vee gestoorde tema uit';
+
+  @override
+  String get savedThemesManageSubtitle =>
+      'Bestuur die temas wat na hierdie toestel afgelaai is';
+
+  @override
+  String get themeEditor => 'Tema Editor';
+
+  @override
+  String get themeEditorSubtitle =>
+      'Maak die Moonfin Theme Editor in jou blaaier oop';
+
+  @override
+  String get homeScreen => 'Tuisskerm';
+
+  @override
+  String get bottomBar => 'Onderste balk';
+
+  @override
+  String get homeRowsStyleClassic => 'Klassiek';
+
+  @override
+  String get homeRowsStyleModern => 'Moderne';
+
+  @override
+  String get homeRowsSection => 'Tuis Rye';
+
+  @override
+  String get homeRowDisplay => 'Vertoon van tuisrye';
+
+  @override
+  String get homeRowSections => 'Tuisry-afdelings';
+
+  @override
+  String get homeRowToggles => 'Tuisry-skakelaars';
+
+  @override
+  String get homeRowTogglesSubtitle =>
+      'Aktiveer of deaktiveer biblioteekgebaseerde tuisry-kategorieë';
+
+  @override
+  String get homeRowTogglesDescription =>
+      'Aktiveer die volgende skakelaars om die rye in Tuis-afdelings te wys.';
+
+  @override
+  String get rowsType => 'Tipe rye';
+
+  @override
+  String get rowsTypeDescription =>
+      'Klassiek hou per-ry beeldtipe en inligting-oorleg. Moderne gebruik portret-na-agtergrond-rye.';
+
+  @override
+  String get sortOrder => 'Sort Order';
+
+  @override
+  String get ascending => 'Ascending';
+
+  @override
+  String get descending => 'Descending';
+
+  @override
+  String get displayFavoritesRows => 'Wys gunstelinge-rye';
+
+  @override
+  String get displayFavoritesRowsSubtitle =>
+      'Wys gunstelingflieks, -reekse en ander gunstelingrye in Tuisafdelings.';
+
+  @override
+  String get favoritesRowSorting => 'Gunstelinge ry sortering';
+
+  @override
+  String get favoritesRowSortingDescription =>
+      'Sorteer gunstelinge-rye volgens bygevoegde datum, vrystellingdatum, alfabeties, en meer.';
+
+  @override
+  String get favoritesRowSortOrderDescription =>
+      'Sort Favorites rows in ascending or descending order.';
+
+  @override
+  String get displayCollectionsRows => 'Wys versamelingsrye';
+
+  @override
+  String get displayCollectionsRowsSubtitle =>
+      'Wys versamelingsrye in tuisafdelings.';
+
+  @override
+  String get collectionsRowSorting => 'Versamelings ry sortering';
+
+  @override
+  String get collectionsRowSortingDescription =>
+      'Sorteer versamelingsrye volgens bygevoegde datum, vrystellingdatum, alfabeties, en meer.';
+
+  @override
+  String get collectionsRowSortOrderDescription =>
+      'Sort Collections rows in ascending or descending order.';
+
+  @override
+  String get collectionsRowShowEpisodes => 'Show Individual Episodes';
+
+  @override
+  String get collectionsRowShowEpisodesSubtitle =>
+      'Expand TV shows to display each episode separately.';
+
+  @override
+  String get displayGenresRows => 'Wys Genres Rye';
+
+  @override
+  String get displayGenresRowsSubtitle => 'Wys Genres-rye in Tuisafdelings.';
+
+  @override
+  String get genresRowSorting => 'Genres Ry Sorteer';
+
+  @override
+  String get genresRowSortingDescription =>
+      'Sorteer Genres-rye volgens bygevoegde datum, vrystellingsdatum, alfabeties, en meer.';
+
+  @override
+  String get genresRowSortOrderDescription =>
+      'Sort Genres rows in ascending or descending order.';
+
+  @override
+  String get genresRowItems => 'Genres ry-items';
+
+  @override
+  String get genresRowItemsDescription =>
+      'Wys flieks, reekse of albei in genres-rye.';
+
+  @override
+  String get displayStudiosRows => 'Display Studio Row';
+
+  @override
+  String get displayStudiosRowsSubtitle => 'Show Studio row in Home Sections.';
+
+  @override
+  String get studiosRowSorting => 'Studio Row Sorting';
+
+  @override
+  String get studiosRowSortingDescription =>
+      'Studio row by name, recently added, and more.';
+
+  @override
+  String get studiosRowSortOrderDescription =>
+      'Choose Ascending or Descending sort order.';
+
+  @override
+  String get selectStudiosToInclude => 'Select Studios to Include';
+
+  @override
+  String get selectStudiosToIncludeDescription =>
+      'Select which studios should be included on the home row.';
+
+  @override
+  String get selectAllStudios => 'Select All';
+
+  @override
+  String get deselectAllStudios => 'Deselect All';
+
+  @override
+  String get tvStudiosFilter => 'TV Studios';
+
+  @override
+  String get movieStudiosFilter => 'Movie Studios';
+
+  @override
+  String get selectedStudiosFilter => 'Selected Studios';
+
+  @override
+  String get unselectedStudiosFilter => 'Unselected Studios';
+
+  @override
+  String get filtersHeader => 'Filters';
+
+  @override
+  String get showHeader => 'Show';
+
+  @override
+  String get displayPlaylistsRows => 'Wys snitlysrye';
+
+  @override
+  String get displayPlaylistsRowsSubtitle =>
+      'Wys snitlysrye in Tuis-afdelings.';
+
+  @override
+  String get playlistsRowSorting => 'Sortering van snitlysrye';
+
+  @override
+  String get playlistsRowSortingDescription =>
+      'Sorteer snitlysrye volgens datum bygevoeg, vrystellingsdatum, alfabeties en meer.';
+
+  @override
+  String get playlistsRowSortOrderDescription =>
+      'Sort Playlist rows in ascending or descending order.';
+
+  @override
+  String get playlistsRowShowEpisodes => 'Show Individual Episodes';
+
+  @override
+  String get playlistsRowShowEpisodesSubtitle =>
+      'Expand TV shows to display each episode separately.';
+
+  @override
+  String get displayAudioRows => 'Wys oudiorye';
+
+  @override
+  String get displayAudioRowsSubtitle => 'Wys oudiorye in Tuis-afdelings.';
+
+  @override
+  String get audioRowsSorting => 'Sortering van oudiorye';
+
+  @override
+  String get audioRowsSortingDescription =>
+      'Sorteer oudiorye volgens datum bygevoeg, vrystellingsdatum, alfabeties en meer.';
+
+  @override
+  String get audioRowsSortOrderDescription =>
+      'Sort Audio rows in ascending or descending order.';
+
+  @override
+  String get audioPlaylists => 'Oudio-snitlyste';
+
+  @override
+  String get appearance => 'Voorkoms';
+
+  @override
+  String get layout => 'Uitleg';
+
+  @override
+  String get theme => 'Tema';
+
+  @override
+  String get keyboard => 'Sleutelbord';
+
+  @override
+  String get navButtons => 'Knoppies';
+
+  @override
+  String get rendering => 'Weergee';
+
+  @override
+  String get mpvConfiguration => 'MPV-konfigurasie';
+
+  @override
+  String get cardSize => 'Kaart grootte';
+
+  @override
+  String get externalPlayerApp => 'Eksterne speler-app';
+
+  @override
+  String get externalPlayerAppDescription =>
+      'Stel \'n eksterne speler om die lang-druk-speel-opsie te aktiveer';
+
+  @override
+  String get externalPlayerAskEachTimeSubtitle =>
+      'Wys programkieser wanneer afspeel begin.';
+
+  @override
+  String get loadingInstalledPlayers => 'Laai tans geïnstalleerde spelers...';
+
+  @override
+  String get connection => 'Verbinding';
+
+  @override
+  String get audioTranscodeTarget => 'Oudio-transkodeerteiken';
+
+  @override
+  String get passthrough => 'Deurloop';
+
+  @override
+  String get supportedOnThisDevice => 'Ondersteun op hierdie toestel';
+
+  @override
+  String get notSupportedOnThisDevice =>
+      'Word nie op hierdie toestel ondersteun nie';
+
+  @override
+  String get mediaPlayerBehavior => 'Mediaspeler-gedrag';
+
+  @override
+  String get playbackEnhancements => 'Terugspeelverbeterings';
+
+  @override
+  String get alwaysOn => 'Altyd aan.';
+
+  @override
+  String get replaceSkipOutroWithNextUpDisplay =>
+      'Vervang Skip Outro met Next Up Display';
+
+  @override
+  String get replaceSkipOutroWithNextUpDisplaySubtitle =>
+      'Wys die Next Up-oorleg in plaas van die Skip Outro-knoppie.';
+
+  @override
+  String get playerRouting => 'Spelerroetering';
+
+  @override
+  String get preferSoftwareDecoders => 'Verkies sagteware-dekodeerders';
+
+  @override
+  String get preferSoftwareDecodersSubtitle =>
+      'Gebruik FFmpeg (klank) en libgav1 (AV1) voor hardeware-dekodeerders. Deaktiveer as HDMI-oudio-deurlaat breek.';
+
+  @override
+  String get useExternalPlayer => 'Gebruik eksterne speler';
+
+  @override
+  String get useExternalPlayerSubtitle =>
+      'Maak videoterugspeel oop in jou geselekteerde eksterne toepassing op Android TV.';
+
+  @override
+  String get automaticQueuing => 'Outomatiese toustaan';
+
+  @override
+  String get preferSdhSubtitles => 'Verkies SDH-onderskrifte';
+
+  @override
+  String get preferSdhSubtitlesSubtitle =>
+      'Prioritiseer SDH/CC-onderskrifsnitte wanneer u outomaties kies.';
+
+  @override
+  String get webDiagnostics => 'Web diagnostiek';
+
+  @override
+  String get webDiagnosticsTitle => 'Moon TV Webdiagnostiek';
+
+  @override
+  String get webDiagnosticsIntro =>
+      'Gebruik hierdie bladsy om blaaierverbindingskwessies (CORS, gemengde inhoud en ontdekkinginstellings) te diagnoseer.';
+
+  @override
+  String get webDiagnosticsDetectedMixedContentFailure =>
+      'Bespeur gemengde inhoud mislukking';
+
+  @override
+  String get webDiagnosticsDetectedCorsPreflightFailure =>
+      'Bespeur CORS/Voorvlug-mislukking';
+
+  @override
+  String get webDiagnosticsMixedContentFailureBody =>
+      'Moon TV het \'n HTTPS-bladsy bespeur wat probeer om \'n HTTP-bediener-URL te bel. Blaaiers blokkeer hierdie versoek voordat dit jou bediener bereik.';
+
+  @override
+  String get webDiagnosticsCorsFailureBody =>
+      'Moon TV het \'n blaaiervlakversoekfout bespeur wat algemeen veroorsaak word deur ontbrekende CORS of voorafvlugopskrifte op die mediabediener.';
+
+  @override
+  String webDiagnosticsTargetUrl(String url) {
+    return 'Teiken-URL: $url';
+  }
+
+  @override
+  String webDiagnosticsDetail(String detail) {
+    return 'Besonderhede: $detail';
+  }
+
+  @override
+  String get webDiagnosticsCurrentRuntimeContext => 'Huidige looptydkonteks';
+
+  @override
+  String get webDiagnosticsOrigin => 'Oorsprong';
+
+  @override
+  String get webDiagnosticsScheme => 'Skema';
+
+  @override
+  String get webDiagnosticsPluginMode => 'Inpropmodus';
+
+  @override
+  String get webDiagnosticsWebRtcScan => 'WebRTC-skandering';
+
+  @override
+  String get webDiagnosticsForcedServerUrl => 'Geforseerde bediener-URL';
+
+  @override
+  String get webDiagnosticsDefaultServerUrl => 'Verstek bediener URL';
+
+  @override
+  String get webDiagnosticsDiscoveryProxyUrl => 'URL vir ontdekkingsproksi';
+
+  @override
+  String get notConfigured => 'nie gekonfigureer nie';
+
+  @override
+  String get webDiagnosticsMixedContent => 'Gemengde inhoud';
+
+  @override
+  String get webDiagnosticsMixedContentDetected =>
+      'Hierdie bladsy word oor HTTPS gelaai, maar een of meer gekonfigureerde URL\'s is HTTP. Blaaiers blokkeer HTTPS-bladsye om HTTP API\'s te roep.';
+
+  @override
+  String get webDiagnosticsMixedContentFix =>
+      'Stel reg: bedien jou mediabediener of instaanbediener-eindpunt via HTTPS, of laai Moon TV slegs oor HTTP op vertroude plaaslike netwerke.';
+
+  @override
+  String get webDiagnosticsNoMixedContentDetected =>
+      'Geen ooglopende konfigurasie vir gemengde inhoud bespeur vanaf huidige looptydinstellings nie.';
+
+  @override
+  String get webDiagnosticsCorsChecklist => 'CORS Kontrolelys';
+
+  @override
+  String get webDiagnosticsCorsChecklistItem1 =>
+      '• Laat die blaaier oorsprong toe in Access-Control-Allow-Origin.';
+
+  @override
+  String get webDiagnosticsCorsChecklistItem2 =>
+      '• Sluit magtiging, X-Emby-Magtiging en X-Emby-token in by Access-Control-Allow-Headers.';
+
+  @override
+  String get webDiagnosticsCorsChecklistItem3 =>
+      '• Ontbloot Inhoud-reeks en Aanvaar-reekse vir stroom- en soekgedrag.';
+
+  @override
+  String get webDiagnosticsCorsChecklistItem4 =>
+      '• Stel 204 terug na OPTIONS voorafvlugversoeke.';
+
+  @override
+  String get webDiagnosticsHeaderSnippetTitle =>
+      'Voorbeeldkopkopstuk (nginx-styl)';
+
+  @override
+  String get note => 'Let wel';
+
+  @override
+  String get webDiagnosticsNonWebNote =>
+      'Hierdie diagnostiese roete is bedoel vir webbou. As jy dit op \'n ander platform sien, is hierdie tjeks dalk nie van toepassing nie.';
+
+  @override
+  String get backToServerSelect => 'Terug na bediener kies';
+
+  @override
+  String get signOutAllUsers => 'Meld alle gebruikers uit';
+
+  @override
+  String get voiceSearchPermissionPermanentlyDenied =>
+      'Mikrofoontoestemming word permanent geweier. Aktiveer dit in stelselinstellings.';
+
+  @override
+  String get voiceSearchPermissionRequired =>
+      'Mikrofoontoestemming word vereis vir stemsoektog.';
+
+  @override
+  String get voiceSearchNoMatch => 'Het dit nie gevang nie. Probeer weer.';
+
+  @override
+  String get voiceSearchNoSpeechDetected => 'Geen spraak bespeur nie.';
+
+  @override
+  String get voiceSearchMicrophoneError => 'Mikrofoonfout.';
+
+  @override
+  String get voiceSearchNeedsInternet => 'Stemsoektog benodig internet.';
+
+  @override
+  String get voiceSearchServiceBusy => 'Stemdiens is besig. Probeer weer.';
+
+  @override
+  String get microphonePermissionPermanentlyDenied =>
+      'Mikrofoontoestemming word permanent geweier.';
+
+  @override
+  String get microphonePermissionDenied => 'Mikrofoontoestemming word geweier.';
+
+  @override
+  String get speechRecognitionUnavailable =>
+      'Spraakherkenning is nie op hierdie toestel beskikbaar nie.';
+
+  @override
+  String get openIosRoutePicker => 'Maak iOS-roetekieser oop';
+
+  @override
+  String get airPlayRoutePickerUnavailable =>
+      'AirPlay roetekieser is nie op hierdie toestel beskikbaar nie.';
+
+  @override
+  String get videos => 'Video\'s';
+
+  @override
+  String get trailers => 'Lokprente';
+
+  @override
+  String get programs => 'Programme';
+
+  @override
+  String get songs => 'Liedjies';
+
+  @override
+  String get photoAlbums => 'Foto Albums';
+
+  @override
+  String get photos => 'Foto\'s';
+
+  @override
+  String get people => 'Mense';
+
+  @override
+  String get recentlyReleasedEpisodes => 'Onlangs vrygestelde episodes';
+
+  @override
+  String get watchAgain => 'Kyk weer';
+
+  @override
+  String get guestAppearances => 'Gasverskynings';
+
+  @override
+  String get appearancesSeerr => 'Verskynings';
+
+  @override
+  String get crewContributionsSeerr => 'Spanbydraes';
+
+  @override
+  String get watchWithGroup => 'Kyk saam met die groep';
+
+  @override
+  String get errors => 'Foute';
+
+  @override
+  String get warnings => 'Waarskuwings';
+
+  @override
+  String get disk => 'Skyf';
+
+  @override
+  String get openInBrowser => 'Maak oop in blaaier';
+
+  @override
+  String get embeddedBrowserNotAvailable =>
+      'Ingebedde blaaier is nie op hierdie platform beskikbaar nie.';
+
+  @override
+  String get adminRestartServerConfirmation =>
+      'Is jy seker jy wil die bediener herbegin?';
+
+  @override
+  String get adminShutdownServerConfirmation =>
+      'Is jy seker jy wil die bediener afskakel? Jy sal dit handmatig moet herbegin.';
+
+  @override
+  String get internal => 'Intern';
+
+  @override
+  String get idle => 'Ledig';
+
+  @override
+  String get os => 'OS';
+
+  @override
+  String get adminNoUsersFound => 'Geen gebruikers gevind nie';
+
+  @override
+  String get adminNoUsersMatchSearch =>
+      'Geen gebruikers pas by jou soektog nie';
+
+  @override
+  String get adminNoDevicesFound => 'Geen toestelle gevind nie';
+
+  @override
+  String get adminNoDevicesMatchCurrentFilters =>
+      'Geen toestelle pas by die huidige filters nie';
+
+  @override
+  String get passwordSet => 'Wagwoord gestel';
+
+  @override
+  String get noPasswordConfigured => 'Geen wagwoord opgestel nie';
+
+  @override
+  String get remoteAccess => 'Afstandtoegang';
+
+  @override
+  String get localOnly => 'Slegs plaaslik';
+
+  @override
+  String get adminMediaAnalyticsLoadFailed =>
+      'Kon nie mediaontledings laai nie';
+
+  @override
+  String get analyticsCombinedAcrossLibraries =>
+      'Gekombineerde analise oor alle mediabiblioteke.';
+
+  @override
+  String get analyticsTopArtists => 'Top kunstenaars';
+
+  @override
+  String get analyticsTopAuthors => 'Top Skrywers';
+
+  @override
+  String get analyticsTopContributors => 'Top bydraers';
+
+  @override
+  String analyticsLibrariesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Biblioteke',
+      one: '1 Biblioteek',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get analyticsNoIndexedMediaTotals =>
+      'Geen geïndekseerde mediatotale is nog vir hierdie keuse beskikbaar nie.';
+
+  @override
+  String get analyticsLibraryDetails => 'Biblioteekbesonderhede';
+
+  @override
+  String get analyticsLibraryBreakdown => 'Biblioteek-ontleding';
+
+  @override
+  String get analyticsNoLibrariesAvailable =>
+      'Geen biblioteke is beskikbaar nie.';
+
+  @override
+  String get adminServerAdministrationTitle => 'Bedieneradministrasie';
+
+  @override
+  String get adminServerPathData => 'Data';
+
+  @override
+  String get adminServerPathImageCache => 'Beeldkas';
+
+  @override
+  String get adminServerPathCache => 'Kas';
+
+  @override
+  String get adminServerPathLogs => 'Logboeke';
+
+  @override
+  String get adminServerPathMetadata => 'Metadata';
+
+  @override
+  String get adminServerPathTranscode => 'Transkodeer';
+
+  @override
+  String get adminServerPathWeb => 'Web';
+
+  @override
+  String get adminNoServerPathsReturned =>
+      'Geen bedienerpaaie word deur hierdie bediener teruggestuur nie.';
+
+  @override
+  String adminPercentUsed(int percent) {
+    return '$percent% gebruik';
+  }
+
+  @override
+  String get userActivity => 'Gebruikersaktiwiteit';
+
+  @override
+  String get systemEvents => 'Stelselgebeurtenisse';
+
+  @override
+  String get needsAttention => 'Benodig aandag';
+
+  @override
+  String get adminDrawerSectionServer => 'Bediener';
+
+  @override
+  String get adminDrawerSectionPlayback => 'Afspeel';
+
+  @override
+  String get adminDrawerSectionDevices => 'Toestelle';
+
+  @override
+  String get adminDrawerSectionAdvanced => 'Gevorderd';
+
+  @override
+  String get adminDrawerSectionPlugins => 'Inproppe';
+
+  @override
+  String get adminDrawerSectionLiveTv => 'Regstreekse TV';
+
+  @override
+  String get homeVideos => 'Tuisvideo\'s';
+
+  @override
+  String get mixedContent => 'Gemengde inhoud';
+
+  @override
+  String get homeVideosAndPhotos => 'Tuisvideo\'s en foto\'s';
+
+  @override
+  String get mixedMoviesAndShows => 'Gemengde flieks en programme';
+
+  @override
+  String get intelQuickSync => 'Intel Quick Sync';
+
+  @override
+  String get rockchipMpp => 'Rockchip MPP';
+
+  @override
+  String get dolbyVision => 'Dolby Vision';
+
+  @override
+  String get noRecordingsFound => 'Geen opnames gevind nie';
+
+  @override
+  String noImagePagesFoundInArchive(String extension) {
+    return 'Geen beeldbladsye in .$extension-argief gevind nie.';
+  }
+
+  @override
+  String embeddedRendererFailed(int code, String description) {
+    return 'Ingebedde weergawe het misluk ($code): $description';
+  }
+
+  @override
+  String epubRendererFailed(int code, String description) {
+    return 'EPUB-weergawe het misluk ($code): $description';
+  }
+
+  @override
+  String missingLocalFileForReader(String uri) {
+    return 'Ontbrekende plaaslike lêer vir leser: $uri';
+  }
+
+  @override
+  String httpStatusWhileOpeningBookData(int status, String uri) {
+    return 'HTTP $status terwyl boekdata vanaf $uri oopgemaak word';
+  }
+
+  @override
+  String get noReadableBookEndpointAvailable =>
+      'Geen leesbare boekeindpunt beskikbaar nie';
+
+  @override
+  String unsupportedComicArchiveFormat(String extension) {
+    return 'Onondersteunde strokiesprentargiefformaat: .$extension';
+  }
+
+  @override
+  String get cbrExtractionPluginUnavailable =>
+      'CBR-onttrekking-inprop is nie op hierdie platform beskikbaar nie.';
+
+  @override
+  String get cbrNotSupportedOnThisDevice =>
+      'This comic is a RAR archive (CBR), which this device cannot open. Comics saved as CBZ, CB7 or CBT open here.';
+
+  @override
+  String get cbrNotSupportedNoCb7 =>
+      'This comic is a RAR archive (CBR), which this device cannot open. Comics saved as CBZ or CBT open here.';
+
+  @override
+  String get cb7NotSupportedOnThisDevice =>
+      'This comic is a 7z archive (CB7), which this device cannot open. Comics saved as CBZ or CBT open here.';
+
+  @override
+  String get failedToExtractCbrArchive => 'Kon nie .cbr-argief onttrek nie.';
+
+  @override
+  String get cb7ExtractionUnavailable =>
+      'CB7-onttrekking is nie op hierdie platform beskikbaar nie.';
+
+  @override
+  String get cb7ExtractionPluginUnavailable =>
+      'CB7-onttrekking-inprop is nie op hierdie platform beskikbaar nie.';
+
+  @override
+  String get closeGenrePanel => 'Maak genrepaneel toe';
+
+  @override
+  String get loadingShuffle => 'Laai tans shuffle …';
+
+  @override
+  String get libraryShuffleLabel => 'BIBLIOTEEK-SKOMMEL';
+
+  @override
+  String get randomShuffleLabel => 'LUKRAAK SKOMMEL';
+
+  @override
+  String get genresShuffleLabel => 'GENRE-SKOMMEL';
+
+  @override
+  String get autoHdrSwitching => 'Outo-HDR-skakeling';
+
+  @override
+  String get autoHdrSwitchingDescription =>
+      'Aktiveer HDR outomaties vir HDR-videoterugspeel en herstel vertoonmodus by uitgang.';
+
+  @override
+  String get whenFullscreen => 'Wanneer volskerm';
+
+  @override
+  String get changeArtwork => 'Verander kunswerk';
+
+  @override
+  String get missing => 'Ontbreek';
+
+  @override
+  String get transcodingLimits => 'Transkoderingslimiete';
+
+  @override
+  String get clearAllArtworkButton => 'Vee alle kunswerk uit?';
+
+  @override
+  String get clearAllArtworkWarning =>
+      'Is jy seker jy wil alle afgelaaide kunswerk uitvee?';
+
+  @override
+  String get confirmClear => 'Bevestig uitvee';
+
+  @override
+  String confirmClearMessage(String itemType) {
+    return 'Is jy seker jy wil hierdie $itemType uitvee?';
+  }
+
+  @override
+  String get uploadButton => 'Laai op?';
+
+  @override
+  String get resolutionLabel => 'Resolusie: ';
+
+  @override
+  String get onlyShowInterfaceLanguage =>
+      'Wys slegs kunswerk in die koppelvlaktaal';
+
+  @override
+  String get confirmClearAll => 'Bevestig om alles uit te vee';
+
+  @override
+  String get imageUploadSuccess => 'Beeld suksesvol opgelaai!';
+
+  @override
+  String imageUploadFailed(String error) {
+    return 'Kon nie beeld oplaai nie: $error';
+  }
+
+  @override
+  String imageDownloadFailed(String error) {
+    return 'Kon nie beeld stel nie: $error';
+  }
+
+  @override
+  String imageDeleteFailed(String error) {
+    return 'Kon nie beeld uitvee nie: $error';
+  }
+
+  @override
+  String clearAllArtworkFailed(String error) {
+    return 'Kon nie alle kunswerk uitvee nie: $error';
+  }
+
+  @override
+  String get yes => 'Ja';
+
+  @override
+  String get posterCategory => 'Plakkaat';
+
+  @override
+  String get backdropsCategory => 'Agtergronde';
+
+  @override
+  String get bannerCategory => 'Banier';
+
+  @override
+  String get logoCategory => 'Logo';
+
+  @override
+  String get thumbnailCategory => 'Duimnael';
+
+  @override
+  String get artCategory => 'Kuns';
+
+  @override
+  String get discArtCategory => 'Skyfkuns';
+
+  @override
+  String get screenshotCategory => 'Skermkiekie';
+
+  @override
+  String get boxCoverCategory => 'Voorblad';
+
+  @override
+  String get boxRearCoverCategory => 'Agterblad';
+
+  @override
+  String get menuArtCategory => 'Kieslyskuns';
+
+  @override
+  String get confirmItemPoster => 'plakkaat';
+
+  @override
+  String get confirmItemBackdrop => 'agtergrond';
+
+  @override
+  String get confirmItemBanner => 'banier';
+
+  @override
+  String get confirmItemLogo => 'logo';
+
+  @override
+  String get confirmItemThumbnail => 'duimnael';
+
+  @override
+  String get confirmItemArt => 'kuns';
+
+  @override
+  String get confirmItemDiscArt => 'skyfkuns';
+
+  @override
+  String get confirmItemScreenshot => 'skermkiekie';
+
+  @override
+  String get confirmItemBoxCover => 'voorblad';
+
+  @override
+  String get confirmItemBoxRearCover => 'agterblad';
+
+  @override
+  String get confirmItemMenuArt => 'kieslyskuns';
+
+  @override
+  String get resolutionAll => 'Alle';
+
+  @override
+  String get resolutionHigh => 'Hoog (1080p+)';
+
+  @override
+  String get resolutionMedium => 'Medium (720p)';
+
+  @override
+  String get resolutionLow => 'Laag (<720p)';
+
+  @override
+  String get sources => 'Bronne';
+
+  @override
+  String get audiobookChapters => 'Hoofstukke';
+
+  @override
+  String get audiobookBookmarks => 'Boekmerke';
+
+  @override
+  String get audiobookNotes => 'Notas';
+
+  @override
+  String get audiobookQueue => 'Tou';
+
+  @override
+  String get audiobookTimeline => 'Tydlyn';
+
+  @override
+  String get audiobookTimelineEmpty => 'Die tydlyn is leeg';
+
+  @override
+  String get audiobookFocusedTimeline => 'Gefokusde tydlyn';
+
+  @override
+  String get audiobookExportBookmarks => 'Voer boekmerke uit';
+
+  @override
+  String get audiobookExportNotes => 'Voer notas uit';
+
+  @override
+  String get audiobookExportAll => 'Voer alles uit';
+
+  @override
+  String audiobookExportSuccess(String path) {
+    return 'Uitgevoer na $path';
+  }
+
+  @override
+  String audiobookExportFailed(String error) {
+    return 'Uitvoer het misluk: $error';
+  }
+
+  @override
+  String get audiobookExportDidNotWork =>
+      'The export didn\'t work. Try again in a moment.';
+
+  @override
+  String get audiobookLyrics => 'Lirieke';
+
+  @override
+  String get audiobookAddBookmark => 'Voeg boekmerk by';
+
+  @override
+  String get audiobookAddNote => 'Voeg nota by';
+
+  @override
+  String get audiobookEditNote => 'Wysig nota';
+
+  @override
+  String get audiobookNoteHint => 'Skryf \'n nota vir hierdie oomblik';
+
+  @override
+  String get audiobookSleepTimer => 'Slaaptydteller';
+
+  @override
+  String get audiobookSleepOff => 'Af';
+
+  @override
+  String get audiobookSleepEndOfChapter => 'Einde van hoofstuk';
+
+  @override
+  String get audiobookSleepCustom => 'Pasgemaak';
+
+  @override
+  String audiobookSleepRemaining(String remaining) {
+    return '$remaining oor';
+  }
+
+  @override
+  String audiobookSleepMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count min',
+      one: '1 min',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get audiobookPlaybackSpeed => 'Terugspeelspoed';
+
+  @override
+  String get audiobookRemainingTime => 'Oor';
+
+  @override
+  String get audiobookElapsedTime => 'Verloop';
+
+  @override
+  String audiobookSkipBackSeconds(int seconds) {
+    return '${seconds}s terug';
+  }
+
+  @override
+  String audiobookSkipForwardSeconds(int seconds) {
+    return '${seconds}s vorentoe';
+  }
+
+  @override
+  String get audiobookPreviousChapter => 'Vorige hoofstuk';
+
+  @override
+  String get audiobookNextChapter => 'Volgende hoofstuk';
+
+  @override
+  String audiobookChapterIndicator(int current, int total) {
+    return 'Hoofstuk $current van $total';
+  }
+
+  @override
+  String get audiobookNoChapters => 'Geen hoofstukke';
+
+  @override
+  String get audiobookNoBookmarks => 'Nog geen boekmerke nie';
+
+  @override
+  String get audiobookNoNotes => 'Nog geen notas nie';
+
+  @override
+  String audiobookBookmarkAdded(String position) {
+    return 'Boekmerk by $position bygevoeg';
+  }
+
+  @override
+  String get audiobookSpeedReset => 'Stel terug na 1.0x';
+
+  @override
+  String audiobookSpeedCustomLabel(String value) {
+    return '${value}x';
+  }
+
+  @override
+  String get audiobookSave => 'Stoor';
+
+  @override
+  String get audiobookCancel => 'Kanselleer';
+
+  @override
+  String get audiobookDelete => 'Skrap';
+
+  @override
+  String get subtitlePreferences => 'Onderskrifvoorkeure';
+
+  @override
+  String get subtitlePreferencesDescription =>
+      'Verander onderskrifmodusse, verstektale, voorkoms en weergee-opsies.';
+
+  @override
+  String get subtitleRendering => 'Weergee van onderskrifte';
+
+  @override
+  String get displayOptions => 'Vertoonopsies';
+
+  @override
+  String get releaseDateAscending => 'Vrystellingsdatum (opgaande)';
+
+  @override
+  String get releaseDateDescending => 'Vrystellingsdatum (afgaande)';
+
+  @override
+  String get groupContributions => 'Groepeer bydraes';
+
+  @override
+  String get groupMultipleRoles => 'Groepeer veelvuldige rolle';
+
+  @override
+  String get libraryWriteAccessWarningTitle =>
+      'Waarskuwing oor skryftoegang tot biblioteek';
+
+  @override
+  String get libraryWriteAccessHowToFix => 'Hoe om dit reg te stel:';
+
+  @override
+  String get libraryWriteAccessFixSteps =>
+      '1. Gee skryfregte aan die Jellyfin-diensgebruiker (bv. jellyfin of Docker PUID/PGID) vir jou mediabiblioteek-vouers op die bediener.\n\n2. Of gaan na jou Jellyfin-kontrolepaneel -> Biblioteke, wysig hierdie biblioteek en deaktiveer \'Stoor kunswerk in mediavouers\' om kunswerk in Jellyfin se interne databasis te stoor.';
+
+  @override
+  String get dismiss => 'Maak toe';
+
+  @override
+  String libraryWriteAccessProactiveBody(
+    String libraryName,
+    String failedPath,
+  ) {
+    return 'Jou \'$libraryName\'-biblioteek is opgestel om kunswerk direk in die mediavouers te stoor (\'Stoor kunswerk in mediavouers\' is geaktiveer). Jellyfin het egter skryftoegang getoets en het nie toestemming om lêers na hierdie gids te skryf nie:\n\n$failedPath';
+  }
+
+  @override
+  String get libraryWriteAccessReactiveBody =>
+      'Dit lyk of Jellyfin nie die kunswerk kon opdateer nie. Jou biblioteek is opgestel om kunswerk direk in die mediavouers te stoor (\'Stoor kunswerk in mediavouers\' is geaktiveer). Hierdie fout gebeur gewoonlik wanneer die Jellyfin-bedienerproses nie toestemming het om lêers na jou mediagidse te skryf nie.';
+
+  @override
+  String get externalLists => 'Eksterne lyste';
+
+  @override
+  String get replay => 'Speel weer';
+
+  @override
+  String get fileInformation => 'Lêerinligting';
+
+  @override
+  String fileSizeFormat(Object size, Object format) {
+    return 'Grootte: $size  •  Formaat: $format';
+  }
+
+  @override
+  String showAllAudioTracks(int count) {
+    return 'Wys al ($count) die oudiosnitte';
+  }
+
+  @override
+  String showAllSubtitleTracks(int count) {
+    return 'Wys al ($count) die onderskrifsnitte';
+  }
+
+  @override
+  String get checkingDirectPlay => 'Kontroleer Direct Play-vermoë...';
+
+  @override
+  String get directPlayCapabilityLabel => 'Direct Play-vermoë: ';
+
+  @override
+  String get forced => 'Geforseer';
+
+  @override
+  String get transcodeContainerNotSupported =>
+      'Die houerformaat word nie deur die speler ondersteun nie.';
+
+  @override
+  String get transcodeVideoCodecNotSupported =>
+      'Die videokodek word nie ondersteun nie.';
+
+  @override
+  String get transcodeAudioCodecNotSupported =>
+      'Die oudiokodek word nie ondersteun nie.';
+
+  @override
+  String get transcodeSubtitleCodecNotSupported =>
+      'Die onderskrifformaat word nie ondersteun nie (moet ingebrand word).';
+
+  @override
+  String get transcodeAudioProfileNotSupported =>
+      'Die oudioprofiel word nie ondersteun nie.';
+
+  @override
+  String get transcodeVideoProfileNotSupported =>
+      'Die videoprofiel word nie ondersteun nie.';
+
+  @override
+  String get transcodeVideoLevelNotSupported =>
+      'Die videovlak word nie ondersteun nie.';
+
+  @override
+  String get transcodeVideoResolutionNotSupported =>
+      'Die videoresolusie word nie deur hierdie toestel ondersteun nie.';
+
+  @override
+  String get transcodeVideoBitDepthNotSupported =>
+      'Die video se bisdiepte word nie ondersteun nie.';
+
+  @override
+  String get transcodeVideoFramerateNotSupported =>
+      'Die video se raamtempo word nie ondersteun nie.';
+
+  @override
+  String get transcodeContainerBitrateExceedsLimit =>
+      'Die lêer se bistempo oorskry die speler se stroomlimiet.';
+
+  @override
+  String get transcodeVideoBitrateExceedsLimit =>
+      'Die video se bistempo oorskry die stroomlimiet.';
+
+  @override
+  String get transcodeAudioBitrateExceedsLimit =>
+      'Die oudio se bistempo oorskry die stroomlimiet.';
+
+  @override
+  String get transcodeAudioChannelsNotSupported =>
+      'Die aantal oudiokanale word nie ondersteun nie.';
+
+  @override
+  String get sortAlphabetical => 'Alfabeties';
+
+  @override
+  String get sortReleaseAscending => 'Vrystellingsvolgorde (opgaande)';
+
+  @override
+  String get sortReleaseDescending => 'Vrystellingsvolgorde (afgaande)';
+
+  @override
+  String get sortCustomDragDrop => 'Pasgemaak (sleep-en-los)';
+
+  @override
+  String get playlistSortOptions => 'Snitlys-sorteeropsies';
+
+  @override
+  String get resetSort => 'Stel sortering terug';
+
+  @override
+  String rewatchSeasonEpisode(int season, int episode) {
+    return 'Kyk S$season:E$episode weer';
+  }
+
+  @override
+  String get rewatchPlaylist => 'Kyk snitlys weer';
+
+  @override
+  String get noSubtitlesFound => 'Geen onderskrifte gevind nie.';
+
+  @override
+  String get adminControls => 'Adminkontroles';
+
+  @override
+  String get impellerRendering => 'Weergee-enjin (Impeller)';
+
+  @override
+  String get impellerRenderingSubtitle =>
+      'Impeller is Flutter se moderne GPU-weergeër vir gladder animasies en minder hakkel. Op sommige TV-bokse en ouer GPU\'s kan dit foute of swart video veroorsaak; skakel dit af as jy dit sien. Outomaties kies die beste verstek vir jou toestel. Herbegin Moon TV om dit toe te pas.';
+
+  @override
+  String get impellerAuto => 'Outomaties';
+
+  @override
+  String get impellerOn => 'Aan';
+
+  @override
+  String get impellerOff => 'Af';
+
+  @override
+  String get impellerRestartTitle => 'Herbegin vereis';
+
+  @override
+  String get impellerRestartMessage =>
+      'Moon TV moet herbegin om die weergee-enjin te verander. Maak die app nou toe en heropen dit om die verandering toe te pas.';
+
+  @override
+  String get impellerCloseNow => 'Maak app nou toe';
+
+  @override
+  String get adminRefreshLibrary => 'Verfris biblioteek';
+
+  @override
+  String get adminRefreshAllLibraries => 'Verfris alle biblioteke';
+
+  @override
+  String get adminRepoSortDateOldest => 'Datum bygevoeg (oudste eerste)';
+
+  @override
+  String get adminRepoSortDateNewest => 'Datum bygevoeg (nuutste eerste)';
+
+  @override
+  String get adminRepoSortNameAsc => 'Alfabeties (A tot Z)';
+
+  @override
+  String get adminRepoSortNameDesc => 'Alfabeties (Z tot A)';
+
+  @override
+  String adminAnalyticsLoadingProgress(int percentage) {
+    return 'Laai bediener-analise... $percentage%';
+  }
+
+  @override
+  String get adminLibChapterImageResolutionMatchSource => 'Pas by bron';
+
+  @override
+  String get imdbTop250Movies => 'IMDb se top 250 flieks';
+
+  @override
+  String get imdbTop250TvShows => 'IMDb se top 250 TV-reekse';
+
+  @override
+  String get imdbMostPopularMovies => 'IMDb se gewildste flieks';
+
+  @override
+  String get imdbMostPopularTvShows => 'IMDb se gewildste TV-reekse';
+
+  @override
+  String get imdbLowestRatedMovies => 'IMDb se laagsgegradeerde flieks';
+
+  @override
+  String get imdbTopEnglishMovies => 'IMDb se topgegradeerde Engelse flieks';
+
+  @override
+  String get addToWatchlist => 'Add to Watchlist';
+
+  @override
+  String get removeFromWatchlist => 'Remove from Watchlist';
+
+  @override
+  String get watchlistUpdateFailed => 'Couldn\'t update watchlist';
+
+  @override
+  String get adminSearchParameters => 'Search Parameters';
+
+  @override
+  String get adminCurrentMetadata => 'Current Metadata';
+
+  @override
+  String get adminLabelYear => 'Year';
+
+  @override
+  String get adminLabelImdbId => 'IMDb Id';
+
+  @override
+  String get adminLabelTmdbMovieId => 'TheMovieDb Movie Id';
+
+  @override
+  String get adminLabelTmdbBoxSetId => 'TheMovieDb Box Set Id';
+
+  @override
+  String get adminLabelTvdbBoxSetId => 'TheTVDB Box Set Id';
+
+  @override
+  String get adminLabelTvdbId => 'TheTVDB Numerical Id';
+
+  @override
+  String get adminLabelTvdbSlug => 'TheTVDB Slug Movie Id';
+
+  @override
+  String get adminReplaceImages => 'Replace existing images';
+
+  @override
+  String get adminBackToSearch => 'Back to Search Criteria';
+
+  @override
+  String get grouping => 'Grouping';
+
+  @override
+  String get groupByType => 'Group by Type';
+
+  @override
+  String get playlistTypes => 'Playlist Types';
+
+  @override
+  String get playlistTypeVideo => 'Video';
+
+  @override
+  String get playlistTypeAudio => 'Audio (Music)';
+
+  @override
+  String get playlistTypeAudiobook => 'Audiobook';
+
+  @override
+  String get playlistTypeBook => 'Book';
+
+  @override
+  String get playlistTypePhoto => 'Photo';
+
+  @override
+  String get playlistTypeMixed => 'Mixed';
+
+  @override
+  String get videoPlaylistsSection => 'Video Playlists';
+
+  @override
+  String get audioPlaylistsSection => 'Audio Playlists';
+
+  @override
+  String get audiobookPlaylistsSection => 'Audiobook Playlists';
+
+  @override
+  String get bookPlaylistsSection => 'Book Playlists';
+
+  @override
+  String get photoPlaylistsSection => 'Photo Playlists';
+
+  @override
+  String get mixedPlaylistsSection => 'Mixed Playlists';
+
+  @override
+  String get playbackTimeDisplay => 'Progress Bar Time';
+
+  @override
+  String get settingsPlaybackTimeDisplayDescription =>
+      'Choose which time labels appear around the playback progress bar.';
+
+  @override
+  String get playbackTimeTotal => 'Total duration';
+
+  @override
+  String get playbackTimeRemaining => 'Time remaining';
+
+  @override
+  String get playbackTimeEndsAt => 'Ends at';
+
+  @override
+  String get playbackTimeElapsed => 'Time elapsed';
+
+  @override
+  String get playbackTimeVideoSection => 'Video Player';
+
+  @override
+  String get playbackTimeMusicSection => 'Music Player';
+
+  @override
+  String get playbackTimeSlotDescription =>
+      'Choose what is shown here, or hide it.';
+
+  @override
+  String get playbackTimeAboveBarLeft => 'Above bar, left';
+
+  @override
+  String get playbackTimeAboveBarCenter => 'Above bar, center';
+
+  @override
+  String get playbackTimeAboveBarRight => 'Above bar, right';
+
+  @override
+  String get playbackTimeBelowBarLeft => 'Below bar, left';
+
+  @override
+  String get playbackTimeBelowBarCenter => 'Below bar, center';
+
+  @override
+  String get playbackTimeBelowBarRight => 'Below bar, right';
+
+  @override
+  String get settingsMusicPlaybackTimeDescription =>
+      'Choose what is shown on the right side of the music progress bar.';
+
+  @override
+  String get groupByTitle => 'Group By';
+
+  @override
+  String get groupByDecade => 'Decade (Year)';
+
+  @override
+  String get groupByParentalRating => 'Parental Rating';
+
+  @override
+  String get groupByStudio => 'Studio';
+
+  @override
+  String get showAlphabeticalFilters => 'Show Alphabet';
+
+  @override
+  String get personalRatingStyle => 'Personal rating style';
+
+  @override
+  String get personalRatingThumbs => 'Like / dislike';
+
+  @override
+  String get personalRatingStars => '5 stars';
+
+  @override
+  String get personalRatingNumeric => 'Numeric score out of 10';
+
+  @override
+  String get rate => 'Rate';
+
+  @override
+  String get like => 'Like';
+
+  @override
+  String get dislike => 'Dislike';
+
+  @override
+  String get personalRatingClear => 'Clear rating';
+
+  @override
+  String get personalRatingRated => 'Rated';
+
+  @override
+  String get personalRatingMine => 'My Rating';
+
+  @override
+  String get personalRatingSaveFailed => 'Could not save rating';
+
+  @override
+  String get increase => 'Increase';
+
+  @override
+  String get decrease => 'Decrease';
+
+  @override
+  String personalRatingOutOfTen(String rating) {
+    return '$rating / 10';
+  }
+
+  @override
+  String personalRatingOutOfFive(String rating) {
+    return '$rating / 5';
+  }
+
+  @override
+  String get filterInProgress => 'In Progress';
+
+  @override
+  String get filterUnreleased => 'Unreleased';
+
+  @override
+  String get filterTrailers => 'Trailers';
+
+  @override
+  String get filterExtras => 'Extras';
+
+  @override
+  String get filterThemeSongs => 'Theme Songs';
+
+  @override
+  String get filterThemeVideos => 'Theme Videos';
+
+  @override
+  String get source => 'Source';
+
+  @override
+  String get years => 'Years';
+
+  @override
+  String get audioLanguage => 'Audio Language';
+
+  @override
+  String get subtitleLanguage => 'Subtitle Language';
+
+  @override
+  String get clearFilters => 'Clear Filters';
+
+  @override
+  String get seerrShortcutsRow => 'Browse';
+
+  @override
+  String get seerrReleased => 'Released';
+
+  @override
+  String get seerrMinRating => 'Minimum Rating';
+
+  @override
+  String get seerrMinVotes => 'Minimum Votes';
+
+  @override
+  String get seerrOriginalLanguage => 'Original Language';
+
+  @override
+  String get seerrRuntime => 'Runtime';
+
+  @override
+  String get subtitleHdrSeparate => 'Separate HDR Style';
+
+  @override
+  String get subtitleHdrSeparateSubtitle =>
+      'White is much brighter in HDR than in SDR, so a dimmer style here avoids the glare';
+
+  @override
+  String get subtitlesFollowSystemStyle => 'Follow Apple TV settings';
+
+  @override
+  String get subtitlesFollowSystemStyleSubtitle =>
+      'Subtitles look the way they are set in the Apple TV\'s Settings, under Accessibility > Subtitles and Captioning, and come on by themselves when Closed Captions and SDH is turned on there. Turn this off to choose colors and size here instead.';
+
+  @override
+  String get subtitlesFollowSystemStyleOverridden =>
+      'Set by the Apple TV while Follow Apple TV settings is on';
+
+  @override
+  String subtitlesFollowDeviceStyle(String device) {
+    return 'Follow $device settings';
+  }
+
+  @override
+  String subtitlesFollowDeviceStyleSubtitle(String device) {
+    return 'Subtitles look the way they are set in the $device\'s Settings, under Accessibility > Subtitles & Captioning, and come on by themselves when Closed Captions + SDH is turned on there. Turn this off to choose colors and size here instead.';
+  }
+
+  @override
+  String subtitlesFollowDeviceStyleOverridden(String device) {
+    return 'Set by the $device while Follow $device settings is on';
+  }
+
+  @override
+  String get secondWindowAlreadyOpen =>
+      'Moon TV is already open in another window.';
+
+  @override
+  String get systemCaptionStyles => 'Apple TV caption style';
+
+  @override
+  String get systemCaptionStylesSubtitle =>
+      'Choose one of the caption styles saved on this Apple TV';
+
+  @override
+  String get systemCaptionStylesIntro =>
+      'Choosing a style here changes it for the whole Apple TV, the same as choosing it in the Apple TV\'s Settings.';
+
+  @override
+  String get systemCaptionStylesReading =>
+      'Reading the Apple TV\'s caption styles';
+
+  @override
+  String get systemCaptionStylesUnavailable =>
+      'The Apple TV did not share its caption styles.';
+
+  @override
+  String get systemCaptionStylesTryAgain => 'Try again';
+
+  @override
+  String get systemCaptionStyleInUse => 'In use';
+
+  @override
+  String get systemCaptionStyleNotAccepted =>
+      'The Apple TV did not accept that style. The one marked In use is the style it is using.';
+
+  @override
+  String get systemCaptionStyleGone =>
+      'That style is no longer on the Apple TV. The list has been read again.';
+
+  @override
+  String get scrollSensitivity => 'Scroll Sensitivity';
+
+  @override
+  String get scrollSensitivitySubtitle =>
+      'How far one mouse wheel notch scrolls';
+
+  @override
+  String get mediaDetailsAndSpoilers => 'Media Details and Spoilers';
+
+  @override
+  String get openTrailersExternally => 'Open Trailers in External App';
+
+  @override
+  String get openTrailersExternallySubtitle =>
+      'Trailers open in the YouTube app or browser instead of the built-in player';
+
+  @override
+  String get hideDetailsMediaDescription =>
+      'Hide Media Description on Details Page';
+
+  @override
+  String get hideDetailsMediaDescriptionSubtitle =>
+      'Hide the movie or episode descriptive text.';
+
+  @override
+  String get detailUseSeriesThumbnails =>
+      'Use Series Thumbnails on Details Page';
+
+  @override
+  String get detailUseSeriesThumbnailsSubtitle =>
+      'Replace all thumbnails on Classic details page with series thumbnail';
+
+  @override
+  String get hideHomeMediaDescription => 'Hide Media Description on Home';
+
+  @override
+  String get hideHomeMediaDescriptionSubtitle =>
+      'Hide the movie or episode descriptive text.';
+
+  @override
+  String get continueWatchingAndNextUpHeader => 'Continue Watching and Up next';
+
+  @override
+  String get setupSkip => 'Skip setup';
+
+  @override
+  String get setupNavbarQuestion => 'Where should navigation go?';
+
+  @override
+  String get setupMediaBarQuestion => 'How should the top of Home look?';
+
+  @override
+  String get setupHomeRowsQuestion => 'How should your rows look?';
+
+  @override
+  String get setupDetailQuestion =>
+      'How should a movie or show look when you open it?';
+
+  @override
+  String get setupTourQuestion => 'You\'re set. Here\'s what else is in here.';
+
+  @override
+  String get setupStyleClassic => 'Classic';
+
+  @override
+  String get setupStyleModern => 'Modern';
+
+  @override
+  String get setupRowsClassicHint => 'Compact. More rows on screen at once.';
+
+  @override
+  String get setupRowsModernHint => 'Larger cards with titles underneath.';
+
+  @override
+  String get setupDetailClassicHint => 'Everything centered in one stack.';
+
+  @override
+  String get setupDetailModernHint =>
+      'Cinematic, with tabs for cast and extras.';
+
+  @override
+  String get setupPickALook => 'Pick a look';
+
+  @override
+  String get setupTourMoreHeader => 'There is more waiting in Settings';
+
+  @override
+  String get setupTourBulletRequests => 'Requests for movies and shows';
+
+  @override
+  String get setupTourBulletSyncPlay => 'Watch Together, in step with friends';
+
+  @override
+  String get setupTourBulletThemes => 'Custom themes';
+
+  @override
+  String get setupTourBulletDownloads => 'Offline downloads';
+
+  @override
+  String get setupTourBulletMore => 'And plenty more';
+
+  @override
+  String get runSetupAgain => 'Run setup again';
+
+  @override
+  String get takeTheTour => 'Take the tour';
+
+  @override
+  String get takeTheTourSubtitle => 'What else is in here';
+
+  @override
+  String get showSidebar => 'Show sidebar';
+
+  @override
+  String get hideSidebar => 'Hide sidebar';
+
+  @override
+  String get signOutAllConfirmTitle => 'Sign out everyone?';
+
+  @override
+  String get signOutAllConfirmMessage =>
+      'Everyone is signed out on this device and its saved servers are forgotten. Signing in again needs each server\'s address and each person\'s password.';
+
+  @override
+  String get keepSignedIn => 'Keep signed in';
+
+  @override
+  String get signOutEveryone => 'Sign out everyone';
+
+  @override
+  String get guideChooseDay => 'Choose a day';
+
+  @override
+  String get guideShowAsGrid => 'Show as a grid';
+
+  @override
+  String get guideShowAsList => 'Show as a list';
+
+  @override
+  String get guideEarlier => 'Earlier';
+
+  @override
+  String get guideLater => 'Later';
+
+  @override
+  String get guideEndOfListings => 'End of the guide';
+
+  @override
+  String guideNothingListedAfter(String time) {
+    return 'Nothing is listed after $time.';
+  }
+
+  @override
+  String get guideNoGuide => 'No guide';
+
+  @override
+  String get serverMessages => 'Messages';
+
+  @override
+  String get serverMessagesEmpty => 'No messages yet';
+
+  @override
+  String get serverMessagesMarkAllRead => 'Mark all as read';
+
+  @override
+  String get serverMessagesShowButton => 'Show messages button';
+
+  @override
+  String get serverMessagesShowButtonSubtitle =>
+      'Adds a button to the menu for messages sent to your television';
+
+  @override
+  String get learnedTasteTitle => 'Your Suggestions';
+
+  @override
+  String get learnedTasteIntro =>
+      'Here is what has been noticed about what gets watched.';
+
+  @override
+  String get learnedTasteEmptyTitle => 'Nothing worked out yet';
+
+  @override
+  String get learnedTasteEmptyBody =>
+      'Nothing has been worked out about what gets watched here yet. Keep watching and things will start showing up on this list. You can take anything off it at any time.';
+
+  @override
+  String get learnedTasteGroupChannels => 'Channels';
+
+  @override
+  String get learnedTasteGroupCategories => 'Kinds of show';
+
+  @override
+  String get learnedTasteGroupShows => 'Shows';
+
+  @override
+  String get learnedTasteStrengthALot => 'You watch this a lot';
+
+  @override
+  String get learnedTasteStrengthSome => 'You watch this often';
+
+  @override
+  String get learnedTasteStrengthALittle => 'You watch this now and then';
+
+  @override
+  String get learnedTasteStrengthLearning => 'Still working this one out';
+
+  @override
+  String get learnedTasteStrengthNotSuggested => 'Not being suggested';
+
+  @override
+  String get learnedTasteFromWatchingOnly =>
+      'Noticed from what was playing, not from anything you chose';
+
+  @override
+  String get learnedTasteStopSuggesting => 'Stop suggesting this';
+
+  @override
+  String get learnedTasteSuggestAgain => 'Suggest this again';
+
+  @override
+  String learnedTasteStoppedNotice(String name) {
+    return '$name will stop being suggested.';
+  }
+
+  @override
+  String learnedTasteSuggestAgainNotice(String name) {
+    return '$name can be suggested again.';
+  }
+
+  @override
+  String get learnedTasteCouldNotChange =>
+      'That did not save. Try again in a moment.';
+
+  @override
+  String get learnedTasteSwitchTitle =>
+      'Suggest things based on what gets watched';
+
+  @override
+  String get learnedTasteSwitchSubtitle =>
+      'Turn this off and nothing on this list is used. Channels stay in their usual order. Nothing is forgotten, so you can turn it back on.';
+
+  @override
+  String get learnedTasteSuggestionsOnNotice => 'Suggestions are on.';
+
+  @override
+  String get learnedTasteSuggestionsOffNotice =>
+      'Suggestions are off. Channels stay in their usual order.';
+
+  @override
+  String get learnedTasteStartOver => 'Start over';
+
+  @override
+  String get learnedTasteStartOverSubtitle =>
+      'Clear this whole list and begin again.';
+
+  @override
+  String get learnedTasteResetConfirmTitle => 'Clear this whole list?';
+
+  @override
+  String get learnedTasteResetConfirmBody =>
+      'Everything on this list is forgotten and suggestions start again from nothing. Your recordings, your scheduled recordings and everything you have asked to record are not touched.';
+
+  @override
+  String get learnedTasteResetConfirmCancel => 'Keep the list';
+
+  @override
+  String get learnedTasteResetConfirmAction => 'Clear the list';
+
+  @override
+  String get learnedTasteStartedOverNotice =>
+      'The list is cleared. It will fill in again as things get watched.';
+
+  @override
+  String get learnedTasteUnavailable => 'Suggestions are not set up here.';
+
+  @override
+  String get learnedTasteError =>
+      'That could not be loaded. Try again in a moment.';
+
+  @override
+  String get learnedTasteSettingsSubtitle =>
+      'See what has been noticed about what gets watched, and change it';
+
+  @override
+  String get contextMenuKeepUntilIDelete => 'Keep Until I Delete It';
+
+  @override
+  String get contextMenuKeepUntilSpaceNeeded =>
+      'Keep Only Until Space Is Needed';
+
+  @override
+  String contextMenuKeptUntilDeleted(String name) {
+    return '$name will be kept until you delete it.';
+  }
+
+  @override
+  String contextMenuKeptUntilSpaceNeeded(String name) {
+    return '$name may now be removed to make room.';
+  }
+
+  @override
+  String get contextMenuKeepFailed => 'That could not be changed just now.';
+
+  @override
+  String get statusKeptUntilDeleted => 'Kept until you delete it';
+
+  @override
+  String get statusRecordingNow => 'Recording now';
+
+  @override
+  String get statusMayBeRemovedSoon =>
+      'May be removed within days to make room';
+
+  @override
+  String get statusMayBeRemovedToday =>
+      'May be removed within a day to make room';
+
+  @override
+  String get contextMenuDelete => 'Delete';
+
+  @override
+  String get contextMenuDeleteRecording => 'Delete This Recording';
+
+  @override
+  String get contextMenuStartFromBeginning => 'Start over';
+
+  @override
+  String get contextMenuRecordEveryEpisode => 'Record every episode';
+
+  @override
+  String get contextMenuStopSuggesting => 'Stop Suggesting This';
+
+  @override
+  String get contextMenuStopSuggestingFailed =>
+      'That could not be changed just now. Try again in a moment.';
+
+  @override
+  String contextMenuRecordEveryEpisodeDone(String title) {
+    return 'We\'ll record every episode of \"$title\".';
+  }
+
+  @override
+  String get contextMenuRecordEveryEpisodeFailed =>
+      'Recording could not be set up just now. Try again in a moment.';
+
+  @override
+  String get contextMenuBetterCopy => 'Look for a Better Copy';
+
+  @override
+  String get contextMenuCompleteShow => 'Get the Rest of This Show';
+
+  @override
+  String get contextMenuBetterCopiesOfShow => 'Look for Better Copies';
+
+  @override
+  String contextMenuWantBetterCopyPlaced(String title) {
+    return 'We\'ll watch for a better copy of $title.';
+  }
+
+  @override
+  String contextMenuWantRestPlaced(String title) {
+    return 'We\'ll watch for the rest of $title.';
+  }
+
+  @override
+  String contextMenuWantWholeShowPlaced(String title) {
+    return 'We\'ll watch for the whole of $title from now on.';
+  }
+
+  @override
+  String get contextMenuWantFailed =>
+      'That could not be set up just now. Try again in a moment.';
+
+  @override
+  String get contextMenuDeleteFailed =>
+      'That could not be deleted just now. Try again in a moment.';
+
+  @override
+  String get contextMenuDeleteConfirmBody =>
+      'This removes it for everyone in the house. It goes to Recently Deleted, where you can get it back until room is needed.';
+
+  @override
+  String get contextMenuDeleteRecordingConfirmBody =>
+      'This removes the recording for everyone in the house. It goes to Recently Deleted, where you can get it back until room is needed.';
+
+  @override
+  String get contextMenuDeleteConfirmKeep => 'Keep it';
+
+  @override
+  String contextMenuDestructiveSemantics(String label) {
+    return '$label, destructive';
+  }
+
+  @override
+  String get contextMenuDeleteConfirmAction => 'Delete';
+
+  @override
+  String get contextMenuHintHold => 'Hold for options';
+
+  @override
+  String get contextMenuHintRightClick => 'Right-click for options';
+
+  @override
+  String get contextMenuTitleOptions => 'Options';
+
+  @override
+  String contextMenuStopSuggestingDone(String name) {
+    return 'You will not be offered $name again.';
+  }
+
+  @override
+  String contextMenuDeleted(String name) {
+    return '$name has been deleted.';
+  }
+
+  @override
+  String contextMenuAlreadyDeleted(String name) {
+    return '$name was already deleted.';
+  }
+
+  @override
+  String get contextMenuAlreadyDeletedNoName => 'That was already deleted.';
+
+  @override
+  String contextMenuDeleteConfirmTitle(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get learnedTasteActionsHint =>
+      'Stopping something keeps it on this list. Forgetting takes it off.';
+
+  @override
+  String get learnedTasteForget => 'Forget this completely';
+
+  @override
+  String learnedTasteForgetConfirmTitle(String name) {
+    return 'Forget about $name?';
+  }
+
+  @override
+  String learnedTasteForgetConfirmBody(String name) {
+    return 'This takes $name off the list and forgets what was noticed about it. If it gets watched again it will come back as something new. Your recordings and your scheduled recordings are not touched.';
+  }
+
+  @override
+  String get learnedTasteForgetConfirmCancel => 'Keep it on the list';
+
+  @override
+  String get learnedTasteForgetConfirmAction => 'Forget it';
+
+  @override
+  String learnedTasteForgotNotice(String name) {
+    return '$name has been forgotten.';
+  }
+
+  @override
+  String get liveControlRewind => 'Rewind';
+
+  @override
+  String get liveControlBack10 => 'Back 10 s';
+
+  @override
+  String get liveControlForward10 => 'Forward 10 s';
+
+  @override
+  String get liveControlFastForward => 'Fast forward';
+
+  @override
+  String get liveControlLive => 'Live';
+
+  @override
+  String get liveControlStartOver => 'Start over';
+
+  @override
+  String get liveControlUpNext => 'Up next';
+
+  @override
+  String get liveControlGoToSeries => 'Go to series';
+
+  @override
+  String get liveControlGoToFilm => 'Go to film';
+
+  @override
+  String get liveControlHintHold => 'Hold';
+
+  @override
+  String get liveControlHintPress => 'Press';
+
+  @override
+  String get liveControlHintBack => 'Press Back';
+
+  @override
+  String get liveControlHintSpokenHoldLeft => 'On the remote, hold left';
+
+  @override
+  String get liveControlHintSpokenHoldRight => 'On the remote, hold right';
+
+  @override
+  String get liveControlHintSpokenPressLeft => 'On the remote, press left';
+
+  @override
+  String get liveControlHintSpokenPressRight => 'On the remote, press right';
+
+  @override
+  String get liveControlHintSpokenPlayPause =>
+      'On the remote, the play and pause button';
+
+  @override
+  String get liveControlHintSpokenBack => 'On the remote, press Back';
+
+  @override
+  String get liveControlMoreLikeThis => 'More like this';
+
+  @override
+  String get liveControlLessLikeThis => 'Less like this';
+
+  @override
+  String liveControlWatchFor(String name) {
+    return 'Watch for \"$name\"…';
+  }
+
+  @override
+  String get liveControlTimeline => 'Timeline';
+
+  @override
+  String get watchForUnavailableForThis =>
+      'This one can\'t be added to the Recording Manager.';
+
+  @override
+  String get remoteButtonsTitle => 'Remote buttons';
+
+  @override
+  String get remoteButtonsSettingsSubtitle =>
+      'What each button on your remote does';
+
+  @override
+  String get remoteButtonsSectionHeader => 'Remote';
+
+  @override
+  String get remoteButtonsAboutTitle => 'About these buttons';
+
+  @override
+  String get remoteButtonsIntro =>
+      'Moon TV answers every button an Apple TV passes on to it. Below is what each one does. A button with no job does nothing.';
+
+  @override
+  String get remoteButtonsSiriRemote =>
+      'On the Apple TV remote, the clickpad and Back work as they always have. Play/Pause pauses and plays while something is playing, and everywhere else it does what the Play button below does.';
+
+  @override
+  String get remoteButtonsSystemTitle => 'Buttons the Apple TV keeps';
+
+  @override
+  String get remoteButtonsSystemBody =>
+      'Home or TV, Siri, volume, mute and power belong to the Apple TV. Moon TV never sees them, so they always do what the Apple TV does.';
+
+  @override
+  String get remoteButtonsPlayingOnly =>
+      'Some remotes send fast forward, rewind, skip and Stop in a way the Apple TV only passes on while something is playing.';
+
+  @override
+  String get remoteButtonsBackOnLiveTv =>
+      'While you watch live TV, Back brings up the guide over the picture. Press Back again to close the guide and carry on watching what you were watching. Back never leaves live TV: to go Home, press Up and choose Home.';
+
+  @override
+  String get remoteButtonsSimplePlayer =>
+      'With Live TV player set to Simple full-screen player, only Guide, the channel buttons, the numbers, Recordings, Play, Pause and Stop work while you watch live TV.';
+
+  @override
+  String get remoteButtonsUniversalTitle => 'Setting up a universal remote';
+
+  @override
+  String get remoteButtonsUniversalBody =>
+      'If your universal remote is set up as a keyboard, the small line under a button says which keyboard key to send for it.';
+
+  @override
+  String remoteButtonsKeyboardKeys(int count, String keys) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Keyboard keys: $keys',
+      one: 'Keyboard key: $keys',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String remoteButtonsLine(String screen, String effect) {
+    return '$screen: $effect';
+  }
+
+  @override
+  String get remoteButtonsNothingYet => 'Does nothing yet.';
+
+  @override
+  String get remoteScreenLiveTv => 'Live TV';
+
+  @override
+  String get remoteScreenGuide => 'Guide';
+
+  @override
+  String get remoteScreenPlayback => 'A recording or film';
+
+  @override
+  String get remoteScreenHome => 'Home';
+
+  @override
+  String get remoteScreenMenus => 'Other menus';
+
+  @override
+  String get remoteScreenEverywhere => 'Everywhere';
+
+  @override
+  String get remoteScreenEverywhereElse => 'Everywhere else';
+
+  @override
+  String get remoteButtonGuide => 'Guide';
+
+  @override
+  String get remoteButtonInfo => 'Info';
+
+  @override
+  String get remoteButtonRecordings => 'DVR or Recordings';
+
+  @override
+  String get remoteButtonRecord => 'Record';
+
+  @override
+  String get remoteButtonExit => 'Exit';
+
+  @override
+  String get remoteButtonChannelUp => 'Channel up';
+
+  @override
+  String get remoteButtonChannelDown => 'Channel down';
+
+  @override
+  String get remoteButtonPageUp => 'Page up';
+
+  @override
+  String get remoteButtonPageDown => 'Page down';
+
+  @override
+  String get remoteButtonNumbers => 'Numbers 0 to 9';
+
+  @override
+  String get remoteButtonDot => 'Dot, as in 3.1';
+
+  @override
+  String get remoteButtonOneTwoThree => '123';
+
+  @override
+  String get remoteButtonPlay => 'Play';
+
+  @override
+  String get remoteButtonPause => 'Pause';
+
+  @override
+  String get remoteButtonPlayPause => 'Play/Pause';
+
+  @override
+  String get remoteButtonStop => 'Stop';
+
+  @override
+  String get remoteButtonFastForward => 'Fast forward';
+
+  @override
+  String get remoteButtonRewind => 'Rewind';
+
+  @override
+  String get remoteButtonSkipForward => 'Skip forward';
+
+  @override
+  String get remoteButtonSkipBack => 'Skip back';
+
+  @override
+  String get remoteButtonNext => 'Next';
+
+  @override
+  String get remoteButtonPrevious => 'Previous';
+
+  @override
+  String get remoteButtonLive => 'Live';
+
+  @override
+  String get remoteButtonStartOver => 'Start over';
+
+  @override
+  String get remoteButtonPictureInPicture => 'Picture in picture';
+
+  @override
+  String get remoteButtonColors => 'Colors (one button with four colors)';
+
+  @override
+  String get remoteButtonRed => 'Red';
+
+  @override
+  String get remoteButtonGreen => 'Green';
+
+  @override
+  String get remoteButtonYellow => 'Yellow';
+
+  @override
+  String get remoteButtonBlue => 'Blue';
+
+  @override
+  String get remoteEffectNothing => 'Nothing';
+
+  @override
+  String get remoteEffectOpenGuide => 'Opens the guide';
+
+  @override
+  String get remoteEffectCloseGuide => 'Closes the guide';
+
+  @override
+  String get remoteEffectLeaveForGuide => 'Stops it and opens the guide';
+
+  @override
+  String get remoteEffectShowDetails =>
+      'Shows more about what is on. Press again to put it away.';
+
+  @override
+  String get remoteEffectProgramChoices =>
+      'Shows the choices for the highlighted program';
+
+  @override
+  String get remoteEffectOpenRecordings => 'Opens your recordings';
+
+  @override
+  String get remoteEffectRecordChoices =>
+      'Shows the recording choices for what is on now';
+
+  @override
+  String get remoteEffectClearScreen =>
+      'Clears the screen. It never changes the channel.';
+
+  @override
+  String get remoteEffectClearScreenOrStop =>
+      'Clears the screen, or stops if it is already clear';
+
+  @override
+  String get remoteEffectGoBack => 'Goes back';
+
+  @override
+  String get remoteEffectNextChannel => 'Next channel';
+
+  @override
+  String get remoteEffectPreviousChannel => 'Previous channel';
+
+  @override
+  String get remoteEffectPageUpGuide => 'Up a page of channels';
+
+  @override
+  String get remoteEffectPageDownGuide => 'Down a page of channels';
+
+  @override
+  String get remoteEffectPageUpList => 'Up a page in a list';
+
+  @override
+  String get remoteEffectPageDownList => 'Down a page in a list';
+
+  @override
+  String get remoteEffectTypeChannel =>
+      'Type a channel number. It changes after a moment, or when you press Select.';
+
+  @override
+  String get remoteEffectJumpToChannel => 'Type a channel number to jump to it';
+
+  @override
+  String get remoteEffectStartLiveTvOnChannel =>
+      'Starts live TV on the channel you type';
+
+  @override
+  String get remoteEffectChannelPoint =>
+      'Adds the dot in a channel number like 3.1';
+
+  @override
+  String get remoteEffectChannelNumberBox =>
+      'Shows the box for typing a channel number';
+
+  @override
+  String get remoteEffectChannelNumberPad => 'Opens the channel number pad';
+
+  @override
+  String get remoteEffectStartLiveTvWithNumberBox =>
+      'Starts live TV and shows the box for typing a channel number';
+
+  @override
+  String get remoteEffectPlay => 'Plays';
+
+  @override
+  String get remoteEffectPause => 'Pauses';
+
+  @override
+  String get remoteEffectPlayOrPause => 'Pauses, or plays if paused';
+
+  @override
+  String get remoteEffectPlayHighlighted =>
+      'Plays what is highlighted, picking up where you left off';
+
+  @override
+  String get remoteEffectWatchProgramOrNow =>
+      'Watches the highlighted program if it is on now. Otherwise goes back to what is on now.';
+
+  @override
+  String get remoteEffectStopAndLeave => 'Stops it and goes back';
+
+  @override
+  String get remoteEffectLeaveLiveTv => 'Leaves live TV';
+
+  @override
+  String get remoteEffectFastForward => 'Fast forward. Each press goes faster.';
+
+  @override
+  String get remoteEffectRewind => 'Rewind. Each press goes faster.';
+
+  @override
+  String get remoteEffectSkipForward => 'Jumps ahead';
+
+  @override
+  String get remoteEffectSkipBack => 'Jumps back';
+
+  @override
+  String get remoteEffectNextEpisode => 'Next episode';
+
+  @override
+  String get remoteEffectPreviousEpisode => 'Previous episode';
+
+  @override
+  String get remoteEffectBackToLive => 'Live';
+
+  @override
+  String get remoteEffectStartOverLive =>
+      'Starts the program from the beginning';
+
+  @override
+  String get remoteEffectBackToBeginning => 'Start over';
+
+  @override
+  String get remoteEffectPictureInCorner =>
+      'Moves the picture to the corner, or back';
+
+  @override
+  String get remoteEffectSubtitlesOnOff =>
+      'Turns subtitles on, or off if they are on';
+
+  @override
+  String get remoteColourButtonsHeader => 'Color buttons';
+
+  @override
+  String get remoteColourButtonsNote =>
+      'Choose what the red, green, yellow and blue buttons do. The choice is kept on this TV only. Further down, each button shows what it does on each kind of screen.';
+
+  @override
+  String remoteColourButtonTitle(String color) {
+    return '$color button';
+  }
+
+  @override
+  String get remoteColourActionNothing => 'Nothing';
+
+  @override
+  String get remoteColourActionGuide => 'Open the guide';
+
+  @override
+  String get remoteColourActionRecordings => 'Open your recordings';
+
+  @override
+  String get remoteColourActionLive => 'Live';
+
+  @override
+  String get remoteColourActionSkipBack => 'Jump back';
+
+  @override
+  String get remoteColourActionSkipForward => 'Jump ahead';
+
+  @override
+  String get remoteColourActionSubtitles => 'Subtitles on or off';
+
+  @override
+  String get remoteColourActionRecord => 'Record';
+
+  @override
+  String get remoteColourActionStartOver => 'Start over';
+
+  @override
+  String livePauseResumesSoon(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other:
+          'This will start playing again in $minutes minutes, so you don\'t lose the part you paused on',
+      one:
+          'This will start playing again in 1 minute, so you don\'t lose the part you paused on',
+      zero:
+          'This will start playing again in less than a minute, so you don\'t lose the part you paused on',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get subtitlesOnSkipBack => 'Show subtitles after skipping back';
+
+  @override
+  String get subtitlesOnSkipBackSubtitle =>
+      'When you go back a few seconds, subtitles come on for the part you hear again, then go off by themselves';
+
+  @override
+  String get subtitlesWhenMuted => 'Subtitles when muted';
+
+  @override
+  String get subtitlesWhenMutedSubtitle =>
+      'Show subtitles while the sound is muted';
+
+  @override
+  String get yourTeamOnNow => 'Your team is on now';
+
+  @override
+  String yourTeamOnAt(String time) {
+    return 'Your team is on at $time';
+  }
+
+  @override
+  String yourTeamTimeLeft(String time) {
+    return '$time left';
+  }
+
+  @override
+  String yourTeamStartsIn(String time) {
+    return 'Starts in $time';
+  }
+
+  @override
+  String get yourTeamStartingNow => 'Starting now';
+
+  @override
+  String durationHoursMinutesWords(int hours, int minutes) {
+    return '$hours hr $minutes min';
+  }
+
+  @override
+  String durationHoursWords(int hours) {
+    return '$hours hr';
+  }
+
+  @override
+  String get searchKeepLooking => 'Watch for this';
+
+  @override
+  String get searchKeySpace => 'SPACE';
+
+  @override
+  String get musicSortReleaseYear => 'Release Year';
+
+  @override
+  String get musicSortDateAddedToLibrary => 'Date Added to Library';
+
+  @override
+  String get musicRowVisibility => 'Row Visibility';
+
+  @override
+  String get favoritesSwitchView => 'Switch View';
+
+  @override
+  String get favoritesHomeView => 'Home View';
+
+  @override
+  String get favoritesLibraryView => 'Library View';
+
+  @override
+  String get librarySortPlaylistOrder => 'Playlist Order';
+
+  @override
+  String get librarySortName => 'Name';
+
+  @override
+  String get librarySortDateAdded => 'Date Added';
+
+  @override
+  String get librarySortDateEpisodeAdded => 'Date Episode Added';
+
+  @override
+  String get librarySortPremiereDate => 'Premiere Date';
+
+  @override
+  String get librarySortRating => 'Rating';
+
+  @override
+  String get librarySortRuntime => 'Runtime';
+
+  @override
+  String get librarySortRandom => 'Random';
+
+  @override
+  String get librarySortCriticRating => 'Critic Rating';
+
+  @override
+  String get librarySortCommunityRating => 'Community Rating';
+
+  @override
+  String get librarySortMyRating => 'My Rating';
+
+  @override
+  String get librarySortLastPlayed => 'Last Played';
+
+  @override
+  String get librarySortPlayCount => 'Play Count';
+
+  @override
+  String get librarySortAlbumArtist => 'Album Artist';
+
+  @override
+  String get librarySortAlbum => 'Album';
+
+  @override
+  String get librarySortArtist => 'Artist';
+
+  @override
+  String get librarySortNumber => 'Number';
+
+  @override
+  String get librarySortGenre => 'Genre';
+
+  @override
+  String get librarySortFoldersFirst => 'Folders First';
+
+  @override
+  String get librarySortLength => 'Length';
+
+  @override
+  String get librarySortReleaseDate => 'Release Date';
+
+  @override
+  String get backToTheProgram => 'Back to the program';
+
+  @override
+  String get buttonValueOn => 'On';
+
+  @override
+  String get buttonValueOff => 'Off';
+
+  @override
+  String get videoQualityTitle => 'Picture quality';
+
+  @override
+  String get videoQualityRecordingOwnQuality =>
+      'A recording still being made plays at its own quality, so this can\'t change it now.';
+
+  @override
+  String get videoQualityDescription =>
+      'Automatic fits the picture to your connection: full quality at home, smaller when the connection is slow, and better again when it improves.';
+
+  @override
+  String get videoQualityAutomatic => 'Automatic (recommended)';
+
+  @override
+  String get videoQualityBest => 'Best available';
+
+  @override
+  String get videoQualityHigh => 'High (1080p)';
+
+  @override
+  String get videoQualityMedium => 'Medium (720p)';
+
+  @override
+  String get videoQualityLow => 'Low (480p)';
+
+  @override
+  String get videoQualityLowest => 'Lowest (360p)';
+
+  @override
+  String get videoQualityAutomaticDetail => 'Fits your connection by itself';
+
+  @override
+  String get videoQualityBestDetail =>
+      'The full picture, whatever the connection';
+
+  @override
+  String get videoQualityHighDetail => 'About 8 Mbit/s';
+
+  @override
+  String get videoQualityMediumDetail => 'About 4 Mbit/s';
+
+  @override
+  String get videoQualityLowDetail => 'About 2 Mbit/s, for a weak connection';
+
+  @override
+  String get videoQualityLowestDetail => 'About 1 Mbit/s, uses the least data';
+
+  @override
+  String get liveTvSettingsWhileGuideOpen => 'While the guide is open';
+
+  @override
+  String get liveTvSettingsGuideVideo => 'Guide video';
+
+  @override
+  String get liveTvSettingsGuideVideoDescription =>
+      'Where the channel you were watching keeps playing while you browse, and whether the channel you highlight is previewed too. All your TVs share this choice, and your phones and tablets share another.';
+
+  @override
+  String get liveTvSettingsGuideVideoBehind => 'Keep playing behind the guide';
+
+  @override
+  String get liveTvSettingsGuideVideoCorner => 'Keep playing in the corner';
+
+  @override
+  String get liveTvSettingsGuideVideoPreviewCorner =>
+      'Preview the highlighted channel in the corner';
+
+  @override
+  String get liveTvSettingsGuideVideoPreviewTuning =>
+      'Preview by tuning behind the guide';
+
+  @override
+  String get liveTvSettingsChannelsSubtitle =>
+      'Choose which channels appear in the Guide for everyone in your home, and star your favorites.';
+
+  @override
+  String get liveTvSettingsDuringPlayback => 'During playback';
+
+  @override
+  String get liveTvSettingsControlRow => 'The control row';
+
+  @override
+  String get liveTvSettingsControlRowSubtitle =>
+      'Press down while watching to bring up the controls under the progress bar. Which ones appear depends on what is playing. Change their order in Playback controls.';
+
+  @override
+  String get liveTvSettingsShowRecordButton => 'Show the Record button';
+
+  @override
+  String get liveTvSettingsShowRecordButtonSubtitle =>
+      'Turning this off only removes the button. You can still set a recording from the guide.';
+
+  @override
+  String get liveTvSettingsStatusBar => 'Status bar';
+
+  @override
+  String get liveTvSettingsHideStatusBarAfter => 'Hide the status bar after';
+
+  @override
+  String get liveTvSettingsHideStatusBarDescription =>
+      'The status bar stays while paused. The expanded detail closes after a minute with no press while something is playing.';
+
+  @override
+  String get liveTvSettingsSeconds3 => '3 seconds';
+
+  @override
+  String get liveTvSettingsSeconds5 => '5 seconds';
+
+  @override
+  String get liveTvSettingsSeconds8 => '8 seconds';
+
+  @override
+  String get liveTvSettingsNeverHideStatusBar => 'Never hide the status bar';
+
+  @override
+  String get liveTvSettingsNeverHideStatusBarSubtitle =>
+      'Only while VoiceOver or Switch Control is on: the status bar stays until you press a button. With them off it still hides by itself.';
+
+  @override
+  String get liveTvSettingsLeftRightChannels =>
+      'Left and right on the clickpad change channels';
+
+  @override
+  String get liveTvSettingsLeftRightChannelsSubtitle =>
+      'Off (the Apple TV standard): left and right skip 10 seconds instead. Back 10 s is always on the control row either way.';
+
+  @override
+  String get liveTvSettingsPlayer => 'Player';
+
+  @override
+  String get liveTvSettingsLivePlayer => 'Live TV player';
+
+  @override
+  String get liveTvSettingsLivePlayerDescription =>
+      'The status bar with show details and the Record button, or a simple full-screen player.';
+
+  @override
+  String get liveTvSettingsLivePlayerUnified =>
+      'Status bar with details and Record';
+
+  @override
+  String get liveTvSettingsLivePlayerSimple => 'Simple full-screen player';
+
+  @override
+  String get liveTvSettingsPlaybackControls => 'Playback controls';
+
+  @override
+  String get liveTvSettingsPlaybackControlsSubtitle =>
+      'The order of the buttons under the progress bar, for live TV, recordings and films. Subtitles and the others the remote has no button for come first.';
+
+  @override
+  String get liveTvSettingsDimFlashingLights => 'Dim Flashing Lights';
+
+  @override
+  String get liveTvSettingsDimFlashingLightsSubtitle =>
+      'The Apple TV can dim flashing lights in what you watch (Settings, Accessibility, Motion). It does not do this on antenna channels or on recordings of them.';
+
+  @override
+  String get liveTvSettingsSuggestions => 'Suggestions';
+
+  @override
+  String get liveTvChannelsChannelList => 'Channel list';
+
+  @override
+  String get liveTvChannelsWhatHidingDoes =>
+      'A channel you switch off leaves the Guide, channel up and down, and search for everyone in your home. Recordings from it stay in Recordings, and anything set to record keeps recording.';
+
+  @override
+  String get liveTvChannelsAdminOnly =>
+      'Only an administrator account can show or hide channels. You can still change your favorites.';
+
+  @override
+  String get liveTvChannelsFavoritesSubtitle =>
+      'Star the channels you watch most. The Guide can show just these.';
+
+  @override
+  String get liveTvChannelsJumpHint =>
+      'Press left on any channel to jump to a number or a name.';
+
+  @override
+  String get liveTvChannelsLoading => 'Getting the channels...';
+
+  @override
+  String get liveTvChannelsFailed =>
+      'The channels could not be loaded. Select to try again.';
+
+  @override
+  String liveTvChannelsShownOf(int shown, int total) {
+    return '$shown of $total channels shown in the Guide';
+  }
+
+  @override
+  String get liveTvChannelsCouldNotSave =>
+      'That change didn\'t save. Try again in a moment.';
+
+  @override
+  String get liveTvChannelsHidden => 'Hidden channels';
+
+  @override
+  String get liveTvChannelsShowingAndHiding => 'Showing and hiding';
+
+  @override
+  String get liveTvChannelsSwitchOffIntro =>
+      'Switch a channel off to hide it for everyone in your home.';
+
+  @override
+  String get liveTvChannelsStarIntro =>
+      'Select a channel to add or take away its star.';
+
+  @override
+  String get liveTvChannelsStateShown => 'shown';
+
+  @override
+  String get liveTvChannelsStateHidden => 'hidden';
+
+  @override
+  String get liveTvChannelsStateFavorite => 'favorite';
+
+  @override
+  String get liveTvChannelsStateNotFavorite => 'not a favorite';
+
+  @override
+  String get rescanTitle => 'Rescan antenna channels';
+
+  @override
+  String get rescanHubSubtitle =>
+      'Look for new antenna channels, and ones that have gone.';
+
+  @override
+  String get rescanExplanation =>
+      'Looks for antenna channels again. Takes a few minutes and needs the whole antenna. If anything is recording or being watched on antenna, you are told what would stop and asked before it starts. Channels found or lost are listed when it finishes.';
+
+  @override
+  String get rescanAction => 'Rescan';
+
+  @override
+  String get rescanNotNow => 'Not now';
+
+  @override
+  String get rescanChecking => 'Checking whether a rescan can start...';
+
+  @override
+  String get rescanDidNotStart => 'The rescan did not start';
+
+  @override
+  String get rescanTryAgain => 'Try again';
+
+  @override
+  String get rescanLooking => 'Looking for antenna channels...';
+
+  @override
+  String rescanPercentDone(int percent) {
+    return '$percent% done';
+  }
+
+  @override
+  String rescanFoundSoFar(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count channels found so far',
+      one: '1 channel found so far',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rescanCanLeave =>
+      'This takes a few minutes. You can leave this screen; the rescan carries on.';
+
+  @override
+  String get rescanLeave => 'Leave this screen';
+
+  @override
+  String get rescanFinished => 'Rescan finished';
+
+  @override
+  String get rescanDidNotFinish => 'The rescan did not finish';
+
+  @override
+  String get rescanNewChannels => 'New channels';
+
+  @override
+  String get rescanGoneChannels => 'Channels no longer found';
+
+  @override
+  String get rescanUnreachable =>
+      'The rescan could not be asked for just now. Try again in a moment.';
+
+  @override
+  String get rescanStopped =>
+      'The rescan stopped before it finished. Try again in a few minutes.';
+
+  @override
+  String get rescanLostTouch =>
+      'This screen lost touch with the rescan. It carries on; come back in a few minutes to see what it found.';
+
+  @override
+  String get rescanWarnTitle => 'Rescanning now stops these';
+
+  @override
+  String get rescanWarnRecordingNow => 'Recording now';
+
+  @override
+  String get rescanWarnStartingSoon => 'Starting soon';
+
+  @override
+  String get rescanWarnLiveTv => 'Live TV';
+
+  @override
+  String get rescanWarnUnnamed => 'A recording';
+
+  @override
+  String rescanWarnRecordingUntil(String time) {
+    return 'Stops now. It was recording until $time.';
+  }
+
+  @override
+  String rescanWarnStartsAt(String time) {
+    return 'Starts at $time, so it misses its start.';
+  }
+
+  @override
+  String get rescanWarnLiveTvNote =>
+      'Antenna live TV stops on every television until the rescan finishes, in a few minutes. Internet channels keep playing.';
+
+  @override
+  String get rescanWarnRecordingsUnknown =>
+      'The server could not list its recordings, so anything recording from the antenna stops too.';
+
+  @override
+  String rescanWarnBusyTuners(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count antenna tuners are in use. Whatever is using them stops.',
+      one: '1 antenna tuner is in use. Whatever is using it stops.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get rescanGoAhead => 'Stop them and rescan';
+
+  @override
+  String get navButtonOrder => 'Button order';
+
+  @override
+  String get navButtonOrderSubtitle =>
+      'Arrange the buttons in the menu, and turn each one on or off.';
+
+  @override
+  String get navShowLiveTv => 'Show Live TV';
+
+  @override
+  String get navShowLiveTvSubtitle =>
+      'Goes straight back to the channel you were watching. Only appears when live TV is set up.';
+
+  @override
+  String get navShowRecordings => 'Show Recordings';
+
+  @override
+  String get navShowRecordingsSubtitle =>
+      'Everything scheduled and everything already recorded. Only appears when live TV is set up.';
+
+  @override
+  String get navShowGuide => 'Show Guide';
+
+  @override
+  String get navShowGuideSubtitle =>
+      'Goes straight to the Guide. On to start with. Live TV also opens the Guide when nothing is playing, so you can turn this off to save room.';
+
+  @override
+  String get navOrderPutBack => 'Put back the way it started.';
+
+  @override
+  String get navOrderIntro => 'The order the menu\'s buttons appear in.';
+
+  @override
+  String get navOrderHowToMove =>
+      'Move one with the up and down arrows at the right of its row. The switch turns a button on or off without losing its place.';
+
+  @override
+  String get navOrderAlwaysLast => 'Always last';
+
+  @override
+  String get navOrderAlwaysLastSubtitle =>
+      'These two stay at the end. Settings is the one button that has to be in the same place every time, on every screen, for anyone who was never told where it is.';
+
+  @override
+  String get navOrderReset => 'Put the order back';
+
+  @override
+  String get navOrderResetSubtitle =>
+      'Returns every button to where it started. The on and off switches are left alone.';
+
+  @override
+  String get navOrderDragToMove => 'Drag to move';
+
+  @override
+  String get navOrderSwitchedOff => 'Switched off. It keeps its place here.';
+
+  @override
+  String get navOrderAlwaysShown => 'Always shown';
+
+  @override
+  String get navOrderMoveUp => 'Move up';
+
+  @override
+  String get navOrderMoveDown => 'Move down';
+
+  @override
+  String get aboutCheckUpdatesAutomatically =>
+      'Check for updates automatically';
+
+  @override
+  String get aboutCheckUpdatesAutomaticallySubtitle =>
+      'Look for a new release once a day and show a banner when one is available. Off by default, because this is the only request the app makes without being asked.';
+
+  @override
+  String get aboutSourceCodeSubtitle =>
+      'Free software under the GNU GPL v3 or later';
+
+  @override
+  String get aboutDiagnosticsAndLogging => 'Diagnostics & Logging';
+
+  @override
+  String get aboutDiagnosticsSubtitle =>
+      'Capture media, sign-in and network logs and send them as a report';
+
+  @override
+  String get homeExternalRows => 'External Home Rows';
+
+  @override
+  String get homeExternalRowsSubtitle =>
+      'Set up outside sources for Home Rows (e.g., Discover, IMDb, Letterboxd, and more!)';
+
+  @override
+  String get homeBackground => 'Home background';
+
+  @override
+  String get homeBehindSource => 'Plays behind Home';
+
+  @override
+  String get homeBehindSourceDescription =>
+      'What keeps playing behind Home, never keeping a channel from anyone else in your home.';
+
+  @override
+  String get homeBehindLastChannel => 'Last channel';
+
+  @override
+  String get homeBehindWhateverWasPlaying => 'Whatever was playing';
+
+  @override
+  String get homeBehindNothing => 'Nothing';
+
+  @override
+  String get homeBehindLastChannelDetail =>
+      'The last channel when Moon TV starts, and live TV when you go to Home from it. A film or a recording pauses.';
+
+  @override
+  String get homeBehindWhateverDetail =>
+      'The last channel when Moon TV starts, and whatever you were watching when you go to Home.';
+
+  @override
+  String get homeBehindNothingDetail =>
+      'Home on its own. What you were watching pauses.';
+
+  @override
+  String get homeBehindBrightness => 'Brightness behind Home';
+
+  @override
+  String get homeBehindDim => 'Dim';
+
+  @override
+  String get homeBehindBright => 'Bright';
+
+  @override
+  String get homeBehindSound => 'Sound behind Home';
+
+  @override
+  String get homeBehindLow => 'Low';
+
+  @override
+  String get homeTakeoverAfter => 'Item preview takes over after';
+
+  @override
+  String get homeTakeoverDescription =>
+      'Rest on a show or film this long and its picture fills the background.';
+
+  @override
+  String get homeSeconds2 => '2 seconds';
+
+  @override
+  String get homeSeconds4 => '4 seconds';
+
+  @override
+  String get watchForNotAvailable =>
+      'Searching for shows to record isn\'t available yet.';
+
+  @override
+  String get watchForSomethingWrong =>
+      'Something went wrong. Try again in a moment.';
+
+  @override
+  String get watchForOnNowComingUp => 'On now & coming up';
+
+  @override
+  String get watchForInYourLibrary => 'In your library';
+
+  @override
+  String get watchForElsewhere => 'Elsewhere';
+
+  @override
+  String get watchForNotAvailableYet => 'Not available yet';
+
+  @override
+  String get watchForNothingYet =>
+      'Nothing to watch for here yet. Try a show\'s name, or a team\'s.';
+
+  @override
+  String get watchForThisQuestion => 'Watch for this?';
+
+  @override
+  String get watchForItAction => 'Watch for it';
+
+  @override
+  String get audioPlayerPlaybackSpeed => 'PLAYBACK SPEED';
+
+  @override
+  String get audioPlayerSleepTimer => 'SLEEP TIMER';
+
+  @override
+  String get audioPlayerEndOfTrack => 'End of track';
+
+  @override
+  String get audioPlayerSaveQueue => 'Save queue as playlist';
+
+  @override
+  String get audioPlayerSaveFailed =>
+      'The playlist couldn\'t be saved. Try again in a moment.';
+
+  @override
+  String get audioPlayerMyPlaylist => 'My Playlist';
+
+  @override
+  String get audiobookSleepChosenTimer => 'chosen timer';
+
+  @override
+  String get audiobookSleepFinishedTitle => 'Sleep Timer Finished';
+
+  @override
+  String get audiobookSleepRestart => 'Restart Sleep Timer';
+
+  @override
+  String get audiobookSleepStopPlayback => 'Stop Playback';
+
+  @override
+  String get audiobookSleepAddCustom => 'Add Custom Value to Timer';
+
+  @override
+  String watchForQuery(String query) {
+    return 'Watch for \"$query\"';
+  }
+
+  @override
+  String audioPlayerMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String audioPlayerSaved(String name) {
+    return 'Saved \"$name\"';
+  }
+
+  @override
+  String audiobookSleepFinishedBody(String label) {
+    return 'Your sleep timer ($label) has finished. What would you like to do?';
+  }
+
+  @override
+  String get audioQualityLossless => 'Lossless';
+
+  @override
+  String get advancedPlaybackTitle => 'Advanced Playback';
+
+  @override
+  String get advancedPlaybackExternalPlayer => 'Open in External Player';
+
+  @override
+  String get extListsRefreshingTitle => 'Refreshing Lists';
+
+  @override
+  String get extListsRefreshingBody => 'Refreshing your lists...';
+
+  @override
+  String get extListsRefreshedAll =>
+      'Successfully refreshed all enabled lists.';
+
+  @override
+  String get extListsRefreshFailed =>
+      'Your lists couldn\'t be refreshed. Try again in a moment.';
+
+  @override
+  String get extListsMaintenance => 'Home Row Maintenance';
+
+  @override
+  String get extListsRefreshAll => 'Refresh All Enabled Lists';
+
+  @override
+  String get extListsRefreshAllSubtitle =>
+      'Force a full update of TMDB and fully custom lists cache.';
+
+  @override
+  String get extListsDisplay => 'External Home Row Display';
+
+  @override
+  String get extListsTypeBadges => 'Media type badges';
+
+  @override
+  String get extListsTypeBadgesSubtitle =>
+      'Show MOVIE / SERIES labels on external home-row cards';
+
+  @override
+  String get extListsConfigurations => 'External Home Row Configurations';
+
+  @override
+  String get extListsImdb => 'IMDb Lists';
+
+  @override
+  String get extListsImdbSubtitle =>
+      'Configure IMDb Top 250, Popular, and other charts.';
+
+  @override
+  String get extListsTmdb => 'TMDB Lists';
+
+  @override
+  String get extListsTmdbSubtitle =>
+      'Configure Popular, Top Rated, and Trending TMDB lists.';
+
+  @override
+  String get extListsTmdbNeedsKey =>
+      'TMDB lists are not set up for this home yet.';
+
+  @override
+  String get extListsUpcoming => 'Upcoming Calendars';
+
+  @override
+  String get extListsUpcomingSubtitle =>
+      'Toggle Upcoming Calendars from Radarr/Sonarr.';
+
+  @override
+  String get extListsDiscoverSubtitle => 'Choose the Discover rows on Home.';
+
+  @override
+  String get extListsWizard => 'Custom Home Rows Wizard';
+
+  @override
+  String get extListsWizardSubtitle =>
+      'ADVANCED: Configure customized home rows from a variety of sources.';
+
+  @override
+  String get extListsGettingList => 'Getting the list...';
+
+  @override
+  String get extListsPopularMovies => 'Popular Movies';
+
+  @override
+  String get extListsTopRatedMovies => 'Top Rated Movies';
+
+  @override
+  String get extListsNowPlayingMovies => 'Now Playing Movies';
+
+  @override
+  String get extListsUpcomingMovies => 'Upcoming Movies';
+
+  @override
+  String get extListsPopularTv => 'Popular TV';
+
+  @override
+  String get extListsTopRatedTv => 'Top Rated TV';
+
+  @override
+  String get extListsAiringTodayTv => 'Airing Today TV';
+
+  @override
+  String get extListsOnTheAirTv => 'On The Air TV';
+
+  @override
+  String get extListsTrendingMoviesDaily => 'Trending Movies (Daily)';
+
+  @override
+  String get extListsTrendingMoviesWeekly => 'Trending Movies (Weekly)';
+
+  @override
+  String get extListsTrendingTvDaily => 'Trending TV (Daily)';
+
+  @override
+  String get extListsTrendingTvWeekly => 'Trending TV (Weekly)';
+
+  @override
+  String get extListsTrendingAllWeekly => 'Trending All (Weekly)';
+
+  @override
+  String get extListsMergeCalendars => 'Merge Sonarr and Radarr Calendars?';
+
+  @override
+  String get extListsEnableRadarr => 'Enable Radarr\'s Upcoming Calendar';
+
+  @override
+  String get extListsCinemaReleases => 'Show Upcoming Cinema Releases';
+
+  @override
+  String get extListsDigitalReleases => 'Show Upcoming Digital Releases';
+
+  @override
+  String get extListsPhysicalReleases => 'Show Upcoming Physical Releases';
+
+  @override
+  String get extListsShowReleaseDate => 'Show Release Date on Home?';
+
+  @override
+  String get extListsEnableSonarr => 'Enable Sonarr\'s Upcoming Calendar';
+
+  @override
+  String get extListsEpisodeInfo => 'Display Episode Information?';
+
+  @override
+  String get extListsDiscoverRows => 'Discover Rows on Home';
+
+  @override
+  String get extListsDeleteRow => 'Delete Custom Row';
+
+  @override
+  String get extListsTypeList => 'List';
+
+  @override
+  String get extListsTypeFromUserId => 'List from User ID';
+
+  @override
+  String get extListsTypeFromUrl => 'List from URL';
+
+  @override
+  String get extListsTypeDiary => 'Diary';
+
+  @override
+  String get extListsTypeCompleteFilms => 'Complete Films';
+
+  @override
+  String get extListsTypeAwards => 'Awards/Events';
+
+  @override
+  String get extListsTypeMovieCollection => 'Movie Collection';
+
+  @override
+  String get extListsAddNewRow => 'Add a New Custom Home Row';
+
+  @override
+  String get extListsAddNewRowSubtitle =>
+      'Create a custom row from TMDB, Letterboxd, or MDBList.';
+
+  @override
+  String get extListsSavedRows => 'Saved Custom Home Rows';
+
+  @override
+  String get extListsCustomRow => 'Custom Row';
+
+  @override
+  String get extListsTypeFromTmdbList => 'List from TMDB List ID or URL';
+
+  @override
+  String get extListsTypeFromTmdbCollection =>
+      'Collection from TMDB Collection ID or URL';
+
+  @override
+  String get extListsDiscardTitle => 'Discard Changes?';
+
+  @override
+  String get extListsDiscardBody =>
+      'Unsaved changes, do you want to exit the wizard?';
+
+  @override
+  String get extListsNo => 'No';
+
+  @override
+  String get extListsYes => 'Yes';
+
+  @override
+  String get extListsRowNotLoaded => 'This row couldn\'t be loaded';
+
+  @override
+  String get extListsNothingFetched =>
+      'Nothing could be fetched from this address:';
+
+  @override
+  String get extListsCheckAddress => 'Check the address and try again.';
+
+  @override
+  String get extListsEditRow => 'Edit Custom Home Row';
+
+  @override
+  String get extListsAddRow => 'Add Custom Home Row';
+
+  @override
+  String get extListsSource => 'Source';
+
+  @override
+  String get extListsType => 'Type';
+
+  @override
+  String get extListsLetterboxdUsername => 'Letterboxd Username';
+
+  @override
+  String get extListsUsername => 'Username';
+
+  @override
+  String get extListsLetterboxdNeedsKey =>
+      'Letterboxd lists are not set up for this home yet.';
+
+  @override
+  String get extListsTmdbCollectionId => 'TMDB Collection ID or URL';
+
+  @override
+  String get extListsTmdbListId => 'TMDB List ID or URL';
+
+  @override
+  String get extListsMdblistUrl => 'MDBList URL';
+
+  @override
+  String get extListsMdblistUsername => 'MDBList Username';
+
+  @override
+  String get extListsListSlug => 'List Name (slug)';
+
+  @override
+  String get extListsMdblistNeedsKey =>
+      'MDBList lists need an MDBList API key. Add one in Settings first.';
+
+  @override
+  String get extListsSortBy => 'Sort By';
+
+  @override
+  String get extListsSortDefault => 'Default (When Added)';
+
+  @override
+  String get extListsSortFilmName => 'Film Name';
+
+  @override
+  String get extListsSortPopularity => 'Film Popularity';
+
+  @override
+  String get extListsSortReleaseDate => 'Release Date';
+
+  @override
+  String get extListsSortRating => 'Average Rating';
+
+  @override
+  String get extListsSortShuffle => 'Shuffle';
+
+  @override
+  String get extListsSortOrder => 'Sort Order';
+
+  @override
+  String get extListsAtoZ => 'A to Z';
+
+  @override
+  String get extListsZtoA => 'Z to A';
+
+  @override
+  String get extListsNewestFirst => 'Newest First';
+
+  @override
+  String get extListsEarliestFirst => 'Earliest First';
+
+  @override
+  String get extListsMostPopularFirst => 'Most Popular First';
+
+  @override
+  String get extListsLeastPopularFirst => 'Least Popular First';
+
+  @override
+  String get extListsHighestFirst => 'Highest First';
+
+  @override
+  String get extListsLowestFirst => 'Lowest First';
+
+  @override
+  String get extListsShowUserRatings => 'Show User Ratings?';
+
+  @override
+  String get extListsCustomName => 'Home Row Custom Name';
+
+  @override
+  String get extListsEnterRowName => 'Enter row name...';
+
+  @override
+  String get extListsDiscover => 'Discover Lists';
+
+  @override
+  String extListsFetchFailed(String title) {
+    return '$title couldn\'t be fetched. Try again in a moment.';
+  }
+
+  @override
+  String extListsDeleteConfirm(String name) {
+    return 'Are you sure you want to delete \"$name\"?';
+  }
+
+  @override
+  String get audioPlayerLyrics => 'Lyrics';
+
+  @override
+  String extListsFetching(String title) {
+    return 'Fetching $title';
+  }
+
+  @override
+  String liveControlWatchForTeam(String team) {
+    return 'Watch for $team';
+  }
+
+  @override
+  String liveControlWatchingForTeam(String team) {
+    return 'Watching for $team games';
+  }
+
+  @override
+  String liveControlWatchingTeam(String team) {
+    return 'Watching $team';
+  }
+
+  @override
+  String liveControlStopWatchingTeam(String team) {
+    return 'Stop watching $team?';
+  }
+
+  @override
+  String liveControlWatchForTeamSport(String team, String sport) {
+    return 'Watch for $team $sport';
+  }
+
+  @override
+  String liveControlWatchingTeamSport(String team, String sport) {
+    return 'Watching $team $sport';
+  }
+
+  @override
+  String liveControlStopWatchingTeamSport(String team, String sport) {
+    return 'Stop watching $team $sport?';
+  }
+
+  @override
+  String liveControlWatchingForTeamSport(String team, String sport) {
+    return 'Watching for $team $sport games';
+  }
+
+  @override
+  String liveControlStoppedWatchingForTeamSport(String team, String sport) {
+    return 'Stopped watching for $team $sport games';
+  }
+
+  @override
+  String liveControlTeamSport(String sport) {
+    String _temp0 = intl.Intl.selectLogic(sport, {
+      'football': 'football',
+      'basketball': 'basketball',
+      'hockey': 'hockey',
+      'baseball': 'baseball',
+      'soccer': 'soccer',
+      'softball': 'softball',
+      'volleyball': 'volleyball',
+      'lacrosse': 'lacrosse',
+      'golf': 'golf',
+      'tennis': 'tennis',
+      'rugby': 'rugby',
+      'cricket': 'cricket',
+      'wrestling': 'wrestling',
+      'field_hockey': 'field hockey',
+      'water_polo': 'water polo',
+      'beach_volleyball': 'beach volleyball',
+      'other': '$sport',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String liveControlTeamSportWomens(String sport) {
+    return 'women\'s $sport';
+  }
+
+  @override
+  String liveControlTeamSportMens(String sport) {
+    return 'men\'s $sport';
+  }
+
+  @override
+  String liveControlWatchingProgram(String name) {
+    return 'Watching for \"$name\"';
+  }
+
+  @override
+  String liveControlStopWatchingProgram(String name) {
+    return 'Stop watching for \"$name\"?';
+  }
+
+  @override
+  String liveControlStoppedWatchingForTeam(String team) {
+    return 'Stopped watching for $team games';
+  }
+
+  @override
+  String liveControlStoppedWatchingFor(String name) {
+    return 'Stopped watching for \"$name\"';
+  }
+
+  @override
+  String get liveControlStopWatchingFailed =>
+      'Couldn\'t stop watching right now. Try again in a moment.';
+
+  @override
+  String get liveControlWatchingValue => 'Watching';
+
+  @override
+  String get liveControlStopWatchingPrompt =>
+      'Press Select again to stop watching';
+
+  @override
+  String get liveControlRuleIsHousehold =>
+      'The household watches for this, so this profile can\'t stop it.';
+
+  @override
+  String get houseDeleteWatchedChoice =>
+      'Delete what\'s been watched, keep getting new episodes';
+
+  @override
+  String houseDeleteWatchedTitle(String name) {
+    return 'Delete the watched episodes of \"$name\"?';
+  }
+
+  @override
+  String houseDeleteWatchedEpisodes(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count episodes you\'ve watched, $size, go to Recently Deleted',
+      one: '1 episode you\'ve watched, $size, goes to Recently Deleted',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String houseDeleteWatchedKept(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count episodes stay: you haven\'t finished them yet, they\'re still arriving, or someone is watching one right now',
+      one:
+          '1 episode stays: you haven\'t finished it yet, it\'s still arriving, or someone is watching it right now',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get houseDeleteWatchedNothing =>
+      'You haven\'t finished any of it yet.';
+
+  @override
+  String houseDeleteWatchedOthersNotWatched(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count of these haven\'t been watched by $name yet',
+      one: '1 of these hasn\'t been watched by $name yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get houseDeleteWatchedKeepsComing =>
+      'New episodes keep coming to this house. The deleted ones won\'t come back unless you recover them.';
+
+  @override
+  String get houseDeleteWatchedConfirm => 'Delete watched';
+
+  @override
+  String houseDeleteWatchedDone(String name) {
+    return 'Deleted the watched episodes of \"$name\"';
+  }
+
+  @override
+  String get houseDeleteWatchedFailed =>
+      'Couldn\'t delete the watched episodes right now. Try again in a moment.';
+
+  @override
+  String get houseDeleteChoice => 'Delete everything and stop getting it';
+
+  @override
+  String houseDeleteTitle(String name) {
+    return 'Delete everything for \"$name\"?';
+  }
+
+  @override
+  String houseDeleteFiles(int count, String size) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files',
+      one: '1 file',
+    );
+    return '$_temp0, $size, go to Recently Deleted until room is needed';
+  }
+
+  @override
+  String houseDeleteRequests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count requests are canceled',
+      one: '1 request is canceled',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String houseDeleteDownloads(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count downloads on their way are stopped',
+      one: '1 download on its way is stopped',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String houseDeleteRecordings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count scheduled recordings are canceled',
+      one: '1 scheduled recording is canceled',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String houseDeleteRules(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recording rules are stopped',
+      one: '1 recording rule is stopped',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get houseDeleteNothingHere => 'Nothing of it is in this house now.';
+
+  @override
+  String get houseDeleteNeverAgain =>
+      'It won\'t be recorded, requested or delivered to this house again.';
+
+  @override
+  String get houseDeleteConfirm => 'Delete everything';
+
+  @override
+  String houseDeleteDone(String name) {
+    return 'Deleted everything for \"$name\"';
+  }
+
+  @override
+  String get houseDeleteStillWorking =>
+      'Still deleting. This can take a few minutes; you can keep watching. What has gone so far is in Recently Deleted.';
+
+  @override
+  String get houseDeleteFailed =>
+      'Couldn\'t delete everything right now. Try again in a moment.';
+
+  @override
+  String houseDeletePartly(String what) {
+    return 'Some of it couldn\'t be done: $what';
+  }
+
+  @override
+  String get liveControlPictures => 'Pictures';
+
+  @override
+  String get personalizationSounds => 'Sounds';
+
+  @override
+  String get personalizationSoundsSubtitle =>
+      'A short rising tone when you choose something or a menu opens, a falling one when you go back. Moving around makes no sound.';
+
+  @override
+  String get styleOledProtection => 'OLED protection';
+
+  @override
+  String get styleOledProtectionSubtitle =>
+      'Moves the menus, pages, messages and the screensaver\'s words by a pixel or two every few minutes. Channel Watch, Sky Watch and Space Watch drift slowly and dim a little after 45 minutes without a button press; weather radio and music dim after 20 minutes, and, with the screensaver off, the menus and the guide after 30. Films and other channels stay as they are.';
+
+  @override
+  String get homeRowsDisplayRewatchRow => 'Display Rewatch Row';
+
+  @override
+  String get homeRowsDisplayRewatchRowSubtitle =>
+      'Show Rewatch row in Home Sections';
+
+  @override
+  String get homeRowsDisplaySinceYouWatched => 'Display Since You Watched Rows';
+
+  @override
+  String get homeRowsDisplaySinceYouWatchedSubtitle =>
+      'Show and customize Since You Watched rows in Home Sections.';
+
+  @override
+  String get seasonalSurpriseSearchSubtitle =>
+      'Off, Automatic, or one effect you pick';
+
+  @override
+  String get automationSkipping => 'Skipping';
+
+  @override
+  String get automationSegmentCountdown => 'Show how much is left';
+
+  @override
+  String get automationSegmentAutoHide => 'Take the offer away after';
+
+  @override
+  String get automationSegmentAutoHideDescription =>
+      'How long the offer to skip waits on screen when you ignore it. Off leaves it up until the part it would skip has finished.';
+
+  @override
+  String get stillWatchingPromptDescription =>
+      'Ask whether you are still watching after a number of episodes in a row.';
+
+  @override
+  String get diagnosticsSendCrashReports => 'Send crash reports';
+
+  @override
+  String get entityCardNotOnTv => 'Not on TV right now';
+
+  @override
+  String get entityCardPressToStop => 'Press to stop';
+
+  @override
+  String get entityCardOptions => 'Change how this is recorded';
+
+  @override
+  String get entityCardRecordingNotAllowed =>
+      'Recording isn\'t available on this profile.';
+
+  @override
+  String get entityCardRequestNotAllowed =>
+      'Asking for this isn\'t available on this profile.';
+
+  @override
+  String get entityCardNothingToAskFor =>
+      'There\'s nothing to ask for here yet. It isn\'t on television and nobody has it.';
+
+  @override
+  String get entityCardOnlyRepeatsSoFar =>
+      'Only repeats are on for now, so nothing is set to record yet.';
+
+  @override
+  String entityCardNotOnTvThrough(String date) {
+    return 'Not on TV through $date';
+  }
+
+  @override
+  String get entityCardOnlyRepeatsForNow => 'Only repeats on for now';
+
+  @override
+  String entityCardOnlyRepeatsThrough(String date) {
+    return 'Only repeats on through $date';
+  }
+
+  @override
+  String get entityCardToday => 'Today';
+
+  @override
+  String get entityCardTomorrow => 'Tomorrow';
+
+  @override
+  String entityCardNextLine(String when, String time) {
+    return 'Next: $when $time';
+  }
+
+  @override
+  String get entityCardOnNow => 'On now';
+
+  @override
+  String entityCardOnNowOn(String channel) {
+    return 'On now on $channel';
+  }
+
+  @override
+  String entityCardTodayAt(String time) {
+    return 'Today $time';
+  }
+
+  @override
+  String entityCardTomorrowAt(String time) {
+    return 'Tomorrow $time';
+  }
+
+  @override
+  String entityCardNextDayAt(String day, String time) {
+    return 'Next $day $time';
+  }
+
+  @override
+  String get entityCardWatchingForNewEpisodes => 'Watching for new episodes';
+
+  @override
+  String get entityCardWatchForNewEpisodes => 'Watch for new episodes';
+
+  @override
+  String get entityCardOpen => 'Open';
+
+  @override
+  String get entityCardRecordingIt => 'Recording it';
+
+  @override
+  String get entityCardRecordIt => 'Record it';
+
+  @override
+  String get entityCardRequestItAgain => 'Request it again';
+
+  @override
+  String get entityCardRequestIt => 'Request it';
+
+  @override
+  String get entityCardWatchingForIt => 'Watching for it';
+
+  @override
+  String entityCardStoppedWatchingFor(String title) {
+    return 'Stopped watching for $title.';
+  }
+
+  @override
+  String entityCardWontBeRecorded(String title) {
+    return '$title won\'t be recorded.';
+  }
+
+  @override
+  String entityCardCanceledRequest(String title) {
+    return 'Canceled the request for $title.';
+  }
+
+  @override
+  String entityCardWatchingForNewEpisodesOf(String title) {
+    return 'Watching for new episodes of $title';
+  }
+
+  @override
+  String get entityCardWillRecordWhenOn => 'It will record when it is on.';
+
+  @override
+  String entityCardWatchingForTitle(String title) {
+    return 'Watching for $title';
+  }
+
+  @override
+  String get entityCardWillRecordWheneverOn =>
+      'It will record whenever it is on.';
+
+  @override
+  String entityCardRecordingTitle(String title) {
+    return 'Recording $title';
+  }
+
+  @override
+  String get entityCardJustThisOnce => 'Just this once, when it airs.';
+
+  @override
+  String get entityCardRequestedNotHereYet => 'Requested. Not here yet.';
+
+  @override
+  String get entityCardInRecordingManager =>
+      'It is in the Recording Manager, under Requested.';
+
+  @override
+  String entityCardMoreAirings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'and $count more times.',
+      one: 'and 1 more time.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get entityCardCannotStopHere =>
+      'You can take that off in the Recording Manager.';
+
+  @override
+  String get entityCardTryAgain =>
+      'Couldn\'t do that right now. Try again in a moment.';
+
+  @override
+  String get entityCardSetUpFailed =>
+      'Couldn\'t set that up right now. Try again in a moment.';
+
+  @override
+  String get playerSubtitleStyleHeading => 'How subtitles look';
+
+  @override
+  String get playerSubtitleSmaller => 'Smaller';
+
+  @override
+  String get playerSubtitleLarger => 'Larger';
+
+  @override
+  String get guideAllSports => 'All sports';
+
+  @override
+  String guideSportName(String sport) {
+    String _temp0 = intl.Intl.selectLogic(sport, {
+      'football': 'Football',
+      'basketball': 'Basketball',
+      'baseball': 'Baseball',
+      'hockey': 'Hockey',
+      'soccer': 'Soccer',
+      'golf': 'Golf',
+      'tennis': 'Tennis',
+      'racing': 'Racing',
+      'combat': 'Boxing and MMA',
+      'wrestling': 'Wrestling',
+      'volleyball': 'Volleyball',
+      'softball': 'Softball',
+      'lacrosse': 'Lacrosse',
+      'rugby': 'Rugby',
+      'cricket': 'Cricket',
+      'poker': 'Poker',
+      'rodeo': 'Rodeo',
+      'outdoors': 'Fishing and hunting',
+      'other': 'Other sports',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String guideSportsFilterLabel(String sport) {
+    return 'Sports: $sport';
+  }
+
+  @override
+  String guideSportCountSpoken(String sport, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count in the guide',
+      one: '1 in the guide',
+    );
+    return '$sport, $_temp0';
+  }
+
+  @override
+  String get carPlayListenTab => 'Listen';
+
+  @override
+  String get carPlayAntennaChannels => 'Antenna';
+
+  @override
+  String get carPlayInternetChannels => 'Internet';
+
+  @override
+  String get carPlayRecentlyRecorded => 'Recently recorded';
+
+  @override
+  String get carPlayAllBusyLong =>
+      'Everything that can play at once is busy. Try again when something stops.';
+
+  @override
+  String get carPlayAllBusyShort => 'Everything is busy right now';
+
+  @override
+  String get carPlayWontPlayLong =>
+      'This won\'t play right now. Try again in a moment.';
+
+  @override
+  String get carPlayWontPlayShort => 'Won\'t play right now';
+
+  @override
+  String carPlayTunerAskLong(String program, String channel) {
+    return '$program is about to record on $channel. To record it, this screen needs to change channel.';
+  }
+
+  @override
+  String carPlayTunerAskShort(String program) {
+    return '$program is about to record';
+  }
+
+  @override
+  String get carPlayTunerAskUnnamedLong =>
+      'A recording is about to start. To record it, this screen needs to change channel.';
+
+  @override
+  String get carPlayTunerAskUnnamedShort => 'A recording is about to start';
+
+  @override
+  String get carPlayTunerRecord => 'Record it (change channel)';
+
+  @override
+  String get carPlayTunerKeep => 'Keep watching (don\'t record)';
+
+  @override
+  String carPlayTunerYieldedLong(String program) {
+    return 'Recording $program. Choose another channel to keep watching.';
+  }
+
+  @override
+  String carPlayTunerYieldedShort(String program) {
+    return 'Recording $program';
+  }
+
+  @override
+  String get carPlayTunerYieldedUnnamed =>
+      'Something is recording now. Choose another channel to keep watching.';
+
+  @override
+  String get carPlayLoading => 'Loading';
+
+  @override
+  String get carPlayNothingHere => 'Nothing here yet';
+
+  @override
+  String get emulatorCoreSettingsNotDownloaded =>
+      'This core is not downloaded yet.';
+
+  @override
+  String get emulatorCoreSettingsUnreadable =>
+      'This core\'s settings cannot be read on this device. You can still reset them to defaults below.';
+
+  @override
+  String get emulatorCoreSettingsReadFailed =>
+      'Could not read this core\'s settings.';
+
+  @override
+  String get emulatorCoreSettingsSaveFailed => 'Could not save these settings.';
+
+  @override
+  String get emulatorCoreSettingsResetFailed =>
+      'Could not reset these settings.';
+
+  @override
+  String emulatorCoreSettingsTitle(String system) {
+    return '$system settings';
+  }
+
+  @override
+  String get emulatorCoreSettingsWarning =>
+      'These are the emulator core\'s own settings. Some combinations can stop a game from starting, or close the app while it runs. If something breaks, use Reset to defaults below.';
+
+  @override
+  String get diagnosticsReportSent => 'Report sent';
+
+  @override
+  String diagnosticsReportSentNamed(String fileName) {
+    return 'Report sent: $fileName';
+  }
+
+  @override
+  String get diagnosticsReportNotSent =>
+      'The report could not be sent. Try again in a moment.';
+
+  @override
+  String get diagnosticsLogsCopied => 'Logs copied to clipboard';
+
+  @override
+  String get diagnosticsEntryCopied => 'Entry copied to clipboard';
+
+  @override
+  String get diagnosticsLogsCleared => 'Logs cleared';
+
+  @override
+  String get diagnosticsAllCategories => 'All categories';
+
+  @override
+  String get diagnosticsLogging => 'Logging';
+
+  @override
+  String get diagnosticsEnableLogging => 'Enable diagnostic logging';
+
+  @override
+  String get diagnosticsEnableLoggingSubtitle =>
+      'Capture media, Discover sign-in, network and other diagnostics so they can be sent as a report.';
+
+  @override
+  String get diagnosticsSendCrashReportsSubtitle =>
+      'Save a report when the app crashes and send it to your own server the next time it connects. Nothing is sent anywhere else.';
+
+  @override
+  String get diagnosticsReports => 'Reports';
+
+  @override
+  String diagnosticsReportsCaptured(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Reports ($count entries captured)',
+      one: 'Reports (1 entry captured)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get diagnosticsSendReport => 'Send report to server';
+
+  @override
+  String get diagnosticsCopyAllLogs => 'Copy all logs';
+
+  @override
+  String get diagnosticsCopyAllLogsSubtitle =>
+      'Copy the full report to the clipboard.';
+
+  @override
+  String get diagnosticsClearLogs => 'Clear captured logs';
+
+  @override
+  String get diagnosticsClearLogsSubtitle =>
+      'Discard everything captured so far.';
+
+  @override
+  String get diagnosticsRecentLogs => 'Recent logs';
+
+  @override
+  String diagnosticsRecentLogsFiltered(int shown, int count) {
+    return 'Recent logs ($shown of $count)';
+  }
+
+  @override
+  String get diagnosticsFilter => 'Filter';
+
+  @override
+  String get diagnosticsEnableLoggingFirst =>
+      'Enable diagnostic logging first.';
+
+  @override
+  String get diagnosticsReportsNotTaken =>
+      'Your server cannot receive reports.';
+
+  @override
+  String get diagnosticsNoEntriesYet => 'No entries captured yet.';
+
+  @override
+  String get diagnosticsSendReportSubtitle =>
+      'Send the captured logs to your own server as a report.';
+
+  @override
+  String diagnosticsFilteredEmpty(String category, int total) {
+    return 'No $category entries. $total captured in other categories. Tap Filter to change.';
+  }
+
+  @override
+  String get diagnosticsNoLogEntries =>
+      'No log entries yet. Reproduce the issue, then send a report.';
+
+  @override
+  String get diagnosticsLoggingOff =>
+      'Logging is off. Turn it on, reproduce the issue, then send a report.';
+
+  @override
+  String get diagnosticsCategoryMedia => 'Media';
+
+  @override
+  String get diagnosticsCategoryDiscoverSignIn => 'Discover sign-in';
+
+  @override
+  String get diagnosticsCategorySync => 'Sync';
+
+  @override
+  String get audioPrefsRedetect => 'Re-detect & apply recommended';
+
+  @override
+  String get audioPrefsRedetectSubtitle =>
+      'Re-run audio detection and reset to the recommended settings.';
+
+  @override
+  String audioPrefsRedetected(String route) {
+    return 'Audio re-detected: $route';
+  }
+
+  @override
+  String get audioPrefsAudioStream => 'Audio Stream';
+
+  @override
+  String get audioPrefsAudioOutput => 'Audio Output';
+
+  @override
+  String get audioPrefsPassthroughSettings => 'Passthrough Settings';
+
+  @override
+  String get audioPrefsAdvanced => 'Advanced';
+
+  @override
+  String get phonesTabletsTitle => 'Phones and tablets';
+
+  @override
+  String get phonesTabletsSubtitle =>
+      'Watch this house\'s television away from home';
+
+  @override
+  String get phonesTabletsIntro =>
+      'Phones and tablets that can watch this house\'s television away from home.';
+
+  @override
+  String get phonesTabletsNone => 'None yet.';
+
+  @override
+  String get phonesTabletsAdd => 'Add a phone or tablet';
+
+  @override
+  String get phonesTabletsLooking =>
+      'Looking for the house\'s phones and tablets…';
+
+  @override
+  String get phonesTabletsWhichTitle => 'What are you adding?';
+
+  @override
+  String get phonesTabletsWhichMessage =>
+      'It gets a name here so you can tell it apart later.';
+
+  @override
+  String get phonesTabletsInUseNow => 'In use now';
+
+  @override
+  String get phonesTabletsNeverUsed => 'Never used';
+
+  @override
+  String get phonesTabletsLastUsedToday => 'Last used today';
+
+  @override
+  String get phonesTabletsLastUsedYesterday => 'Last used yesterday';
+
+  @override
+  String phonesTabletsLastUsedOn(String weekday) {
+    return 'Last used $weekday';
+  }
+
+  @override
+  String phonesTabletsLastUsedOnDate(int day, String month) {
+    return 'Last used $day $month';
+  }
+
+  @override
+  String phonesTabletsMonth(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'January',
+      '2': 'February',
+      '3': 'March',
+      '4': 'April',
+      '5': 'May',
+      '6': 'June',
+      '7': 'July',
+      '8': 'August',
+      '9': 'September',
+      '10': 'October',
+      '11': 'November',
+      '12': 'December',
+      'other': '$month',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String phonesTabletsRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String phonesTabletsRemoveMessage(String name) {
+    return '$name will no longer be able to watch away from home. It can be added again later.';
+  }
+
+  @override
+  String get phonesTabletsStep1 =>
+      '1. On the phone, open Moon TV, go to Settings, Connect to home.';
+
+  @override
+  String get phonesTabletsStep2 => '2. Point its camera at this code.';
+
+  @override
+  String get phonesTabletsOneUse =>
+      'This code works for two minutes and for one phone.';
+
+  @override
+  String phonesTabletsAddressLine(String host) {
+    return 'If the phone asks for the address, it is $host.';
+  }
+
+  @override
+  String get phonesTabletsRanOut =>
+      'The code ran out. Add the phone again for a new one.';
+
+  @override
+  String phonesTabletsAdded(String name) {
+    return '$name can now watch away from home. It uses this house\'s accounts and remembers where everyone left off.';
+  }
+
+  @override
+  String get phonesTabletsCodeForPhone =>
+      'The square code for the phone to read';
+
+  @override
+  String get playbackControlsWhereRecord => 'Live TV, when you may record';
+
+  @override
+  String get playbackControlsWhereUpNext => 'When something comes next';
+
+  @override
+  String get playbackControlsWhereStartOver => 'Once you are past the start';
+
+  @override
+  String get playbackControlsWhereSubtitles => 'When there are subtitles';
+
+  @override
+  String get playbackControlsWhereAudio =>
+      'When there is more than one soundtrack';
+
+  @override
+  String get playbackControlsWhereSeries => 'Episodes and recordings of a show';
+
+  @override
+  String get playbackControlsWhereFilm => 'Films';
+
+  @override
+  String get playbackControlsWhereEverything => 'Everything you watch';
+
+  @override
+  String get playbackControlsNoRemoteButton => 'No remote button does this';
+
+  @override
+  String get playbackControlsMoveHint => 'Up or Down to move. Press to let go.';
+
+  @override
+  String get playbackControlsIntro =>
+      'The buttons under the progress bar while something plays. The top row comes first and has the first focus; the bottom row repeats what the remote already does, and each of those shows its remote shortcut. When they all fit, they share one row in this order. Press a control to pick it up, then Up or Down to move it, across the rows too.';
+
+  @override
+  String get playbackControlsTopRow => 'Top row';
+
+  @override
+  String get playbackControlsBottomRow => 'Bottom row';
+
+  @override
+  String get playbackControlsReset => 'Put back the standard order';
+
+  @override
+  String get playbackControlsResetSubtitle =>
+      'Subtitles, Audio, Record and the others the remote has no button for on top; the play, skip and live controls below.';
+
+  @override
+  String get playbackControlsMove => 'Move';
+
+  @override
+  String get playbackControlsMoving => 'Moving';
+
+  @override
+  String playbackControlsMoveSpoken(String control) {
+    return '$control, Move';
+  }
+
+  @override
+  String get syncPlayWatchTogetherOptions => 'Watch Together Options';
+
+  @override
+  String get homeRowsRewatch => 'Rewatch';
+
+  @override
+  String get homeRowsRewatchSortByDescription =>
+      'Choose sorting method for completed items';
+
+  @override
+  String get homeRowsRewatchIncludeMovies => 'Include Movies';
+
+  @override
+  String get homeRowsRewatchIncludeMoviesSubtitle =>
+      'Show watched movies in the rewatch row';
+
+  @override
+  String get homeRowsRewatchIncludeShows => 'Include Shows';
+
+  @override
+  String get homeRowsRewatchIncludeShowsSubtitle =>
+      'Show watched TV shows in the rewatch row';
+
+  @override
+  String get homeRowsRewatchIncludeCollections => 'Include Collections';
+
+  @override
+  String get homeRowsRewatchIncludeCollectionsSubtitle =>
+      'Show watched collections in the rewatch row';
+
+  @override
+  String get homeRowsSinceYouWatched => 'Since You Watched';
+
+  @override
+  String get homeRowsSinceYouWatchedSourceDescription =>
+      'Choose where recommendations come from: Moon TV\'s own pick from your library, or similar titles from TMDB. Online recommendations need Discover to be set up.';
+
+  @override
+  String get homeRowsSinceYouWatchedSourceType => 'Source Type';
+
+  @override
+  String get homeRowsSinceYouWatchedSourceTypeDescription =>
+      'Choose type of items to recommend';
+
+  @override
+  String get homeRowsSinceYouWatchedSourceItem => 'Source Item';
+
+  @override
+  String get homeRowsSinceYouWatchedSourceItemDescription =>
+      'Choose which source item to base recommendations on';
+
+  @override
+  String get homeRowsSinceYouWatchedNumRows => 'Number of Rows to Add';
+
+  @override
+  String get homeRowsSinceYouWatchedNumRowsDescription =>
+      'Choose how many Since You Watched rows to display (1-5)';
+
+  @override
+  String get homeRowsSinceYouWatchedIncludeWatched =>
+      'Include Previously Watched';
+
+  @override
+  String get homeRowsSinceYouWatchedIncludeWatchedSubtitle =>
+      'Include watched items in recommendations';
+
+  @override
+  String get homeRowsStudiosLoadFailed =>
+      'Couldn\'t load the studios in your library. Try again in a moment.';
+
+  @override
+  String get homeRowsStudiosNone => 'No studios found in library.';
+
+  @override
+  String homeRowsStudiosSelectedCount(int selected, int total, int visible) {
+    return '$selected of $total selected ($visible visible)';
+  }
+
+  @override
+  String extListsSourceAndType(String source, String type) {
+    return 'Source: $source | Type: $type';
+  }
+
+  @override
+  String get homeTonightLabel => 'Tonight for you';
+
+  @override
+  String homeTonightGameOnNow(String game) {
+    return '$game, on now';
+  }
+
+  @override
+  String homeTonightGameOnNowChannel(String game, String channel) {
+    return '$game, on now ($channel)';
+  }
+
+  @override
+  String homeTonightGameLater(String game, String time) {
+    return '$game, at $time';
+  }
+
+  @override
+  String homeTonightGameLaterChannel(String game, String time, String channel) {
+    return '$game, at $time ($channel)';
+  }
+
+  @override
+  String homeTonightNewRecordings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new recordings',
+      one: '1 new recording',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String homeTonightArrived(String title) {
+    return '$title arrived';
+  }
+
+  @override
+  String homeTonightRecording(String title) {
+    return '$title is recording';
+  }
+
+  @override
+  String homeTonightRecordingMore(String title, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more',
+      one: '1 more',
+    );
+    return '$title and $_temp0 are recording';
+  }
+
+  @override
+  String get homeTonightSetting => 'Tonight for you';
+
+  @override
+  String get homeTonightSettingSubtitle =>
+      'One line at the top of Home with what matters tonight';
+
+  @override
+  String get recordingManagerRemoveRequest => 'Remove request';
+
+  @override
+  String get recordingManagerUntitled => 'Untitled';
+
+  @override
+  String get recordingManagerSearchAgain => 'Search again now';
+
+  @override
+  String get recordingManagerChangeSettings => 'Change settings';
+
+  @override
+  String recordingManagerCancelRequestTitle(String title) {
+    return 'Cancel the request for \"$title\"?';
+  }
+
+  @override
+  String get recordingManagerNoLongerRequested =>
+      'It will no longer be requested.';
+
+  @override
+  String get recordingManagerUnavailable =>
+      'Watching for shows by name isn\'t set up here yet.';
+
+  @override
+  String get recordingManagerNothingToRecord => 'Nothing is set to record yet.';
+
+  @override
+  String get recordingManagerNothingToRecordGuide =>
+      'Nothing is set to record yet. Choose a program in the Guide and press Record, or press Record while something is playing.';
+
+  @override
+  String get recordingManagerNothingWatchedFor =>
+      'You\'re not watching for anything yet. Search for a show and choose \"Watch for this\", or press Record while something is playing.';
+
+  @override
+  String get recordingManagerNothingRequested =>
+      'Nothing has been requested yet. To ask for a film or show that isn\'t here, find it in Search and choose Request.';
+
+  @override
+  String get recordingManagerRecordingHeading => 'Recording';
+
+  @override
+  String get recordingManagerRecordingSubtitle =>
+      'In order. The top one wins when two of these want to record at the same time.';
+
+  @override
+  String get recordingManagerArrived => 'Arrived';
+
+  @override
+  String get recordingManagerArrivedSubtitle =>
+      'Each one leaves this list once it has been played, or after a day.';
+
+  @override
+  String get recordingManagerOnTheWay => 'On the way';
+
+  @override
+  String get recordingManagerCancelRequest => 'Cancel request';
+
+  @override
+  String get recordingOptionsNewEpisodesOnly => 'New episodes only';
+
+  @override
+  String get recordingOptionsNewShowingsOnly => 'New showings only';
+
+  @override
+  String get recordingOptionsNewEpisodesAndRepeats =>
+      'New episodes and repeats';
+
+  @override
+  String get recordingOptionsNewShowingsAndRepeats =>
+      'New showings and repeats';
+
+  @override
+  String get recordingOptionsRecordFrom => 'Record from';
+
+  @override
+  String get recordingOptionsKeepLookingFor => 'Keep looking for';
+
+  @override
+  String get recordingOptionsKeepLookingForNote =>
+      'How long to keep watching the guide for this before giving up. Nothing already set to record is affected.';
+
+  @override
+  String get recordingOptionsQualityFloorNote =>
+      'A showing below this is left alone, even when it is the only one.';
+
+  @override
+  String get recordingOptionsOnlyWhenIts => 'Only when it\'s';
+
+  @override
+  String get recordingOptionsChannel => 'Channel';
+
+  @override
+  String get recordingOptionsAnyChannel => 'Any channel it airs on';
+
+  @override
+  String get recordingOptionsOneChannelOnly => 'One channel only';
+
+  @override
+  String recordingOptionsChannelOnly(String channel) {
+    return '$channel only';
+  }
+
+  @override
+  String get recordingOptionsKeepAtMost => 'Keep at most';
+
+  @override
+  String get recordingOptionsStartEarly => 'Start early';
+
+  @override
+  String get recordingOptionsStopLate => 'Keep recording after it ends';
+
+  @override
+  String get recordingOptionsPriority => 'Priority';
+
+  @override
+  String get recordingOptionsPriorityNote =>
+      'When two recordings clash at the same time, the higher one wins.';
+
+  @override
+  String get recordingOptionsCancelThisRequest => 'Cancel this request';
+
+  @override
+  String get recordingOptionsStopThisShow => 'Stop recording this show';
+
+  @override
+  String get recordingOptionsManageAll => 'Manage all recordings';
+
+  @override
+  String get recordingOptionsManageAllValue =>
+      'Everything being recorded, and the schedule';
+
+  @override
+  String get recordingOptionsRepeatsTitle => 'Record repeats too?';
+
+  @override
+  String recordingOptionsRepeatsKeeps(int keep) {
+    return 'This records every showing, including reruns, so a marathon channel can fill the schedule fast. It will keep the $keep most recent and delete older ones.';
+  }
+
+  @override
+  String get recordingOptionsRepeatsKeepsAll =>
+      'This records every showing, including reruns, so a marathon channel can fill the disk. Nothing is deleted automatically, because you chose to keep them all.';
+
+  @override
+  String get recordingOptionsRecordRepeats => 'Record repeats';
+
+  @override
+  String recordingOptionsStopTitle(String title) {
+    return 'Stop recording \"$title\"?';
+  }
+
+  @override
+  String get recordingOptionsStopMessage =>
+      'Nothing already recorded is deleted.';
+
+  @override
+  String get recordingOptionsStopRecording => 'Stop recording';
+
+  @override
+  String get recordingOptionsTitle => 'Recording options';
+
+  @override
+  String get recordSheetTonight => 'Tonight';
+
+  @override
+  String recordSheetWeekdayShort(String weekday) {
+    String _temp0 = intl.Intl.selectLogic(weekday, {
+      '1': 'Mon',
+      '2': 'Tue',
+      '3': 'Wed',
+      '4': 'Thu',
+      '5': 'Fri',
+      '6': 'Sat',
+      '7': 'Sun',
+      'other': '$weekday',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String recordSheetShowingThisChannel(String showing) {
+    return '$showing · this channel';
+  }
+
+  @override
+  String get recordSheetNothingChanges => 'Nothing changes';
+
+  @override
+  String get recordSheetFifteenMinutesMore => '15 minutes more';
+
+  @override
+  String get recordSheetStopEveryEpisode => 'Stop recording every episode';
+
+  @override
+  String get recordSheetKeepsRecorded => 'Keeps what has already been recorded';
+
+  @override
+  String get recordSheetSameName => 'More than one of these has this name';
+
+  @override
+  String get recordSheetWhereverBest => 'Wherever it airs best';
+
+  @override
+  String get programActionWatchInSmallPicture => 'Watch in the small picture';
+
+  @override
+  String get programActionAddToPictures => 'Add to the pictures';
+
+  @override
+  String get programActionWatchThisChannelNow => 'Watch this channel now';
+
+  @override
+  String programActionWatchChannelNow(String channel) {
+    return 'Watch $channel now';
+  }
+
+  @override
+  String get programActionThisChannel => 'this channel';
+
+  @override
+  String get programActionMoreOrLessLikeThis =>
+      'More like this / Less like this';
+
+  @override
+  String get programActionGoToTheChannel => 'Go to channel';
+
+  @override
+  String programActionGoToChannel(String channel) {
+    return 'Go to $channel';
+  }
+
+  @override
+  String seriesRequestFinishTitle(String title) {
+    return 'Finish $title';
+  }
+
+  @override
+  String seriesRequestBetterQualityTitle(String title) {
+    return 'Better quality for $title';
+  }
+
+  @override
+  String seriesRequestForAllEpisodes(int episodes) {
+    return 'For all $episodes episodes.';
+  }
+
+  @override
+  String get seriesRequestGetMissing => 'Get the episodes I\'m missing';
+
+  @override
+  String get seriesRequestNothingMissing =>
+      'Nothing is missing from the seasons this house has.';
+
+  @override
+  String get seriesRequestGetEvery => 'Get every episode';
+
+  @override
+  String get seriesRequestHasEvery => 'This house has every episode.';
+
+  @override
+  String get seriesRequestRequested => 'Requested.';
+
+  @override
+  String get seriesRequestNothingMore => 'Nothing more to ask for.';
+
+  @override
+  String get seriesRequestDidNotGoThrough =>
+      'That didn\'t go through. Try again later.';
+
+  @override
+  String requestQualityTitle(String title) {
+    return 'Request $title';
+  }
+
+  @override
+  String get requestQualityFullCopy => 'Send the full-quality copy';
+
+  @override
+  String get requestQualityNotSetUp =>
+      'Full quality isn\'t set up at this house yet.';
+
+  @override
+  String get requestQualityFitness => 'Put it in Fitness';
+
+  @override
+  String get requestQualityFitnessNote =>
+      'It goes in Fitness, not Movies or Shows.';
+
+  @override
+  String get readerThemeOriginal => 'Original';
+
+  @override
+  String get readerThemePaper => 'Paper';
+
+  @override
+  String get readerThemeQuiet => 'Quiet';
+
+  @override
+  String get readerThemeCalm => 'Calm';
+
+  @override
+  String get readerThemeNight => 'Night';
+
+  @override
+  String get readerFontSystem => 'System';
+
+  @override
+  String get readerFontSerif => 'Serif';
+
+  @override
+  String get readerFontSans => 'Sans';
+
+  @override
+  String get readerFontMono => 'Mono';
+
+  @override
+  String get readerJustify => 'Justify';
+
+  @override
+  String get readerBold => 'Bold';
+
+  @override
+  String get readerContents => 'Contents';
+
+  @override
+  String get readerReadingSettings => 'Reading settings';
+
+  @override
+  String get bookReaderHighlightSaved => 'Highlight saved';
+
+  @override
+  String get bookReaderNotOnAppleTv =>
+      'Reading books is not supported on Apple TV.';
+
+  @override
+  String get bookReaderLayoutSingle => 'Single';
+
+  @override
+  String get bookReaderLayoutTwoPage => 'Two-page';
+
+  @override
+  String get bookReaderRightToLeft => 'Right to left (manga)';
+
+  @override
+  String get bookReaderLeftToRight => 'Left to right';
+
+  @override
+  String get bookReaderThumbnails => 'Thumbnails';
+
+  @override
+  String get bookReaderInvertColors => 'Invert colors';
+
+  @override
+  String bookReaderAboutMinutes(int minutes) {
+    return '~$minutes min';
+  }
+
+  @override
+  String get bookReaderSearchInDocument => 'Search in document';
+
+  @override
+  String get bookReaderHighlight => 'Highlight';
+
+  @override
+  String audiobookTimelineBookmark(int number, String label) {
+    return 'Bookmark $number: $label';
+  }
+
+  @override
+  String audiobookTimelineNote(String body) {
+    return 'Note: $body';
+  }
+
+  @override
+  String get controllerUnassigned => 'Unassigned';
+
+  @override
+  String get controllerTestAnalog => 'Analog';
+
+  @override
+  String get controllerTestDigital => 'Digital';
+
+  @override
+  String get controllerTestTitle => 'Controller test';
+
+  @override
+  String get controllerTestLeftStick => 'Left stick';
+
+  @override
+  String get controllerTestRightStick => 'Right stick';
+
+  @override
+  String get controllerTestLastButton => 'Last button';
+
+  @override
+  String get controllerTestKeepHolding => 'Keep holding B to go back...';
+
+  @override
+  String get controllerTestHoldToGoBack =>
+      'Hold B to go back      [ no paddles or light guns ]';
+
+  @override
+  String get controllerTestDpad => 'D-pad';
+
+  @override
+  String get controllerTestReportedAsButtons => 'reported as buttons';
+
+  @override
+  String get controllerTestNoButtonYet => 'No button pressed yet.';
+
+  @override
+  String controllerTestButton(String button) {
+    return 'Button $button';
+  }
+
+  @override
+  String controllerTestButtonNamed(String button, String label) {
+    return 'Button $button ($label)';
+  }
+
+  @override
+  String controllerTestSnap(String position) {
+    return 'snap $position';
+  }
+
+  @override
+  String gamePlayerPlaybackError(String error) {
+    return 'Playback error: $error';
+  }
+
+  @override
+  String get gamePlayerRemoteIsController =>
+      'No game controller connected, so the remote is the controller.';
+
+  @override
+  String get gamesNotOnThisServer => 'This server does not support games.';
+
+  @override
+  String get gamePlayerSystemNotYet => 'This system is not supported yet.';
+
+  @override
+  String get gamePlayerSystemNotOnDevice =>
+      'This system is not supported on this device.';
+
+  @override
+  String get gamePlayerCoreNotInstalled =>
+      'The core for this system is not installed. Add it in Settings > Playback > Emulator Cores.';
+
+  @override
+  String get gameNotFound => 'Game not found.';
+
+  @override
+  String get gamePlayerDownloading => 'Downloading...';
+
+  @override
+  String gamePlayerBadFileName(String detail) {
+    return 'This game has an invalid file name and cannot be downloaded. ($detail)';
+  }
+
+  @override
+  String gamePlayerBadBiosName(String detail) {
+    return 'A required BIOS file has an invalid name and cannot be downloaded. ($detail)';
+  }
+
+  @override
+  String get gamePlayerStarting => 'Starting...';
+
+  @override
+  String get gamePlayerArchiveNotSupported =>
+      'This archive format is not supported.';
+
+  @override
+  String get gamePlayerInstallingSystemFiles => 'Installing system files...';
+
+  @override
+  String get gamePlayerSystemFilesFailed =>
+      'The system files for this core could not be installed. Check your connection and try again.';
+
+  @override
+  String get gamePlayerCoreNotIncluded =>
+      'The core for this system is not included in this build.';
+
+  @override
+  String get gamePlayerCoreNotStarting =>
+      'The native emulator core for this game is not starting.';
+
+  @override
+  String gamePlayerCouldNotStart(String detail) {
+    return 'Could not start this game. ($detail)';
+  }
+
+  @override
+  String get gamePlayerArchiveBadName =>
+      'The downloaded archive contains an unusable file name.';
+
+  @override
+  String get gamePlayerKeepPlaying => 'Keep playing';
+
+  @override
+  String get gamePlayerSaveAndExit => 'Save & exit';
+
+  @override
+  String get gamePlayerExitGame => 'Exit game';
+
+  @override
+  String get gamePlayerKeepEditing => 'Keep editing';
+
+  @override
+  String get gamePlayerPressStart => 'Press Start';
+
+  @override
+  String get gamePlayerPressSelect => 'Press Select';
+
+  @override
+  String get gamePlayerFastForwardOn => 'Fast-forward: On';
+
+  @override
+  String get gamePlayerFastForwardOff => 'Fast-forward: Off';
+
+  @override
+  String get gamePlayerControllerMapping => 'Controller mapping';
+
+  @override
+  String get gamePlayerResetEmulatorSettings => 'Reset emulator settings';
+
+  @override
+  String get gamePlayerSettingsUnreadable =>
+      'Saved settings could not be read; not overwriting them.';
+
+  @override
+  String get gamePlayerSettingNotSaved =>
+      'Setting applied for now, but not saved.';
+
+  @override
+  String get gamePlayerCouldNotSaveState => 'Could not save state.';
+
+  @override
+  String get gamePlayerSaveFailedStillPlaying =>
+      'Could not save state. Still playing.';
+
+  @override
+  String get gamePlayerCouldNotLoadState => 'Could not load state.';
+
+  @override
+  String get gamePlayerRestartUnavailable =>
+      'Restart is not available for this core.';
+
+  @override
+  String get gamePlayerCouldNotRestart => 'Could not restart.';
+
+  @override
+  String get gamePlayerCouldNotResetSettings =>
+      'Could not reset emulator settings.';
+
+  @override
+  String get gamePlayerCouldNotLoadSettings =>
+      'Could not load emulator settings.';
+
+  @override
+  String gamePlayerGamepad(String id) {
+    return 'Gamepad $id';
+  }
+
+  @override
+  String get gamePlayerAssignmentsUnreadable =>
+      'Saved player assignments could not be read; not overwriting them.';
+
+  @override
+  String get gamePlayerAssignmentNotSaved =>
+      'Player assignment applied for now, but not saved.';
+
+  @override
+  String get gamePlayerCouldNotVerifyPlayerOne =>
+      'Could not verify whether Player 1 currently has a connected controller.';
+
+  @override
+  String get gamePlayerRemoteAsPlayerOne =>
+      'The remote will play as Player 1, which is very limited.';
+
+  @override
+  String get gamePlayerKeyboardAsPlayerOne =>
+      'The keyboard will play as Player 1, which is very limited.';
+
+  @override
+  String get gamePlayerNoInputForPlayerOne =>
+      'Player 1 will have no input at all.';
+
+  @override
+  String get gamePlayerAssignedControllerMissing =>
+      'Player 1\'s assigned controller is not connected, but another gamepad is.';
+
+  @override
+  String get gamePlayerGamepadNotAssigned =>
+      'You have a gamepad connected, but none is assigned to Player 1.';
+
+  @override
+  String get gamePlayerUseRemote => 'Use the remote for Player 1';
+
+  @override
+  String get gamePlayerUseKeyboard => 'Use the keyboard for Player 1';
+
+  @override
+  String get gamePlayerLeaveVacant => 'Leave with Player 1 vacant';
+
+  @override
+  String get gamePlayerLeaveAnyway => 'Leave anyway';
+
+  @override
+  String get gamePlayerMappingUnreadable =>
+      'Saved mapping could not be read; not overwriting it.';
+
+  @override
+  String get gamePlayerButtonNotSaved =>
+      'Button saved for now, but not for next time.';
+
+  @override
+  String get gamePlayerControllerTypeUnsupported =>
+      'Controller type not supported by this core.';
+
+  @override
+  String get gamePlayerControllerTypeNotSaved =>
+      'Controller type applied for now, but not saved.';
+
+  @override
+  String get gamePlayerCopiedNotSaved => 'Copied for now, but not saved.';
+
+  @override
+  String gamePlayerCopiedSomeNotSaved(int failed, int total) {
+    return 'Copied, but $failed of $total pads were not saved.';
+  }
+
+  @override
+  String get gamePlayerSettingsAdvice =>
+      'The emulator settings may be reached below. You can reset to defaults and/or change them to try and fix it (e.g. RDP Plugin setting).';
+
+  @override
+  String get gamePlayerSwitchIfNoHelp =>
+      'If that does not help, open the game\'s details screen and switch it to \"EmulatorJS (WebView)\".';
+
+  @override
+  String get gamePlayerSettingsLockedSwitch =>
+      'This core\'s settings cannot be changed on this device. Open the game\'s details screen and switch it to \"EmulatorJS (WebView)\".';
+
+  @override
+  String get gamePlayerSettingsLockedNoOther =>
+      'This core\'s settings cannot be changed on this device, and this game has no other player here.';
+
+  @override
+  String get gamePlayerSwitchIfFailing =>
+      'Open the game\'s details screen and switch it to \"EmulatorJS (WebView)\" if this keeps failing.';
+
+  @override
+  String get gamePlayerConnectController =>
+      'Connect a Bluetooth game controller to play.';
+
+  @override
+  String get gamePlayerPlayerOneUnavailable => 'Player 1 unavailable';
+
+  @override
+  String get gamePlayerExitQuestion =>
+      'Exit this game? Progress since the last save will be lost.';
+
+  @override
+  String get tryAgainButton => 'Try again';
+
+  @override
+  String controllerMappingPlayer(int number) {
+    return 'Player $number';
+  }
+
+  @override
+  String controllerMappingPlayerPinned(int number) {
+    return 'Player $number · pinned';
+  }
+
+  @override
+  String controllerMappingPlayerPinnedInTitle(int number) {
+    return 'Player $number, pinned';
+  }
+
+  @override
+  String get controllerMappingMenuAndNavigation => 'Menu & navigation';
+
+  @override
+  String get controllerMappingAndroidGamepad => 'Android gamepad';
+
+  @override
+  String get controllerMappingAutoType => 'Auto (Core default)';
+
+  @override
+  String get controllerMappingAutoTypeSubtitle =>
+      'Let the core choose its default layout';
+
+  @override
+  String get controllerMappingSnapOff => 'Off (analog)';
+
+  @override
+  String get controllerMappingSnapEightWay => '8-way';
+
+  @override
+  String get controllerMappingSnapFourWay => '4-way';
+
+  @override
+  String controllerMappingSnapThisGame(String snap) {
+    return '$snap - this game only';
+  }
+
+  @override
+  String controllerMappingSnapThisGameAndController(String snap) {
+    return '$snap - this game and controller';
+  }
+
+  @override
+  String get controllerMappingDefaultLayout => 'Default layout';
+
+  @override
+  String get controllerMappingCustomisedThisGame => 'Customised for this game';
+
+  @override
+  String get controllerMappingCustomisedEveryGame =>
+      'Customised for every game';
+
+  @override
+  String controllerMappingButtonLegend(String legend) {
+    return 'Button $legend';
+  }
+
+  @override
+  String get controllerMappingDpadUp => 'D-pad up';
+
+  @override
+  String get controllerMappingDpadDown => 'D-pad down';
+
+  @override
+  String get controllerMappingDpadLeft => 'D-pad left';
+
+  @override
+  String get controllerMappingDpadRight => 'D-pad right';
+
+  @override
+  String get controllerMappingDpadCentre => 'D-pad centre';
+
+  @override
+  String get controllerMappingEnter => 'Enter';
+
+  @override
+  String get controllerMappingEscape => 'Escape';
+
+  @override
+  String get controllerMappingCaptions => 'Captions';
+
+  @override
+  String get controllerMappingLeftTriggerL2 => 'Left trigger (L2)';
+
+  @override
+  String get controllerMappingRightTriggerR2 => 'Right trigger (R2)';
+
+  @override
+  String controllerMappingKeyCode(int code) {
+    return 'Key code $code';
+  }
+
+  @override
+  String get controllerMappingACross => 'A / Cross';
+
+  @override
+  String get controllerMappingBCircle => 'B / Circle';
+
+  @override
+  String get controllerMappingXSquare => 'X / Square';
+
+  @override
+  String get controllerMappingYTriangle => 'Y / Triangle';
+
+  @override
+  String get controllerMappingLeftBumper => 'Left bumper';
+
+  @override
+  String get controllerMappingRightBumper => 'Right bumper';
+
+  @override
+  String get controllerMappingLeftTrigger => 'Left trigger';
+
+  @override
+  String get controllerMappingRightTrigger => 'Right trigger';
+
+  @override
+  String get controllerMappingBackSelect => 'Back / Select';
+
+  @override
+  String get controllerMappingStartMenu => 'Start / Menu';
+
+  @override
+  String get controllerMappingLeftStickClick => 'Left stick click';
+
+  @override
+  String get controllerMappingRightStickClick => 'Right stick click';
+
+  @override
+  String get controllerMappingTouchpad => 'Touchpad';
+
+  @override
+  String get controllerMappingDisconnectedController =>
+      'a disconnected controller';
+
+  @override
+  String get controllerMappingConnectController =>
+      'Connect a physical controller to change its mapping.';
+
+  @override
+  String get controllerMappingSelectedController => 'selected controller';
+
+  @override
+  String controllerMappingCopyQuestion(String source, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Copy $source mapping and core controller type to $count other controller profiles?\n\nThis copies Android button keycodes and this core\'s selected layout. Use only with compatible controller layouts; analog axes are not copied.',
+      one:
+          'Copy $source mapping and core controller type to 1 other controller profile?\n\nThis copies Android button keycodes and this core\'s selected layout. Use only with compatible controller layouts; analog axes are not copied.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get controllerMappingCopyMappings => 'Copy mappings';
+
+  @override
+  String get controllerMappingThisController => 'this controller';
+
+  @override
+  String controllerMappingResetQuestion(String device) {
+    return 'Reset $device to the default button layout for this game?\n\nOnly this game and this controller change. Your other games keep their buttons, and this core\'s controller type and stick snap are not touched.';
+  }
+
+  @override
+  String get controllerMappingResetButtons => 'Reset buttons';
+
+  @override
+  String controllerMappingPressToBind(String button) {
+    return 'Press the physical button to bind to $button.';
+  }
+
+  @override
+  String controllerMappingPressToBindNamed(String description, String button) {
+    return 'Press the physical button to bind to $description ($button).';
+  }
+
+  @override
+  String controllerMappingWillSwap(String name) {
+    return 'Currently $name; they will swap';
+  }
+
+  @override
+  String get controllerMappingPlayerAssignment => 'Player assignment';
+
+  @override
+  String get controllerMappingCoreControllerType => 'Core controller type';
+
+  @override
+  String get controllerMappingCopyToAllNone =>
+      'Copy mapping to all controllers (none)';
+
+  @override
+  String get controllerMappingCopyToAll => 'Copy mapping to all controllers';
+
+  @override
+  String get controllerMappingCopyNeedsPlayer =>
+      'Select a controller that holds a player slot';
+
+  @override
+  String controllerMappingOtherProfiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count other profiles',
+      one: '1 other profile',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get controllerMappingTestController => 'Test controller';
+
+  @override
+  String get controllerMappingTestControllerSubtitle =>
+      'Live axis and button readout';
+
+  @override
+  String get controllerMappingStickSnap => 'Stick snap';
+
+  @override
+  String get controllerMappingResetGame => 'Reset this game to defaults';
+
+  @override
+  String get gameDetailLoadFailed =>
+      'This game couldn\'t be loaded. Try again in a moment.';
+
+  @override
+  String get gameDetailPlayerNotChanged =>
+      'The player couldn\'t be changed. Try again in a moment.';
+
+  @override
+  String gameDetailMoreIn(String system) {
+    return 'More in $system';
+  }
+
+  @override
+  String gameDetailPlayers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count players',
+      one: '1 player',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get gameDetailSaveFound => 'Save found';
+
+  @override
+  String get gameDetailBiosRequired => 'BIOS required';
+
+  @override
+  String gameDetailNativeCorePill(String core) {
+    return 'Native core · $core';
+  }
+
+  @override
+  String get gameDetailGenre => 'Genre';
+
+  @override
+  String get gameDetailDeveloper => 'Developer';
+
+  @override
+  String get gameDetailPublisher => 'Publisher';
+
+  @override
+  String get gameDetailFranchise => 'Franchise';
+
+  @override
+  String get gameDetailYear => 'Year';
+
+  @override
+  String get gameDetailRegion => 'Region';
+
+  @override
+  String get gameDetailRating => 'Rating';
+
+  @override
+  String get gameDetailFile => 'File';
+
+  @override
+  String get gameDetailSize => 'Size';
+
+  @override
+  String get gameDetailCore => 'Core';
+
+  @override
+  String get gameDetailSaveFoundShort => 'Found';
+
+  @override
+  String gameDetailRecommendedCore(String core) {
+    return 'Recommended: $core';
+  }
+
+  @override
+  String gameDetailCoreSpoken(String core) {
+    return 'Core, $core';
+  }
+
+  @override
+  String get gameDetailNativeCore => 'Native core';
+
+  @override
+  String gameDetailNotValidated(String core) {
+    return 'This archive is not validated for $core and may not launch correctly.';
+  }
+
+  @override
+  String get gameDetailChoosePlayer => 'Choose player';
+
+  @override
+  String gameDetailRecommendedTag(String core) {
+    return '$core (Recommended)';
+  }
+
+  @override
+  String get videoPlaybackDecodingRendering => 'Decoding & Rendering';
+
+  @override
+  String get recordActionRecordThisShowing => 'Record this showing';
+
+  @override
+  String get recordActionRecordThisGame => 'Record this game';
+
+  @override
+  String get recordActionKeepRecordingIfLong =>
+      'Keep recording if it runs long';
+
+  @override
+  String recordActionWatchForEveryTime(String title) {
+    return 'Watch for \"$title\" every time';
+  }
+
+  @override
+  String recordActionWatchForTeam(String team) {
+    return 'Watch for every $team game';
+  }
+
+  @override
+  String recordActionWatchForTeamSport(String team, String sport) {
+    return 'Watch for every $team $sport game';
+  }
+
+  @override
+  String get recordActionMoreOptions => 'More options';
+
+  @override
+  String get recordActionMoreOptionsSubLabel => 'Change how this is recorded';
+
+  @override
+  String get recordActionManageInRecordingManager =>
+      'Manage in Recording Manager';
+
+  @override
+  String get recordActionCalmNotRecorded => 'CALM! TV isn\'t recorded.';
+
+  @override
+  String get recordActionProfileCannotRecord =>
+      'This profile can\'t set recordings.';
+
+  @override
+  String get homeRowMoviesComingSoon => 'Movies Coming Soon';
+
+  @override
+  String get homeRowShowsComingSoon => 'Shows Coming Soon';
+
+  @override
+  String get homeRowUpcomingReleases => 'Upcoming Releases';
+
+  @override
+  String get homeRowSinceYouWatched => 'Since you watched';
+
+  @override
+  String homeRowFavoriteKind(String kind) {
+    return 'Favorite $kind';
+  }
+
+  @override
+  String homeRowNextEpisodeDateAndNumber(
+    String date,
+    String season,
+    String episode,
+  ) {
+    return 'Next Episode: $date (S$season:E$episode)';
+  }
+
+  @override
+  String homeRowNextEpisodeDate(String date) {
+    return 'Next Episode: $date';
+  }
+
+  @override
+  String homeRowNextEpisodeNumber(String season, String episode) {
+    return 'Next Episode: (S$season:E$episode)';
+  }
+
+  @override
+  String homeRowMonthShort(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'Jan.',
+      '2': 'Feb.',
+      '3': 'Mar.',
+      '4': 'Apr.',
+      '5': 'May',
+      '6': 'Jun.',
+      '7': 'Jul.',
+      '8': 'Aug.',
+      '9': 'Sep.',
+      '10': 'Oct.',
+      '11': 'Nov.',
+      '12': 'Dec.',
+      'other': '$month',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String homeRowDateOrdinal(String month, int day, String suffix) {
+    String _temp0 = intl.Intl.selectLogic(suffix, {
+      'st': 'st',
+      'nd': 'nd',
+      'rd': 'rd',
+      'other': 'th',
+    });
+    return '$month $day$_temp0';
+  }
+
+  @override
+  String get searchRecentSearches => 'Recent searches';
+
+  @override
+  String searchToRequestCount(int count) {
+    return 'To request: $count';
+  }
+
+  @override
+  String searchOnTvOrRequestCount(int count) {
+    return 'On TV or to request: $count';
+  }
+
+  @override
+  String get searchRequestsUnavailable =>
+      'Couldn\'t check what can be requested just now.';
+
+  @override
+  String searchEverywhereFor(String query) {
+    return 'Search everywhere for “$query”';
+  }
+
+  @override
+  String searchOnTvCount(int count) {
+    return 'On TV: $count';
+  }
+
+  @override
+  String get searchTeamTakeOffInManager =>
+      'You can take that off in the Recording Manager.';
+
+  @override
+  String get searchTeamCouldNotDo =>
+      'Couldn\'t do that right now. Try again in a moment.';
+
+  @override
+  String searchTeamStopped(String team) {
+    return 'Stopped watching for $team games.';
+  }
+
+  @override
+  String get searchTeamCouldNotSetUp =>
+      'Couldn\'t set that up right now. Try again in a moment.';
+
+  @override
+  String searchTeamWatching(String team) {
+    return 'Watching for every $team game.';
+  }
+
+  @override
+  String get guideCouldNotSave => 'Couldn\'t save that right now.';
+
+  @override
+  String guideMonthShort(String month) {
+    String _temp0 = intl.Intl.selectLogic(month, {
+      '1': 'Jan',
+      '2': 'Feb',
+      '3': 'Mar',
+      '4': 'Apr',
+      '5': 'May',
+      '6': 'Jun',
+      '7': 'Jul',
+      '8': 'Aug',
+      '9': 'Sep',
+      '10': 'Oct',
+      '11': 'Nov',
+      '12': 'Dec',
+      'other': '$month',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String guideDateShort(String weekday, String month, int day) {
+    return '$weekday, $month $day';
+  }
+
+  @override
+  String get guideHighlightToPreview => 'Highlight a channel to preview it';
+
+  @override
+  String get guideNothingPlaying => 'Nothing playing';
+
+  @override
+  String guideNowWatching(String channel) {
+    return 'Now watching $channel';
+  }
+
+  @override
+  String guideNowWatchingProgram(String channel, String program, String time) {
+    return 'Now watching $channel · $program · ends $time';
+  }
+
+  @override
+  String guideFilterStillLooking(String filter) {
+    return 'Still looking through the channels for $filter.';
+  }
+
+  @override
+  String guideFilterNothingFits(String filter) {
+    return 'Nothing in these hours fits $filter.';
+  }
+
+  @override
+  String get guideShowAllChannels => 'Show all channels';
+
+  @override
+  String guideFilterChannelCount(String filter, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count channels',
+      one: '1 channel',
+    );
+    return '$filter  ·  $_temp0';
+  }
+
+  @override
+  String get streamInfoChannel => 'Channel';
+
+  @override
+  String get streamInfoProgram => 'Program';
+
+  @override
+  String get streamInfoQualityChanges => 'Quality changes';
+
+  @override
+  String get streamInfoSmoothQualityChanges => 'Smooth quality changes';
+
+  @override
+  String get streamInfoUsual => 'Usual';
+
+  @override
+  String get streamInfoPlaying => 'Playing';
+
+  @override
+  String get streamInfoBuffering => 'Buffering';
+
+  @override
+  String get streamInfoDuration => 'Duration';
+
+  @override
+  String liveRecordChipTooltip(String status) {
+    return 'Record: $status';
+  }
+
+  @override
+  String get liveTvCategorySubtitleTv =>
+      'Guide video, channels, controls, status bar';
+
+  @override
+  String get liveTvCategorySubtitleTouch =>
+      'Guide video, channels, Record button';
+
+  @override
+  String get playbackControlsShowHeading => 'Which controls show';
+
+  @override
+  String get playbackControlsSixNote =>
+      'On the TV each row shows six. The rest are under More, at the end of the top row.';
+
+  @override
+  String get calmLiveStartBehindTitle => 'Stay 3 minutes behind live';
+
+  @override
+  String get calmLiveStartBehindDescription =>
+      'After the first break, stay 3 minutes behind live so CALM! covers every break from its start. If you go back to live, the next break is like the first one, and CALM! moves you 3 minutes behind again. Off: you go back to live after each break, and each break starts with a minute or two of commercials.';
+
+  @override
+  String get extListsTileSubtitle =>
+      'Choose lists from outside your library to show on Home.';
+
+  @override
+  String liveControlBackSeconds(int seconds) {
+    return 'Back $seconds s';
+  }
+
+  @override
+  String liveControlForwardSeconds(int seconds) {
+    return 'Forward $seconds s';
+  }
+
+  @override
+  String get settingsSkipBackLengthDescriptionTv =>
+      'How far one skip back goes in films, shows, live TV, recordings and audiobooks: the Back button under the progress bar, a tap of Left over the picture and your remote\'s skip back.';
+
+  @override
+  String get settingsSkipForwardLengthDescriptionTv =>
+      'How far one skip forward goes in films, shows, live TV, recordings and audiobooks: the Forward button under the progress bar, a tap of Right over the picture and your remote\'s skip forward.';
+
+  @override
+  String get episodeRatingsNeedsAdditional =>
+      'Show ratings on individual episodes. This needs Additional Ratings to be on.';
+
+  @override
+  String get clockDisplaySubtitle => 'Show the time in the menu.';
+
+  @override
+  String get homeRowsSameShape => 'Same picture shape for every row';
+
+  @override
+  String get homeRowsSameShapeSubtitle =>
+      'On: every row uses the shape below. Off: each row uses the shape you choose for it.';
+
+  @override
+  String get homeRowsSharedShape => 'Picture shape for every row';
+
+  @override
+  String get whosWatchingPinTitle => 'Ask for a Profile\'s PIN';
+
+  @override
+  String get whosWatchingPinDescription =>
+      'When choosing who is watching asks for the PIN of the profile you open. Opening a grown-up\'s profile, the administrator\'s included, from a kids\' or guest profile always asks. A profile without a PIN never asks.';
+
+  @override
+  String get whosWatchingPinAlways => 'Always';
+
+  @override
+  String get whosWatchingPinLeavingKids => 'Only when leaving a kids\' profile';
+
+  @override
+  String get requestsScreenTitle => 'Requests';
+
+  @override
+  String get settingsSyncAlwaysTitle => 'Settings kept in step';
+
+  @override
+  String get settingsSyncAlwaysSubtitle =>
+      'Your settings follow you to your other devices on this home\'s library. A change made while a device was away is sent when it is back.';
+
+  @override
+  String get requestsEnableTitle => 'Request Films and Shows';
+
+  @override
+  String get requestsEnableSubtitle =>
+      'Ask for films and shows this home does not have yet, from a Requests button in the menu.';
+
+  @override
+  String get requestsUnavailable =>
+      'Requesting films and shows is not switched on for this home.';
+
+  @override
+  String get osdButtonsTvNote =>
+      'In every player, the buttons switched on here show under the progress bar, in the order set here once you change it. Chapters and Cast & Crew show when what is playing has them, Speed and Favorite for films, shows and recordings, Watch Together while you are in a group. Cast & Crew, Zoom, Info, Favorite and Watch Together start off.';
+
+  @override
+  String get playbackControlsWherePlayerButtons =>
+      'Films, shows, recordings and live TV, when it is switched on in Player Buttons';
+
+  @override
+  String get liveControlSpeed => 'Speed';
+
+  @override
+  String get liveControlZoom => 'Zoom';
+
+  @override
+  String get liveControlInfo => 'Info';
+
+  @override
+  String get planeWatchTitle => 'Sky Watch';
+
+  @override
+  String get planeWatchRowSubtitle =>
+      'What channel 1.3 shows first, its zoom, and the names on its map';
+
+  @override
+  String get planeWatchIntro =>
+      'For everyone in the house. A change shows on the channel within a few seconds.';
+
+  @override
+  String get planeWatchEmergencies => 'Emergencies first';
+
+  @override
+  String get planeWatchEmergenciesSubtitle =>
+      'An aircraft that says it is in trouble comes before every other';
+
+  @override
+  String get planeWatchFollow => 'Zoom in on what\'s near';
+
+  @override
+  String get planeWatchFollowSubtitle => 'Off shows the whole map all the time';
+
+  @override
+  String get planeWatchFewNames => 'Fewer names on the map';
+
+  @override
+  String get spaceWatchTitle => 'Space Watch';
+
+  @override
+  String get spaceWatchRowSubtitle =>
+      'Tips for seeing and photographing the northern lights, and its quiet line';
+
+  @override
+  String get spaceWatchThisDevice => 'This device';
+
+  @override
+  String get spaceWatchLineTitle => 'Northern lights line';
+
+  @override
+  String get spaceWatchLineSubtitle =>
+      'One quiet line here, once a night at most, when the lights are overhead and the sky is clear. Never during a weather alert.';
+
+  @override
+  String get spaceWatchForTheHouse => 'For everyone in the house';
+
+  @override
+  String get spaceWatchSatellites => 'Uncrewed satellites';
+
+  @override
+  String get spaceWatchFigures => 'Lines between the stars';
+
+  @override
+  String get spaceWatchHouseLine => 'Northern lights line, every device';
+
+  @override
+  String get spaceWatchHouseLineSubtitle =>
+      'Off here turns it off on every device';
+
+  @override
+  String get spaceWatchNotSaved =>
+      'That could not be saved. Try again in a moment.';
+
+  @override
+  String get spaceWatchSeeHeader => 'Seeing the northern lights';
+
+  @override
+  String get spaceWatchPhotoHeader => 'Photos with your iPhone';
+
+  @override
+  String get shipWatchTitle => 'Channel Watch';
+
+  @override
+  String get shipWatchRowSubtitle =>
+      'Home, the points boats are timed to, and the ferry landings on channel 1.1';
+
+  @override
+  String get shipWatchIntro =>
+      'Where Channel Watch draws home and the places it times boats to. A change shows on the channel within a few seconds, for everyone in the house.';
+
+  @override
+  String get shipWatchLoading => 'Loading the places';
+
+  @override
+  String get shipWatchCouldNotLoad =>
+      'Channel Watch\'s places could not be read. Try again in a moment.';
+
+  @override
+  String get shipWatchTryAgain => 'Try again';
+
+  @override
+  String get shipWatchHomeHeader => 'Home';
+
+  @override
+  String get shipWatchHomeNote =>
+      'Distances on the channel are measured from here, and the closest boats are listed first.';
+
+  @override
+  String get shipWatchSetHome => 'Set home';
+
+  @override
+  String get shipWatchTargetsHeader => 'Points boats are timed to';
+
+  @override
+  String shipWatchTargetsNote(int max) {
+    return 'A boat heading for one shows \"Reaches the point in so many minutes\". Up to $max.';
+  }
+
+  @override
+  String get shipWatchAddPoint => 'Add a point';
+
+  @override
+  String shipWatchPointsFull(int max) {
+    return '$max points is the most. Remove one to add another.';
+  }
+
+  @override
+  String shipWatchLandingsHeader(String ferry) {
+    return '$ferry landings';
+  }
+
+  @override
+  String get shipWatchLandingsHeaderPlain => 'Car ferry landings';
+
+  @override
+  String get shipWatchLandingsNote =>
+      'Where the car ferry loads. They come from the map; move one only if the ramp is somewhere else.';
+
+  @override
+  String shipWatchReachedWithin(String point, String distance) {
+    return '$point · reached within $distance';
+  }
+
+  @override
+  String get shipWatchMovedHere => 'Moved or renamed here';
+
+  @override
+  String get shipWatchHelpRow => 'How to find coordinates';
+
+  @override
+  String get shipWatchHelpRowSubtitle =>
+      'In Apple Maps or Google Maps, or where you are standing';
+
+  @override
+  String get shipWatchTvPhoneTip =>
+      'Easier on a phone: open Moon TV on your iPhone, go to Settings, Live TV, Channel Watch, and paste the place from Maps.';
+
+  @override
+  String get shipWatchNewPoint => 'New point';
+
+  @override
+  String get shipWatchName => 'Name';
+
+  @override
+  String get shipWatchNameHint => 'For example, The dock';
+
+  @override
+  String shipWatchNameNote(String name, int max) {
+    return 'Shown on the map and in \"Reaches $name in 6 min\". Up to $max characters.';
+  }
+
+  @override
+  String get shipWatchWhere => 'Where';
+
+  @override
+  String get shipWatchCoordinates => 'Coordinates';
+
+  @override
+  String shipWatchCoordinatesHint(String example) {
+    return '$example';
+  }
+
+  @override
+  String shipWatchFormatHelp(String example) {
+    return 'Latitude first, then longitude. North is positive, west is negative: this map is around $example.';
+  }
+
+  @override
+  String shipWatchFormatsAccepted(
+    String hemispheres,
+    String degreesMinutesSeconds,
+  ) {
+    return 'You can also paste $hemispheres, or $degreesMinutesSeconds, or a link from Apple Maps or Google Maps.';
+  }
+
+  @override
+  String shipWatchReadAs(String lat, String lon) {
+    return 'Read as latitude $lat, longitude $lon';
+  }
+
+  @override
+  String get shipWatchProblemNeedTwo =>
+      'Two numbers are needed: latitude, then longitude.';
+
+  @override
+  String get shipWatchProblemShortLink =>
+      'That short link has no coordinates in it. Open it in Maps, then copy the coordinates instead.';
+
+  @override
+  String shipWatchProblemNotUnderstood(String example) {
+    return 'That doesn\'t look like coordinates. Try $example.';
+  }
+
+  @override
+  String get shipWatchProblemBadMinutes => 'Minutes and seconds go up to 59.';
+
+  @override
+  String get shipWatchProblemOutOfRange =>
+      'Latitude goes from -90 to 90, and longitude from -180 to 180.';
+
+  @override
+  String shipWatchAdviceMissingMinus(String lon) {
+    return 'That is on the other side of the world. Did you mean $lon? A west longitude has a minus sign.';
+  }
+
+  @override
+  String shipWatchAdviceMissingMinusLatitude(String lat) {
+    return 'Did you mean $lat? A south latitude has a minus sign.';
+  }
+
+  @override
+  String shipWatchAdviceSwapped(String point) {
+    return 'Those look the wrong way round. Did you mean $point?';
+  }
+
+  @override
+  String shipWatchAdviceOutside(String area) {
+    return 'That place is outside the Channel Watch map ($area).';
+  }
+
+  @override
+  String shipWatchUseSuggestion(String point) {
+    return 'Use $point';
+  }
+
+  @override
+  String get shipWatchShowOnMap => 'Show on the map';
+
+  @override
+  String get shipWatchPreviewFailed => 'The map could not be drawn just now.';
+
+  @override
+  String shipWatchPreviewLabel(String name) {
+    return 'The Channel Watch map around $name';
+  }
+
+  @override
+  String get shipWatchReachedHeader => 'Counts as reached within';
+
+  @override
+  String shipWatchMetersFeet(int meters, int feet) {
+    return '$meters m (about $feet ft)';
+  }
+
+  @override
+  String get shipWatchLatitude => 'Latitude';
+
+  @override
+  String get shipWatchLongitude => 'Longitude';
+
+  @override
+  String get shipWatchMinus => 'Minus';
+
+  @override
+  String get shipWatchDelete => 'Delete';
+
+  @override
+  String get shipWatchSave => 'Save';
+
+  @override
+  String get shipWatchSaved =>
+      'Saved. Channel Watch shows it within a few seconds.';
+
+  @override
+  String get shipWatchRemove => 'Remove this point';
+
+  @override
+  String get shipWatchMoveUp => 'Move up';
+
+  @override
+  String get shipWatchMoveDown => 'Move down';
+
+  @override
+  String get shipWatchPutBack => 'Put back the original place';
+
+  @override
+  String get shipWatchNeedPlace => 'Enter where it is first.';
+
+  @override
+  String get shipWatchNeedFix => 'Fix the place first.';
+
+  @override
+  String get shipWatchCouldNotSave =>
+      'Not saved: Channel Watch could not be reached. Try again in a moment.';
+
+  @override
+  String get shipWatchHelpTitle => 'How to find coordinates';
+
+  @override
+  String get shipWatchHelpAppleMaps =>
+      'Apple Maps: touch and hold the spot to drop a pin, then swipe up on the pin\'s card. The coordinates are on it; touch them to copy.';
+
+  @override
+  String get shipWatchHelpGoogleMaps =>
+      'Google Maps: touch and hold the spot to drop a pin. The coordinates show in the search box at the top; touch them to copy.';
+
+  @override
+  String get shipWatchHelpShare =>
+      'Or share the place and copy the link: a link from Apple Maps or Google Maps works too. A short link (one that starts maps.app.goo.gl) has no coordinates in it.';
+
+  @override
+  String get shipWatchHelpPaste =>
+      'Then paste here. Moon TV shows what it read, and the place on the map, before you save.';
+
+  @override
+  String get shipWatchHelpTv =>
+      'On the Apple TV, type the two numbers with the number pad, or do it on your iPhone instead.';
+}

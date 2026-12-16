@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+  Home Screen widgets (round 13): the App Group carries the app's snapshot to
+  ios/MoonTVWidgets, and the shared Keychain group the authorisation. The
+  app's own group is listed FIRST so it stays the default: the sign-in the
+  app already keeps in the Keychain is not moved. Neither needs Apple to
+  grant anything; automatic signing registers the group.
+-->
+<!--
+  Emergency alert notifications (2026-11-18; the server scripts
+  docs/EMERGENCY-ALERTS-API.md 7): aps-environment (Time Sensitive waits; see
+  below). "development" here: development-signed builds get sandbox
+  APNs, and the App Store export replaces it with the distribution
+  profile's "production" (tool/app_store/archive.sh checks the exported
+  app says production). Neither needs Apple to grant anything: the Push
+  Notifications and Time Sensitive Notifications capabilities on the
+  com.moontv.app identifier, and profiles made after they were turned on.
+-->
+<dict>
+	<key>aps-environment</key>
+	<string>development</string>
+	<!-- com.apple.developer.usernotifications.time-sensitive (true) goes
+	     here once the owner ticks "Time Sensitive Notifications" on com.moontv.app
+	     in the developer portal and the profiles are made again: the App
+	     Store Connect API cannot turn that capability on (2026-11-18), so no
+	     profile carries it yet, and claiming it would fail the export. Until
+	     then iOS delivers a "time-sensitive" push as an ordinary one. -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.moontv.app</string>
+	</array>
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)com.moontv.app</string>
+		<string>$(AppIdentifierPrefix)com.moontv.app.shared</string>
+	</array>
+	<key>com.apple.developer.networking.multicast</key>
+	<true/>
+	<key>com.apple.developer.carplay-audio</key>
+	<true/>
+</dict>
+</plist>

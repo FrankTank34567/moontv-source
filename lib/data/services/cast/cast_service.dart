@@ -1,0 +1,282 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:logger/logger.dart';
+
+import '../../models/aggregated_item.dart';
+import '../log_service.dart';
+import 'cast_provider.dart';
+import 'cast_target.dart';
+import 'cast_transport_controls.dart';
+import 'native_airplay_channel.dart';
+import 'native_dlna_channel.dart';
+
+class CastService {
+  final List<CastProvider> _providers;
+  final NativeDlnaChannel? _nativeDlna;
+  void Function(CastTarget)? _discoverySink;
+  static final Logger _logger = Logger();
+  final List<StreamSubscription<Map<String, dynamic>>> _nativeEventSubscriptions = [];
+  final ValueNotifier<CastTargetKind?> activeKindNotifier = ValueNotifier(null);
+  final ValueNotifier<CastTarget?> activeTargetNotifier = ValueNotifier(null);
+  final ValueNotifier<AggregatedItem?> castItemNotifier = ValueNotifier(null);
+  final ValueNotifier<String?> remoteStateNotifier = ValueNotifier(null);
+  final ValueNotifier<int> remotePositionNotifier = ValueNotifier(0);
+  final ValueNotifier<double?> remoteVolumeNotifier = ValueNotifier(null);
+
+  /// Latest receiver-side failure. A load request reports success as soon as
+  /// it is issued, so a receiver that cant play the stream has no other way to
+  /// say so. The mini player shows the message and clears it.
+  final ValueNotifier<String?> remoteErrorNotifier = ValueNotifier(null);
+
+  CastService(
+    this._providers, {
+    NativeDlnaChannel? nativeDlna,
+    NativeAirPlayChannel? nativeAirPlay,
+  }) : _nativeDlna = nativeDlna {
+    if (nativeDlna != null) {
+      _nativeEventSubscriptions.add(
+        nativeDlna.dlnaEventStream().listen(
+          (e) => _handleNativeEvent(e, 'dlna', CastTargetKind.dlna),
+          onError: (e, st) =>
+              _logger.w('DLNA event stream error', error: e, stackTrace: st),
+        ),
+      );
+    }
+    if (nativeAirPlay != null) {
+      _nativeEventSubscriptions.add(
+        nativeAirPlay.airPlayEventStream().listen(
+          (e) => _handleNativeEvent(e, 'airPlay', CastTargetKind.airPlay),
+          onError: (e, st) =>
+              _logger.w('AirPlay event stream error', error: e, stackTrace: st),
+        ),
+      );
+    }
+  }
+
+  void _handleNativeEvent(
+    Map<String, dynamic> event,
+    String expectedKind,
+    CastTargetKind castKind,
+  ) {
+    final kind = event['kind'] as String?;
+    if (kind != expectedKind) return;
+    final state = event['state'] as String?;
+    switch (state) {
+      case 'connected':
+        activeKindNotifier.value = castKind;
+        remoteStateNotifier.value = null;
+        if (castKind == CastTargetKind.dlna) {
+          _refreshVolume(castKind);
+        }
+      case 'disconnected':
+        if (activeKindNotifier.value == castKind) {
+          activeKindNotifier.value = null;
+          activeTargetNotifier.value = null;
+          castItemNotifier.value = null;
+          remoteStateNotifier.value = null;
+          remotePositionNotifier.value = 0;
+          remoteVolumeNotifier.value = null;
+        }
+      case 'playing' || 'paused' || 'buffering' || 'idle':
+        remoteStateNotifier.value = state;
+        remotePositionNotifier.value = (event['positionTicks'] as int?) ?? 0;
+      case 'probe':
+        // One line per step of a native hand-off, so a phone's report says
+        // where it stopped (the owner 2026-11-06: "only does audio", and the
+        // report had no line past PlaybackInfo).
+        castDiag(
+          'MTV-AIRPLAY ${event['step'] ?? '-'} ${event['detail'] ?? ''}',
+          level: LogLevel.info,
+        );
+      case 'error':
+        castDiag(
+          'receiver error (${castKind.name}): '
+          '${event['message'] ?? 'unknown'}',
+          level: LogLevel.warning,
+        );
+        if (activeKindNotifier.value == castKind) {
+          remoteErrorNotifier.value =
+              event['message'] as String? ?? 'Playback failed on the receiver';
+        }
+      case 'deviceFound':
+        _discoverySink?.call(_targetFromEvent(event, castKind));
+    }
+  }
+
+  Future<void> _refreshVolume(CastTargetKind kind) async {
+    try {
+      remoteVolumeNotifier.value = await getVolume(kind);
+    } catch (_) {
+      remoteVolumeNotifier.value = null;
+    }
+  }
+
+  CastTargetKind? get activeKind => activeKindNotifier.value;
+
+  /// The provider of type [T], for a screen that needs what only it knows
+  /// (the AirPlay relay's state for the words after a failed hand-off).
+  T? providerOf<T extends CastProvider>() {
+    for (final p in _providers) {
+      if (p is T) return p;
+    }
+    return null;
+  }
+
+  void setActiveKind(CastTargetKind? kind) {
+    activeKindNotifier.value = kind;
+  }
+
+  /// Streams cast targets as they are found, keeping the native scan running
+  /// until the listener cancels. A single one-shot scan returns before mDNS
+  /// (Cast) and SSDP (DLNA) renderers have answered, so discovery must stay
+  /// open: this emits an initial snapshot from every provider, then forwards
+  /// `deviceFound` events (via [_handleNativeEvent]) for as long as the picker
+  /// is listening.
+  Stream<CastTarget> discoverTargetsStreamed(AggregatedItem item) {
+    late final StreamController<CastTarget> controller;
+    final seen = <String>{};
+
+    void emit(CastTarget target) {
+      if (target.id.isEmpty) return;
+      final key = '${target.kind.name}:${target.id}';
+      if (seen.add(key) && !controller.isClosed) {
+        controller.add(target);
+      }
+    }
+
+    void start() {
+      _discoverySink = emit;
+      _nativeDlna?.startDlnaDiscovery().catchError(
+            (e, st) =>
+                _logger.w('Failed to start DLNA discovery', error: e, stackTrace: st),
+          );
+
+      for (final provider in _providers) {
+        provider.discoverTargets(item).then((targets) {
+          targets.forEach(emit);
+        }).catchError((e, st) {
+          _logger.w('Cast provider snapshot discovery failed',
+              error: e, stackTrace: st);
+        });
+      }
+    }
+
+    void stop() {
+      if (identical(_discoverySink, emit)) _discoverySink = null;
+      _nativeDlna?.stopDlnaDiscovery().catchError(
+            (e, st) =>
+                _logger.w('Failed to stop DLNA discovery', error: e, stackTrace: st),
+          );
+    }
+
+    controller = StreamController<CastTarget>(onListen: start, onCancel: stop);
+    return controller.stream;
+  }
+
+  CastTarget _targetFromEvent(Map<String, dynamic> event, CastTargetKind kind) {
+    return CastTarget(
+      id: event['id']?.toString() ?? '',
+      kind: kind,
+      title: event['title']?.toString() ?? '',
+      subtitle: event['subtitle']?.toString() ?? '',
+    );
+  }
+
+  Future<void> playToTarget(
+    CastTarget target, {
+    required AggregatedItem item,
+    List<AggregatedItem>? queueItems,
+    int? startPositionTicks,
+    String? mediaSourceId,
+    int? audioStreamIndex,
+    int? subtitleStreamIndex,
+  }) async {
+    final provider = _providers.firstWhere(
+      (p) => p.supportedKinds.contains(target.kind),
+      orElse: () => throw StateError('No cast provider found for target'),
+    );
+    castDiag(
+      'playToTarget ${target.kind.name} "${target.title}" item=${item.id} '
+      'audio=$audioStreamIndex subtitle=$subtitleStreamIndex '
+      'source=$mediaSourceId',
+    );
+    await provider.playToTarget(
+      target,
+      item: item,
+      queueItems: queueItems,
+      startPositionTicks: startPositionTicks,
+      mediaSourceId: mediaSourceId,
+      audioStreamIndex: audioStreamIndex,
+      subtitleStreamIndex: subtitleStreamIndex,
+    );
+
+    activeTargetNotifier.value = target;
+    castItemNotifier.value = item;
+    activeKindNotifier.value = target.kind;
+    remoteStateNotifier.value = null;
+    remotePositionNotifier.value = startPositionTicks ?? 0;
+    remoteErrorNotifier.value = null;
+  }
+
+  Future<void> play(CastTargetKind kind) async {
+    final provider = _controlProviderForKind(kind);
+    await provider.play(kind);
+  }
+
+  Future<void> pause(CastTargetKind kind) async {
+    final provider = _controlProviderForKind(kind);
+    await provider.pause(kind);
+  }
+
+  Future<void> seek(CastTargetKind kind, {required int positionTicks}) async {
+    final provider = _controlProviderForKind(kind);
+    await provider.seek(kind, positionTicks: positionTicks);
+  }
+
+  Future<void> stop(CastTargetKind kind) async {
+    final provider = _controlProviderForKind(kind);
+    await provider.stop(kind);
+    if (activeKindNotifier.value == kind) {
+      activeKindNotifier.value = null;
+      activeTargetNotifier.value = null;
+      castItemNotifier.value = null;
+      remoteStateNotifier.value = null;
+      remotePositionNotifier.value = 0;
+      remoteVolumeNotifier.value = null;
+    }
+  }
+
+  Future<double?> getVolume(CastTargetKind kind) async {
+    final provider = _controlProviderForKind(kind);
+    return provider.getVolume(kind);
+  }
+
+  Future<void> setVolume(CastTargetKind kind, {required double volume}) async {
+    final provider = _controlProviderForKind(kind);
+    await provider.setVolume(kind, volume: volume);
+  }
+
+  CastTransportControls _controlProviderForKind(CastTargetKind kind) {
+    final provider = _providers.whereType<CastTransportControls>().firstWhere(
+      (p) => p.controllableKinds.contains(kind),
+      orElse: () => throw UnsupportedError('No transport controls for cast kind: $kind'),
+    );
+
+    return provider;
+  }
+
+  Future<void> dispose() async {
+    for (final subscription in _nativeEventSubscriptions) {
+      await subscription.cancel();
+    }
+    _nativeEventSubscriptions.clear();
+    activeKindNotifier.dispose();
+    activeTargetNotifier.dispose();
+    castItemNotifier.dispose();
+    remoteStateNotifier.dispose();
+    remotePositionNotifier.dispose();
+    remoteVolumeNotifier.dispose();
+    remoteErrorNotifier.dispose();
+  }
+}

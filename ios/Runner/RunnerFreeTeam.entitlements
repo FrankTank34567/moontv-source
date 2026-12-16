@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+  No managed capabilities. Multicast networking and CarPlay audio need Apple
+  to grant them to the team on request (developer.apple.com/contact/request/),
+  and push needs APNs set up; the free team (until 2026-10-31) could have none
+  of them, and the paid team has none GRANTED yet. A profile cannot be made for
+  an entitlement the team does not have, so device and App Store builds sign
+  with this file until they are: tool/ios_free_team/build_and_install.sh and
+  tool/app_store/archive.sh ios pass it as CODE_SIGN_ENTITLEMENTS. The project
+  keeps Runner.entitlements / RunnerRelease.entitlements for when they are.
+  What the phone loses on this build: finding the server by discovery (type
+  the address instead), CarPlay, and push. Local playback, the lock screen
+  Now Playing card and Picture in Picture do not need any of the three.
+-->
+<!--
+  Siri: household builds only (the owner, 2026-11-17, Phase A). No Siri entitlement
+  in any file and no Siri keys in Info.plist: App Intents and App Shortcuts need
+  neither. The intents compile only with the Swift condition MOONTV_SIRI, which
+  only the household builds set (build_and_install.sh, build-tvos.sh debug and
+  profile); the App Store build never does (ios/Runner/Intents/*.swift). Do not
+  add com.apple.developer.siri: nothing needs it, and enabling SIRIKIT on the
+  UNIVERSAL bundle ID would invalidate every profile of com.moontv.app.
+-->
+<!--
+  Home Screen widgets (round 13): the App Group carries the app's snapshot to
+  ios/MoonTVWidgets, and the shared Keychain group the authorisation. The
+  app's own group is listed FIRST so it stays the default: the sign-in the
+  app already keeps in the Keychain is not moved. Neither needs Apple to
+  grant anything; automatic signing registers the group.
+-->
+<dict>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.moontv.app</string>
+	</array>
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)com.moontv.app</string>
+		<string>$(AppIdentifierPrefix)com.moontv.app.shared</string>
+	</array>
+</dict>
+</plist>

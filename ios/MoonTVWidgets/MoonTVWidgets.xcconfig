@@ -1,0 +1,3 @@
+// The widget extension: the app's version numbers (FLUTTER_BUILD_NAME / FLUTTER_BUILD_NUMBER)
+// so its CFBundleShortVersionString and CFBundleVersion match the app's, and nothing else of Flutter's.
+#include "../Flutter/Generated.xcconfig"

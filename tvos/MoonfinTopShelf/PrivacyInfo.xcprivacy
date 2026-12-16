@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!--
+    Privacy manifest for the MoonfinTopShelf extension target.
+
+    Apple asks for the required reason APIs "your app or third-party SDK
+    uses", on tvOS as on iOS, and an app extension is its own bundle, so it
+    carries its own manifest rather than leaning on the app's
+    (tvos/Runner/PrivacyInfo.xcprivacy).
+    https://developer.apple.com/documentation/bundleresources/privacy-manifest-files
+
+    TRACKING
+    Declared false, as for the app. The extension links only TVServices,
+    contains no analytics or advertising code, reads no advertising
+    identifier and contacts nothing itself: the tile image URLs it hands to
+    tvOS point at the household's own Jellyfin server and are fetched by the
+    system, not by this code.
+
+    DATA COLLECTION
+    Declared empty. The extension sends nothing anywhere.
+
+    REQUIRED REASON API
+    No NSPrivacyAccessedAPITypes key, because the extension calls none of
+    them. (Until 2026-11-17 it was an empty array, which TN3181 lists as
+    invalid: "If NSPrivacyAccessedAPITypes is empty, remove it from the
+    privacy manifest." The 2026111607 binary imports none of the listed
+    symbols: tool/app_store/privacy_manifests.py check.) What it does
+    (ServiceProvider.swift) is read one file, topshelf_cache.json, from the
+    App Group container found through
+    FileManager.containerURL(forSecurityApplicationGroupIdentifier:), decode
+    it with JSONDecoder, and compare its dates with Date(). None of those is
+    on Apple's list. Checked 2026-09-26 against the list and the source:
+    no UserDefaults (the App Group is used as a file container only, see
+    the app's manifest), no file timestamp APIs, no disk space APIs, no
+    systemUptime or mach_absolute_time, no active keyboard APIs.
+    https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api
+
+    If the extension ever starts reading UserDefaults(suiteName:) for the
+    App Group, it needs an NSPrivacyAccessedAPITypes array holding
+    NSPrivacyAccessedAPICategoryUserDefaults with 1C8F.1 here, and the app needs 1C8F.1 alongside its CA92.1.
+  -->
+  <key>NSPrivacyTracking</key>
+  <false/>
+  <key>NSPrivacyTrackingDomains</key>
+  <array/>
+  <key>NSPrivacyCollectedDataTypes</key>
+  <array/>
+</dict>
+</plist>

@@ -1,0 +1,26 @@
+// Base configuration of the PROJECT-level Release configuration of
+// Runner.xcodeproj. Checked in; flutter-tvos does not touch it.
+//
+// WHY THIS FILE EXISTS (measured 2026-09-25). flutter-tvos builds the Xcode
+// configuration `Release` for BOTH `flutter-tvos build tvos --release` and
+// `--profile` (~/flutter-tvos/lib/build_targets/application.dart:
+// `configuration = isDebug ? 'Debug' : 'Release'`), which is also why a
+// profile build lands in build/tvos/Release-appletvos. The project's two
+// `Profile` configurations, where commit 737f9222a put `MOONTV_PROBES`, are
+// never built by it, so every profile build since then compiled the native
+// probes (MoonTvLog.probe, MoonTvProbeForwarder, VideoEnhancementProbe) out,
+// and no report uploaded from the television has ever carried a `[native]`
+// line.
+//
+// The two xcconfig files flutter-tvos does read for the Runner target,
+// Flutter/Debug.xcconfig and Flutter/Release.xcconfig, are REWRITTEN on every
+// build (`_generateXcconfigs`), so nothing added to them survives, and
+// Generated.xcconfig carries no build mode. This file is the one place Xcode
+// reads on a Release-configuration build that flutter-tvos leaves alone.
+//
+// build-tvos.sh writes Flutter/MoonTvProfileBuild.xcconfig for the duration
+// of a PROFILE build only (it removes it first for every mode and again when
+// it exits), and that file adds MOONTV_PROBES. A release build never has the
+// file, so the include below finds nothing and release keeps writing no
+// native probe, which build-tvos.sh then checks against the binary.
+#include? "MoonTvProfileBuild.xcconfig"

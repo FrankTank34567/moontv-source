@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+  The Home Screen widgets (round 13). The App Group holds the app's snapshot
+  (widget-state.json); the Keychain group holds the authorisation the app
+  sends, written by the app (ios/Runner/HomeWidgetChannel.swift). The first
+  Keychain group is this extension's own, as in the app's files.
+-->
+<dict>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.moontv.app</string>
+	</array>
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)com.moontv.app.widgets</string>
+		<string>$(AppIdentifierPrefix)com.moontv.app.shared</string>
+	</array>
+</dict>
+</plist>

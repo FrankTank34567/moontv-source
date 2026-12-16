@@ -1,0 +1,216 @@
+import 'package:dio/dio.dart';
+import 'package:server_core/server_core.dart';
+
+class JellyfinLiveTvApi implements LiveTvApi, ChannelTagsApi {
+  final Dio _dio;
+  static const _postChannelIdsThreshold = 1800;
+
+  JellyfinLiveTvApi(this._dio);
+
+  @override
+  Future<Map<String, dynamic>> getChannels({
+    int? startIndex,
+    int? limit,
+    String? sortBy,
+    String? sortOrder,
+    String? fields,
+    bool? enableTotalRecordCount,
+    String? userId,
+  }) async {
+    final response = await _dio.get('/LiveTv/Channels', queryParameters: {
+      'StartIndex': ?startIndex,
+      'Limit': ?limit,
+      'SortBy': ?sortBy,
+      'SortOrder': ?sortOrder,
+      'Fields': ?fields,
+      'EnableTotalRecordCount': ?enableTotalRecordCount,
+      'UserId': ?userId,
+    });
+    return response.data as Map<String, dynamic>;
+  }
+
+  /// The lineup with tags only: no current programme, images or user data,
+  /// which are what make the full list heavy ([ChannelTagsApi]).
+  @override
+  Future<Map<String, dynamic>> getChannelTags({String? userId}) async {
+    final response = await _dio.get('/LiveTv/Channels', queryParameters: {
+      'Fields': 'Tags',
+      'EnableTotalRecordCount': false,
+      'AddCurrentProgram': false,
+      'EnableImages': false,
+      'EnableUserData': false,
+      'UserId': ?userId,
+    });
+    return response.data as Map<String, dynamic>;
+  }
+
+  @override
+  Future<Map<String, dynamic>> getGuide({
+    DateTime? startDate,
+    DateTime? endDate,
+    List<String>? channelIds,
+    String? fields,
+    bool? enableTotalRecordCount,
+    bool? enableImages,
+    bool? enableUserData,
+    String? userId,
+    bool? isSports,
+  }) async {
+    final ids =
+        (channelIds != null && channelIds.isNotEmpty) ? channelIds : null;
+    final joined = ids?.join(',');
+    final usePost = joined != null && joined.length > _postChannelIdsThreshold;
+
+    // EnableImages/EnableUserData are off for the guide to keep the per-program
+    // payload small (issue #666). Channel logos come from /LiveTv/Channels, not
+    // this response, so they are unaffected.
+    final common = <String, dynamic>{
+      if (startDate != null) 'MinEndDate': startDate.toUtc().toIso8601String(),
+      if (endDate != null) 'MaxStartDate': endDate.toUtc().toIso8601String(),
+      'Fields': ?fields,
+      'EnableTotalRecordCount': ?enableTotalRecordCount,
+      'EnableImages': ?enableImages,
+      'EnableUserData': ?enableUserData,
+      'UserId': ?userId,
+      'IsSports': ?isSports,
+    };
+
+    // POST needs ChannelIds as a JSON array (Jellyfin GetProgramsDto and remux
+    // GetProgramsBody both type it as a GUID list); a comma string is rejected
+    // by strict servers. GET uses the conventional comma form.
+    final Response response;
+    if (usePost) {
+      response = await _dio.post('/LiveTv/Programs', data: {
+        ...common,
+        'ChannelIds': ids,
+      });
+    } else {
+      response = await _dio.get('/LiveTv/Programs', queryParameters: {
+        ...common,
+        'ChannelIds': ?joined,
+      });
+    }
+    return response.data as Map<String, dynamic>;
+  }
+
+  @override
+  Future<Map<String, dynamic>> getRecommendedPrograms({
+    int? limit,
+    bool? isAiring,
+  }) async {
+    final response = await _dio.get(
+      '/LiveTv/Programs/Recommended',
+      queryParameters: {'Limit': ?limit, 'IsAiring': ?isAiring},
+    );
+    return response.data as Map<String, dynamic>;
+  }
+
+  @override
+  Future<Map<String, dynamic>> getRecordings({
+    int? limit,
+    String? fields,
+    bool? enableImages,
+    bool? isSeries,
+    bool? isMovie,
+    bool? isSports,
+    bool? isKids,
+    bool? isInProgress,
+  }) async {
+    final response = await _dio.get('/LiveTv/Recordings', queryParameters: {
+      'Limit': ?limit,
+      'Fields': ?fields,
+      'EnableImages': ?enableImages,
+      'IsSeries': ?isSeries,
+      'IsMovie': ?isMovie,
+      'IsSports': ?isSports,
+      'IsKids': ?isKids,
+      'IsInProgress': ?isInProgress,
+    });
+    return response.data as Map<String, dynamic>;
+  }
+
+  @override
+  Future<Map<String, dynamic>> getTimers() async {
+    final response = await _dio.get('/LiveTv/Timers');
+    return response.data as Map<String, dynamic>;
+  }
+
+  @override
+  Future<Map<String, dynamic>> getTimersForSeries(String seriesTimerId) async {
+    final response = await _dio.get(
+      '/LiveTv/Timers',
+      queryParameters: {'SeriesTimerId': seriesTimerId},
+    );
+    return response.data as Map<String, dynamic>;
+  }
+
+  @override
+  Future<Map<String, dynamic>> getSeriesTimers() async {
+    final response = await _dio.get('/LiveTv/SeriesTimers');
+    return response.data as Map<String, dynamic>;
+  }
+
+  @override
+  Future<void> createTimer(String programId) async {
+    await _dio.post('/LiveTv/Timers', data: await _timerDefaults(programId));
+  }
+
+  @override
+  Future<void> createSeriesTimer(String programId) async {
+    await _dio.post(
+      '/LiveTv/SeriesTimers',
+      data: await _timerDefaults(programId),
+    );
+  }
+
+  /// The server's own defaults for a program, which both kinds of timer post
+  /// straight back. A server that wont hand them over still takes a bare
+  /// program id.
+  Future<Map<String, dynamic>> _timerDefaults(String programId) async {
+    try {
+      final defaults = await _dio.get(
+        '/LiveTv/Timers/Defaults',
+        queryParameters: {'ProgramId': programId},
+      );
+      final payload = Map<String, dynamic>.from(
+        (defaults.data as Map?)?.cast<String, dynamic>() ??
+            <String, dynamic>{},
+      );
+      return payload..putIfAbsent('ProgramId', () => programId);
+    } catch (_) {
+      return {'ProgramId': programId};
+    }
+  }
+
+  @override
+  Future<void> cancelTimer(String timerId) async {
+    await _dio.delete('/LiveTv/Timers/$timerId');
+  }
+
+  @override
+  Future<Map<String, dynamic>> getTimer(String timerId) async {
+    final response = await _dio.get('/LiveTv/Timers/$timerId');
+    final data = response.data;
+    return data is Map
+        ? data.cast<String, dynamic>()
+        : <String, dynamic>{};
+  }
+
+  @override
+  Future<void> updateTimer(String timerId, Map<String, dynamic> body) async {
+    await _dio.post('/LiveTv/Timers/$timerId', data: body);
+  }
+
+  @override
+  Future<void> cancelSeriesTimer(String seriesTimerId) async {
+    await _dio.delete('/LiveTv/SeriesTimers/$seriesTimerId');
+  }
+
+  @override
+  Future<void> updateSeriesTimer(
+    String seriesTimerId,
+    Map<String, dynamic> body,
+  ) async {
+    await _dio.post('/LiveTv/SeriesTimers/$seriesTimerId', data: body);
+  }
+}

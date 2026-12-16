@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!--
+    Privacy manifest for the iOS Runner target.
+
+    TRACKING
+    Declared false. There is no analytics, attribution, advertising or
+    crash-reporting SDK anywhere in the app, and nothing it sends is combined
+    with third-party data for advertising or shared with a data broker.
+    Verified 2026-09-12 by a full tree audit: no Firebase,
+    Crashlytics, Sentry, Bugsnag, Datadog, Mixpanel, Amplitude, Segment,
+    PostHog, AppCenter, Matomo, Google Analytics, Umami or Plausible in the
+    sources, the local packages, the native layers or pubspec.lock. Firebase
+    was removed from this fork on 2026-09-12: firebase_core and
+    firebase_messaging are gone from pubspec.yaml, the push service and its
+    options file are deleted, and the Firebase Swift Package pins (including
+    GoogleAppMeasurement) are gone from Package.resolved.
+
+    No advertising identifier is read. The tree contains no ATTrackingManager,
+    AppTrackingTransparency, AdSupport, ASIdentifierManager or
+    identifierForVendor call, no NSUserTrackingUsageDescription key and no
+    SKAdNetworkItems.
+
+    Info.plist still carries FirebaseDataCollectionDefaultEnabled,
+    FirebaseMessagingAutoInitEnabled and the analytics opt-out keys. Nothing
+    reads them now; they stay as a tripwire in case a dependency bump ever
+    links Firebase back in.
+
+    NSPrivacyTrackingDomains is therefore empty. Nothing this app contacts is
+    used for tracking, so there is no domain that should be blocked when a user
+    denies tracking permission.
+
+    DATA COLLECTION
+    Two types declared, the owner's decisions of 2026-11-29 ("Declare them, not
+    linked") and 2026-11-30 ("Change the app to fit"), the same rows as the
+    App Privacy label (store/drafts/APP-PRIVACY-ANSWERS.md): Device ID (the
+    push address for emergency alerts) and Coarse Location (the alert point,
+    rounded to 0.01 degree in AlertsOutsideChannel.swift and again at the
+    wire in Dart), each App Functionality only, not linked, not used for
+    tracking. Both go only to the server the user signs in to, which keeps
+    them by device, not with the account. Ship Watch's precise "Use where
+    I'm standing" was removed. Nothing else is declared.
+
+      - The client device id is a random UUID v4 minted on first launch and
+        kept in shared_preferences under 'device_id' (lib/di/injection.dart).
+        It is not derived from any hardware or advertising identifier. It goes
+        only into the Jellyfin/Emby authorization header, to the server the
+        user configured.
+      - Crash reports are captured locally and uploaded through the Jellyfin
+        ClientLog API to the user's own server, gated on the
+        'pref_crash_reports_enabled' preference
+        (lib/data/services/crash_report_service.dart). They never reach the
+        developer, so this is not collection under App Store Connect's
+        definition. If this app is ever redistributed by someone who also
+        operates the server its users connect to, re-examine that call.
+      - Push notifications (2026-11-18) are the household's own emergency
+        alerts: Apple's push service issues a device token, which the app
+        sends only to the server the user configured (the Unified Search
+        plugin's /UnifiedSearch/Alerts/Devices), with a random install id,
+        this device's alert choices and its county; that server gives the
+        token only to Apple's push service. Nothing reaches the developer.
+        Firebase Cloud Messaging was removed rather than switched off, so no
+        Google endpoint is contacted by any build.
+      - There is no update check. The code that fetched a GitHub release feed
+        was removed from lib/data/services/app_update_service.dart, so no build
+        makes that request.
+
+    Third-party hosts the app can contact are all user-facing features
+    (artwork and metadata providers, trailer playback, an optional SponsorBlock
+    lookup, an optional emulator core download). None receive a user
+    identifier, and none constitute collection by the developer.
+
+    REQUIRED REASON API
+    Four categories, each with a call site in first-party code compiled into
+    this target. Rewritten 2026-10-11 (best-practices audit A-2): the previous
+    text said "no call sites", which had stopped being true when the app
+    tunnel, the downloads storage read and the AetherEngine package arrived.
+    test/platform/privacy_manifest_required_reason_test.dart reads the Swift
+    sources and this file, and fails when a category is used and not declared.
+
+      UserDefaults, CA92.1 (app-private defaults only):
+        ios/Runner/AppTunnelChannel.swift, UserDefaults.standard for the
+        "prefer the home LAN" switch;
+        engine/AetherEngine Sources/AetherEngine/AetherEngine.swift,
+        applyExperimentalReceiverDefaults(.standard).
+
+      UserDefaults, 1C8F.1 (defaults shared inside the App Group):
+        ios/MoonTVWidgets/WidgetStore.swift opens
+        UserDefaults(suiteName: "group.com.moontv.app") for the Calm widget's
+        last answer. That call is in the extension's binary, which declares it
+        in its own manifest (ios/MoonTVWidgets/PrivacyInfo.xcprivacy). This
+        target's own code does not open the suite today; the reason is listed
+        here as well because the app is a member of the same group and this is
+        the app-level statement of how defaults are used, 2026-11-07. Drop it
+        if the widget stops using the suite.
+
+      Disk space, E174.1 and 85F4.1:
+        E174.1 (checking for enough space to write, deleting when low):
+        engine Video/ScratchDirectories.swift and Video/HLSVideoEngine.swift
+        read volumeAvailableCapacity(ForImportantUsage) before writing
+        segment scratch.
+        85F4.1 (showing the space to the person): ios/Runner/AppDelegate.swift
+        volumeSpace reads volumeTotalCapacity and the two available-capacity
+        keys for the downloads storage line (DOWNLOADS-2026-10-10).
+
+      File timestamps, C617.1 (files inside the app's own container):
+        engine Video/SegmentCache.swift reads .creationDateKey of its own
+        cache files to evict the oldest; engine IO/GrowingFileIOReader.swift
+        calls fstat on a recording it is reading from the container.
+
+      System boot time, 35F9.1 (elapsed time between in-app events):
+        engine Native/SoftwarePlaybackHost.swift reads
+        ProcessInfo.systemUptime to time a decode stall.
+
+    Nothing derived from any of these leaves the device. ios/Runner/
+    AppDelegate.swift also uses URLResourceValues to set isExcludedFromBackup,
+    which is not a required reason API, and the AirPlay, PiP and DLNA code
+    reads none of the listed APIs.
+
+    Required reason APIs reached through Dart (dart:io file timestamps,
+    NSUserDefaults via shared_preferences) are declared by the bundles that
+    actually call them: Flutter.xcframework ships its own manifest, and each
+    plugin that needs one ships its own. Apple merges them. The engine is a
+    Swift package compiled into THIS binary, so its calls are declared here.
+  -->
+  <key>NSPrivacyTracking</key>
+  <false/>
+  <key>NSPrivacyTrackingDomains</key>
+  <array/>
+  <key>NSPrivacyCollectedDataTypes</key>
+  <array>
+    <dict>
+      <key>NSPrivacyCollectedDataType</key>
+      <string>NSPrivacyCollectedDataTypeDeviceID</string>
+      <key>NSPrivacyCollectedDataTypeLinked</key>
+      <false/>
+      <key>NSPrivacyCollectedDataTypeTracking</key>
+      <false/>
+      <key>NSPrivacyCollectedDataTypePurposes</key>
+      <array>
+        <string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+      </array>
+    </dict>
+    <dict>
+      <key>NSPrivacyCollectedDataType</key>
+      <string>NSPrivacyCollectedDataTypeCoarseLocation</string>
+      <key>NSPrivacyCollectedDataTypeLinked</key>
+      <false/>
+      <key>NSPrivacyCollectedDataTypeTracking</key>
+      <false/>
+      <key>NSPrivacyCollectedDataTypePurposes</key>
+      <array>
+        <string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+      </array>
+    </dict>
+  </array>
+  <key>NSPrivacyAccessedAPITypes</key>
+  <array>
+    <dict>
+      <key>NSPrivacyAccessedAPIType</key>
+      <string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+      <key>NSPrivacyAccessedAPITypeReasons</key>
+      <array>
+        <string>CA92.1</string>
+        <string>1C8F.1</string>
+      </array>
+    </dict>
+    <dict>
+      <key>NSPrivacyAccessedAPIType</key>
+      <string>NSPrivacyAccessedAPICategoryDiskSpace</string>
+      <key>NSPrivacyAccessedAPITypeReasons</key>
+      <array>
+        <string>E174.1</string>
+        <string>85F4.1</string>
+      </array>
+    </dict>
+    <dict>
+      <key>NSPrivacyAccessedAPIType</key>
+      <string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+      <key>NSPrivacyAccessedAPITypeReasons</key>
+      <array>
+        <string>C617.1</string>
+      </array>
+    </dict>
+    <dict>
+      <key>NSPrivacyAccessedAPIType</key>
+      <string>NSPrivacyAccessedAPICategorySystemBootTime</string>
+      <key>NSPrivacyAccessedAPITypeReasons</key>
+      <array>
+        <string>35F9.1</string>
+      </array>
+    </dict>
+  </array>
+</dict>
+</plist>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!--
+    Privacy manifest for the MoonTVWidgets extension target.
+
+    Apple: "For each executable or dynamic library in an app that uses a
+    required reason API, the bundle that includes the executable or dynamic
+    library needs to include a privacy manifest file that reports the API."
+    An app extension is its own bundle and its own executable, so it carries
+    its own manifest rather than leaning on the app's
+    (ios/Runner/PrivacyInfo.xcprivacy).
+    https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api
+
+    TRACKING
+    Declared false, as for the app. The extension links WidgetKit, SwiftUI,
+    AppIntents and Security, contains no analytics or advertising code and
+    reads no advertising identifier.
+
+    DATA COLLECTION
+    Declared empty. The developer receives nothing. The one thing the extension
+    sends is the household's own authorisation header, read from the shared
+    Keychain group, to the household's own server (HomeServer in
+    WidgetStore.swift).
+
+    REQUIRED REASON API
+    User defaults, 1C8F.1: WidgetStore.defaults is
+    UserDefaults(suiteName: "group.com.moontv.app"). noteCalmResult writes the
+    last answer of the Calm widget's button under "calmResult" and "calmResultAt",
+    and calmResult reads them back, so the widget can show that answer for two
+    minutes. Apple's text for the reason, read 2026-11-07 from
+    NSPrivacyAccessedAPIType: "Declare this reason to access user defaults to
+    read and write information that is only accessible to the apps, app
+    extensions, and App Clips that are members of the same App Group as the app
+    itself." CA92.1 does not fit: it is for information "only accessible to the
+    app itself".
+    https://developer.apple.com/documentation/bundleresources/app-privacy-configuration/nsprivacyaccessedapitypes/nsprivacyaccessedapitype
+
+    Nothing else on Apple's list is called here, by source and by the built
+    binary's imports (.spec/PRIVACY-MANIFEST-AUDIT-2026-11-07.md). The snapshot
+    is read with FileManager.containerURL and Data(contentsOf:), neither of
+    which is listed. test/platform/privacy_manifest_required_reason_test.dart
+    fails when a category is used here and not declared.
+  -->
+  <key>NSPrivacyTracking</key>
+  <false/>
+  <key>NSPrivacyTrackingDomains</key>
+  <array/>
+  <key>NSPrivacyCollectedDataTypes</key>
+  <array/>
+  <key>NSPrivacyAccessedAPITypes</key>
+  <array>
+    <dict>
+      <key>NSPrivacyAccessedAPIType</key>
+      <string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+      <key>NSPrivacyAccessedAPITypeReasons</key>
+      <array>
+        <string>1C8F.1</string>
+      </array>
+    </dict>
+  </array>
+</dict>
+</plist>

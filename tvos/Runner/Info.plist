@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>ITSAppUsesNonExemptEncryption</key>
+  <false/>
+  <!--
+    The playback engine fetches media through URLSession, which enforces App
+    Transport Security. iOS and macOS already declare this exception. Without
+    it here, any http server address that uses a hostname instead of an IP is
+    blocked on device before the request is ever sent, so playback dies while
+    every Dart side API call still works.
+
+    Do not add NSAllowsLocalNetworking alongside this. The system ignores
+    NSAllowsArbitraryLoads whenever that key is present, which leaves single
+    label hosts working and every fully qualified one refused.
+  -->
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <key>NSAllowsArbitraryLoads</key>
+    <true/>
+  </dict>
+  <key>CFBundleDevelopmentRegion</key>
+  <string>$(DEVELOPMENT_LANGUAGE)</string>
+  <key>CFBundleDisplayName</key>
+  <string>Moon TV</string>
+  <key>CFBundleExecutable</key>
+  <string>$(EXECUTABLE_NAME)</string>
+  <key>CFBundleIdentifier</key>
+  <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+  <key>CFBundleInfoDictionaryVersion</key>
+  <string>6.0</string>
+  <key>CFBundleName</key>
+  <string>Moon TV</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleURLTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleTypeRole</key>
+      <string>Viewer</string>
+      <key>CFBundleURLName</key>
+      <string>com.moontv.app</string>
+      <key>CFBundleURLSchemes</key>
+      <array>
+        <string>moonfin</string>
+      </array>
+    </dict>
+  </array>
+  <!--
+    2026-12-06 (the owner: "None of the Apple TV top row shortcuts actually go to the
+    show they point to, the user just lands on the home page"). The engine's own
+    deep linking is ON unless this says otherwise (Flutter 3.27 and later), and
+    with the scene adopted it hands every Top Shelf URL to the router as well
+    as to TopShelfChannel: "moonfin://play?id=..." has an empty path, which the
+    router reads as "/", the start-up screen, which re-runs and goes Home over
+    the show the tile had just opened. The iOS app has had this off since
+    2026-08-09; only TopShelfChannel may route a moonfin:// link here.
+    Pinned by test/platform/tvos_top_shelf_link_path_test.dart.
+  -->
+  <key>FlutterDeepLinkingEnabled</key>
+  <false/>
+  <!--
+    Server discovery broadcasts UDP to 255.255.255.255:7359
+    (lib/auth/services/server_discovery_service_io.dart). tvOS gates local
+    network access behind the same privacy prompt iOS uses, and without a
+    usage description the prompt is never shown and the broadcast simply
+    finds nothing: the sign in screen reports no servers on a network that
+    has one. iOS already declares both keys.
+  -->
+  <!-- 2026-11-22 (the owner: "TVs, phones and iPads follow where the device itself is"): asked once, When In Use only, so
+       emergency alerts are for where this Apple TV is (AlertsLocation in AlertsOutsideChannel.swift: one approximate
+       fix, rounded to 0.01 degree, sent only to the household's own server). tvOS has no continuous updates. -->
+  <key>NSLocationWhenInUseUsageDescription</key>
+  <string>Moon TV uses this Apple TV's approximate location only to show emergency alerts for where it is. It is rounded to about a kilometer and goes only to your home's own server.</string>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>Moon TV uses your local network to find your media server.</string>
+  <key>NSBonjourServices</key>
+  <array>
+    <string>_jellyfin._tcp</string>
+    <string>_emby._tcp</string>
+    <!--
+      ADDED 2026-09-19. Without these two, `flutter attach` can never reach a
+      real Apple TV and there is NO way to read the app's own logs on device.
+
+      tvOS, like iOS since 14, will only let an app advertise or browse a
+      Bonjour service type that is named here. The Dart VM service announces
+      itself over mDNS as `_dartVmService._tcp`, so with the list holding only
+      the two media types above, the announcement never leaves the box: the
+      flutter tool sits on "Waiting for a connection from My Apple
+      TV..." forever, and `dns-sd -B _dartVmService._tcp` on the Mac finds
+      nothing. Measured that way on 2026-09-19 while trying to diagnose a
+      cold-open fault the owner could see and no log could show.
+
+      `_dartobservatory._tcp` is the pre-3.x name and costs nothing to keep.
+
+      This is diagnostics, not a feature, and it is inert in a release build:
+      release has no VM service to advertise. It matters for PROFILE builds,
+      which is what a real Apple TV has to run for its logs to exist at all
+      (lib/util/mtv_probe.dart compiles every probe out of release).
+    -->
+    <string>_dartVmService._tcp</string>
+    <string>_dartobservatory._tcp</string>
+  </array>
+  <!--
+    Only asked for if the viewer taps the search microphone, which only appears
+    when a microphone is actually connected to the Apple TV (AirPods, a headset,
+    or a nearby iPhone) and the language is already on the box. What is said is
+    turned into text on the Apple TV itself and nothing leaves the house.
+
+    2026-09-25: the sentence used to say "while you hold the search microphone".
+    The button is press to start, press to stop (search_screen.dart
+    _toggleAppleTvVoiceSearch), and leaving search cancels it
+    (OnDeviceVoiceSearchController.dispose), so the words now say exactly that.
+  -->
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Moon TV listens only after you press the search microphone, and stops when you press it again or leave search, so you can say what you are looking for instead of spelling it out. What you say is turned into words on this Apple TV and is not sent anywhere.</string>
+  <key>CFBundleShortVersionString</key>
+  <string>$(FLUTTER_BUILD_NAME)</string>
+  <key>CFBundleVersion</key>
+  <string>$(FLUTTER_BUILD_NUMBER)</string>
+  <!--
+    flutter-tvos copies `flutter_assets` to the app bundle root, but the
+    prebuilt tvOS device engine's `+[FlutterDartProject lookupKeyForAsset:]`
+    otherwise defaults to the iOS `Frameworks/App.framework/flutter_assets`
+    path. Without this override every plugin that resolves a bundled asset
+    via `lookupKeyForAsset:` (e.g. `VideoPlayerController.asset`) gets a
+    path that does not exist on a physical device. `FLTAssetsPath` points
+    the engine at the directory the build actually produces.
+  -->
+  <key>FLTAssetsPath</key>
+  <string>flutter_assets</string>
+  <!--
+    sRGB, not wide gamut (2026-11-21). Flutter turns wide gamut on whenever the
+    key is absent and the screen is P3, which every HDR television is: the
+    surface becomes BGRA10_XR and every offscreen layer the frame needs (each
+    opacity, colour filter and blur of a page in a route transition) twice
+    the bytes of BGRA8. Measured on the A12 leaving a 4K film for its page and
+    Home: the graphics ledger from 150 MB to 1,159 MB inside 0.6 s of the
+    Back to Home, the footprint 1,915 MB of the about 2,100 MB the process may
+    use (MTV-MEMTRACE, proof a12-1121c). With this key: the surface BGRA8
+    (MTLPixelFormat 80), 767 MB through the film instead of 950, the same Back
+    to Home 1,354 MB at its peak with 742 MB to spare and no warning (proof
+    a12-1121d). Every picture the app draws is sRGB
+    (JPEG artwork, the interface's own colours); video is AVPlayer's layer
+    and keeps its HDR, untouched by this.
+  -->
+  <key>FLTEnableWideGamut</key>
+  <false/>
+  <!--
+    tvOS 27 will not launch an app built against the 27 SDK unless it declares
+    a scene. SceneDelegate.swift builds the window; nothing else about launch
+    changed. One scene only: the Apple TV has one screen and one window, which
+    is why UIApplicationSupportsMultipleScenes is false here where the iOS
+    plist has it true for CarPlay.
+
+    Deliberately no UISceneStoryboardFile. The root view controller is the
+    gamepad host built in code, and naming a storyboard here would put a bare
+    FlutterViewController there instead, which loses gamepad handling without
+    any other sign. UIMainStoryboardFile below stays as it is.
+  -->
+  <key>UIApplicationSceneManifest</key>
+  <dict>
+    <key>UIApplicationSupportsMultipleScenes</key>
+    <false/>
+    <key>UISceneConfigurations</key>
+    <dict>
+      <key>UIWindowSceneSessionRoleApplication</key>
+      <array>
+        <dict>
+          <key>UISceneClassName</key>
+          <string>UIWindowScene</string>
+          <key>UISceneConfigurationName</key>
+          <string>flutter</string>
+          <key>UISceneDelegateClassName</key>
+          <string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
+        </dict>
+      </array>
+    </dict>
+  </dict>
+  <!-- The Guide button. Declaring this makes tvOS send the press to Moon TV
+       as a user activity instead of opening the default guide app. The value
+       is the constant's literal string, read out of TVServices in the tvOS
+       27.0 simulator runtime on 2026-09-23. See RemoteCommandBridge.swift. -->
+  <key>NSUserActivityTypes</key>
+  <array>
+    <string>TVUserActivityTypeBrowsingChannelGuide</string>
+  </array>
+  <!--
+    ADDED 2026-09-24. Two background modes, both scheduling permissions on this
+    box and nothing more. Neither sends anything anywhere by itself.
+
+    audio: Apple's "Audio, AirPlay, and Picture in Picture" mode. System
+    Picture in Picture on tvOS needs it (Configuring background execution
+    modes; AVPictureInPictureController overview: "you need to configure your
+    app to support background audio playback"). Without it the corner picture
+    has no right to keep playing once another app is in front.
+    See tvos/Runner/Playback/Aether/AppleTvPiPController.swift.
+
+    fetch: lets tvOS wake Moon TV now and then to refresh the Top Shelf rows
+    and the number on the app icon, from the household's own server only.
+    When, and whether, tvOS runs it is up to tvOS. See
+    tvos/Runner/BackgroundRefresh.swift.
+  -->
+  <!-- remote-notification: the home's emergency alert pushes wake the app
+       in the background ({"aps": {"content-available": 1}, "moontv":
+       {"kind": "refresh"}}) to rewrite the Top Shelf's alerts and the icon's
+       number (AlertsOutsideChannel.swift, AppDelegate
+       didReceiveRemoteNotification; docs/EMERGENCY-ALERTS-API.md 7.5). Best
+       effort: tvOS may hold a background push back. -->
+  <key>UIBackgroundModes</key>
+  <array>
+    <string>audio</string>
+    <string>fetch</string>
+    <string>remote-notification</string>
+  </array>
+  <!-- The one background task Moon TV registers. Must match
+       BackgroundRefresh.taskIdentifier (pinned by
+       test/data/services/background_refresh_protocol_drift_test.dart). -->
+  <key>BGTaskSchedulerPermittedIdentifiers</key>
+  <array>
+    <string>com.moontv.app.refresh</string>
+  </array>
+  <key>UIMainStoryboardFile</key>
+  <string>Main</string>
+  <!--
+    ADDED 2026-09-25 (Apple best-practices audit F1). What tvOS shows between
+    the icon press and the app's first frame. Base.lproj/LaunchScreen.storyboard
+    was compiled into the bundle but nothing named it, so tvOS never used it.
+    It is one plain view in the same #101010 the cold-start screen paints.
+    Apple: "The filename of the storyboard from which to generate the app's
+    launch image", tvOS 9.0+, named without the extension.
+    https://developer.apple.com/documentation/bundleresources/information-property-list/uilaunchstoryboardname
+    Pinned by test/platform/launch_screen_declared_test.dart.
+  -->
+  <key>UILaunchStoryboardName</key>
+  <string>LaunchScreen</string>
+  <key>UIRequiredDeviceCapabilities</key>
+  <array>
+    <string>arm64</string>
+  </array>
+  <key>GCSupportsControllerUserInteraction</key>
+  <true/>
+  <key>GCSupportedGameControllers</key>
+  <array>
+    <dict>
+      <key>ProfileName</key>
+      <string>ExtendedGamepad</string>
+    </dict>
+  </array>
+</dict>
+</plist>

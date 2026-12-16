@@ -1,0 +1,13 @@
+name: playback_core
+description: Playback engine abstraction and plugin system.
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  logger: ^2.5.0
+  # The manager's wall-clock guards read `clock.now()` so a test can move
+  # time instead of sleeping through it (audit 2026-10-11, T-2).
+  clock: ^1.1.2

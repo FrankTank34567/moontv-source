@@ -1,0 +1,105 @@
+{
+  "about": "Moon TV demo catalogue. Every film is a Blender Foundation open movie under Creative Commons Attribution. Media is never bundled, and the films are never proxied: each film's stream URL below is the publisher's own (download.blender.org) or Mux's public test stream of Big Buck Bunny, played by the device directly. The two live-style channels relay the HLS segments of Mux's Big Buck Bunny and of THEOplayer's public sample stream of Tears of Steel (live_*.json; since 2026-11-16, replacing Unified Streaming's, which had bitrate labels and a logo burned into the picture) through the demo server on the loopback, so none of the app's headers reach either host. Pinned and checked with HEAD requests on 2026-10-31; tool/demo/check_demo_urls.sh checks them again before each submission. runtimeSeconds are the films' published running times (Big Buck Bunny: the sum of the Mux segment list), used for progress bars and the guide.",
+  "checkedOn": "2026-10-31",
+  "films": [
+    {
+      "key": "elephants-dream",
+      "name": "Elephants Dream",
+      "year": 2006,
+      "premiereDate": "2006-03-24",
+      "runtimeSeconds": 654,
+      "licence": "CC BY 2.5",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.5/",
+      "credit": "(c) copyright 2006, Blender Foundation / Netherlands Media Art Institute / www.elephantsdream.org",
+      "genres": ["Animation", "Science Fiction"],
+      "overview": "Two men, old Proog and young Emo, move through a vast machine of a world that Proog insists is real and that Emo begins to doubt. The first open movie, made with Blender by the Blender Foundation's Orange team.",
+      "stream": {
+        "url": "https://download.blender.org/ED/elephantsdream-720-h264-st-aac.mov",
+        "container": "mov",
+        "size": 152496338,
+        "videoCodec": "h264",
+        "audioCodec": "aac",
+        "audioChannels": 2
+      },
+      "poster": "images/ed_poster.jpg",
+      "backdrop": "images/ed_backdrop.jpg"
+    },
+    {
+      "key": "big-buck-bunny",
+      "name": "Big Buck Bunny",
+      "year": 2008,
+      "premiereDate": "2008-05-30",
+      "runtimeSeconds": 634.584,
+      "licence": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "credit": "(c) copyright 2008, Blender Foundation / www.bigbuckbunny.org",
+      "genres": ["Animation", "Comedy"],
+      "overview": "A large and gentle rabbit is pushed too far by three small rodents who bully the creatures of the forest, and plans a comic revenge. Made with Blender by the Blender Foundation's Peach team.",
+      "stream": {
+        "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+        "container": "hls",
+        "videoCodec": "h264",
+        "audioCodec": "aac",
+        "audioChannels": 2,
+        "width": 1920,
+        "height": 1080
+      },
+      "poster": "images/bbb_poster.jpg",
+      "backdrop": "images/bbb_backdrop.jpg"
+    },
+    {
+      "key": "tears-of-steel",
+      "name": "Tears of Steel",
+      "year": 2012,
+      "premiereDate": "2012-09-26",
+      "runtimeSeconds": 734,
+      "licence": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "credit": "(CC) Blender Foundation | mango.blender.org",
+      "genres": ["Science Fiction"],
+      "overview": "In a future Amsterdam, a group of scientists and warriors tries to save the world from destructive robots by returning to a painful moment in the past. Live action with visual effects made in Blender, by the Blender Foundation's Mango team.",
+      "stream": {
+        "url": "https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov",
+        "container": "mov",
+        "size": 372178639
+      },
+      "poster": "images/tos_poster.jpg",
+      "backdrop": "images/tos_backdrop.jpg"
+    }
+  ],
+  "series": {
+    "key": "open-movies",
+    "name": "Blender Open Movies",
+    "year": 2006,
+    "overview": "Not a television series: the Blender Foundation's open films, gathered as episodes in the order they were released, so the demo has a series to show.",
+    "seasonName": "Season 1",
+    "episodes": ["elephants-dream", "big-buck-bunny", "tears-of-steel"],
+    "poster": "images/series_poster_ed.jpg",
+    "backdrop": "images/ed_backdrop.jpg"
+  },
+  "channels": [
+    {
+      "key": "open-movie-live",
+      "name": "Open Movie Live",
+      "number": "1",
+      "logo": "images/channel_logo.jpg",
+      "film": "big-buck-bunny",
+      "segments": "live_bbb_720p.json",
+      "showingsPerAiring": 2
+    },
+    {
+      "key": "open-movie-scifi",
+      "name": "Open Movie Sci-Fi",
+      "number": "2",
+      "logo": "images/channel_tos_robots.jpg",
+      "film": "tears-of-steel",
+      "segments": "live_tos_theo_720p.json",
+      "showingsPerAiring": 2
+    }
+  ],
+  "startingState": {
+    "about": "What the sample household has already watched, so Home has a Continue Watching and a Next Up row on the first visit.",
+    "inProgress": [{"film": "tears-of-steel", "positionSeconds": 290}],
+    "playedEpisodes": ["elephants-dream"]
+  }
+}

@@ -1,0 +1,104 @@
+# Every component the shipped iOS and tvOS apps carry, and what covers its
+# licence notice. One source of truth for two checks:
+#   test/legal/bundled_notices_test.dart  holds lib/util/native_licenses.dart
+#                                         and the assets to this list
+#   tool/app_store/check_bundle_notices.sh holds a built Runner.app to it
+# This file is NOT an app asset: pubspec.yaml lists only the cores/ and
+# native/ subfolders of assets/licenses/.
+#
+# Format, one component per line, fields separated by "|":
+#   kind | name | platforms | covered by
+# kind       framework  a Frameworks/<name>.framework in the bundle
+#            appex      a PlugIns/<name>.appex in the bundle
+#            static     linked into a binary, so not visible as a framework
+# platforms  ios, tvos, or both (comma separated); "-" for a package that is
+#            resolved but not linked into any shipped app
+# covered by one or more of, comma separated:
+#            native:<file>  the native_licenses.dart entry whose own asset is
+#                           assets/licenses/native/<file>
+#            core:<id>      the libretro core licence, assets/licenses/cores/<id>.txt
+#            pub:<package>  a pub package; Flutter registers its LICENSE itself
+#            none:<reason>  needs no notice of its own, and why
+# Versions and sources of each text are in the comments of native_licenses.dart.
+
+# Moon TV itself and Flutter. Its own NOTICE (Moonfin origin) is registered
+# from the repo-root NOTICE asset, beside the LICENSE Flutter registers.
+framework | App                         | ios,tvos | none: Moon TV's own Dart code (AOT snapshot); its pub packages' licences are registered by Flutter from pubspec
+framework | Flutter                     | ios,tvos | none: Flutter engine; Flutter registers the engine and Dart SDK notices itself
+appex     | MoonTVWidgets               | ios      | none: Moon TV's own code (widget extension)
+appex     | MoonfinTopShelf             | tvos     | none: Moon TV's own code (Top Shelf extension)
+
+# Flutter plugins (pub packages)
+framework | flutter_tvos                | tvos     | pub:flutter_tvos
+framework | flutter_secure_storage_tvos | tvos     | pub:flutter_secure_storage_tvos
+framework | path_provider_tvos          | tvos     | pub:path_provider_tvos
+framework | shared_preferences_tvos     | tvos     | pub:shared_preferences_tvos
+framework | sqflite_tvos                | tvos     | pub:sqflite_tvos
+framework | flutter_inappwebview_ios    | ios      | pub:flutter_inappwebview_ios
+framework | gamepads_ios                | ios      | pub:gamepads_ios
+framework | archive_extract             | -        | none: Moon TV's own plugin (packages/archive_extract); its LzmaSDK-ObjC dependency is listed below
+framework | moonfin_game_host           | ios      | none: Moon TV's own code (ios/game_host); the cores it embeds are listed below
+framework | libretro_host               | ios      | native:libretro-api.txt
+static    | libretro.h (tvOS Runner)    | tvos     | native:libretro-api.txt
+
+# Playback engine and FFmpeg (Swift packages AetherEngine, FFmpegBuild 3.10.2: FFmpeg n8.1.3, libzvbi 0.2.46, dav1d 1.5.4)
+static    | AetherEngine                | ios,tvos | native:aetherengine.txt
+framework | AetherLibavcodec            | ios,tvos | native:lgpl-2.1.txt
+framework | AetherLibavfilter           | ios,tvos | native:lgpl-2.1.txt
+framework | AetherLibavformat           | ios,tvos | native:lgpl-2.1.txt
+framework | AetherLibavutil             | ios,tvos | native:lgpl-2.1.txt
+framework | AetherLibswresample         | ios,tvos | native:lgpl-2.1.txt
+framework | AetherLibswscale            | ios,tvos | native:lgpl-2.1.txt
+framework | AetherLibdav1d              | ios,tvos | native:dav1d.txt
+framework | AetherLibzimg               | ios,tvos | native:zimg.txt
+framework | AetherLibzvbi               | ios,tvos | native:libzvbi.txt
+static    | LibDovi (libdovi 3.3.2)     | ios,tvos | native:libdovi.txt, native:libdovi-packaging.txt, native:libdovi-rust.txt
+static    | SMBClient                   | -        | native:smbclient.txt
+
+# Subtitle rendering (libass-build 0.17.5)
+static    | libass-build build scripts  | ios,tvos | native:libass-build-packaging.txt
+framework | Libass                      | ios,tvos | native:libass.txt
+framework | Libfreetype                 | ios,tvos | native:freetype.txt
+framework | Libfribidi                  | ios,tvos | native:fribidi.txt
+framework | Libharfbuzz                 | ios,tvos | native:harfbuzz.txt
+framework | Libunibreak                 | ios,tvos | native:libunibreak.txt
+
+# Emulator cores, Apple TV only. The iPhone and iPad app carries none: no
+# store build populates ios/game_host/cores (fetch_cores.sh and build_cores.sh
+# are run by hand), so the 2026111605 IPA had no *_libretro framework.
+# Snes9x, Genesis Plus GX and Gambatte left every build on 2026-11-16 (the owner):
+# two non-commercial licences and one GPL-2.0-only, none GPL-3.0-compatible.
+framework | fceumm_libretro             | tvos     | core:fceumm
+framework | mgba_libretro               | tvos     | core:mgba
+framework | pcsx_rearmed_libretro       | tvos     | core:pcsx_rearmed
+
+# iPhone/iPad only: CocoaPods (ios/Podfile.lock). UnrarKit and the rar plugin
+# left the iOS app on 2026-11-16 (UnRAR's licence is not GPL-compatible);
+# UnrarKit's notice stays for the macOS app, hence "-" below. archive_extract and
+# LzmaSDK-ObjC (7z, CB7 comics) left it on 2026-11-17: LZMA SDK 19.00 carries
+# CVE-2023-31102 and no fixed LzmaSDK-ObjC exists; "-" for the same reason.
+framework | LzmaSDK_ObjC                | -        | native:lzmasdk-objc.txt
+framework | OrderedSet                  | ios      | native:orderedset.txt
+framework | UnrarKit                    | -        | native:unrarkit.txt, native:unrar.txt
+
+# iPhone/iPad only: PDFium (pdfium_flutter 0.2.1 fork, chromium/8125; packages/pdfium_flutter_fork)
+framework | PDFium                      | ios      | native:pdfium.txt, native:pdfium-third-party.txt
+
+# iPhone/iPad only: static Swift packages (ios Package.resolved)
+static    | SDWebImage                  | ios      | native:sdwebimage.txt
+static    | DKImagePickerController     | ios      | native:dkimagepickercontroller.txt
+static    | DKPhotoGallery              | ios      | native:dkphotogallery.txt
+static    | DKCamera                    | ios      | native:dkcamera.txt
+static    | SwiftyGif                   | ios      | native:swiftygif.txt
+static    | TOCropViewController        | ios      | native:tocropviewcontroller.txt
+static    | CwlCatchException           | ios      | native:cwlcatchexception.txt
+
+# iPhone/iPad only: the home tunnel, AppTunnel.xcframework (a static Go archive)
+static    | AppTunnel                   | ios      | none: Moon TV's own Go code (native/app_tunnel); the Go modules it links are listed below
+static    | Go runtime and golang.org/x | ios      | native:go.txt
+static    | wireguard-go                | ios      | native:wireguard-go.txt
+static    | gVisor                      | ios      | native:gvisor.txt
+static    | google/btree                | ios      | native:btree.txt
+
+# Fonts (assets/fonts, assets/subtitle_fonts), every one OFL-1.1
+static    | Bundled fonts               | ios,tvos | native:fonts-ofl.txt

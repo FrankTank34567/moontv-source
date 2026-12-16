@@ -1,0 +1,51 @@
+PODS:
+  - Flutter (1.0.0)
+  - flutter_inappwebview_ios (0.0.1):
+    - Flutter
+    - flutter_inappwebview_ios/Core (= 0.0.1)
+    - OrderedSet (~> 6.0.3)
+  - flutter_inappwebview_ios/Core (0.0.1):
+    - Flutter
+    - OrderedSet (~> 6.0.3)
+  - gamepads_ios (0.1.1):
+    - Flutter
+  - libretro_host (0.1.0)
+  - moonfin_game_host (0.1.0):
+    - Flutter
+    - libretro_host
+  - OrderedSet (6.0.3)
+
+DEPENDENCIES:
+  - Flutter (from `Flutter`)
+  - flutter_inappwebview_ios (from `.symlinks/plugins/flutter_inappwebview_ios/ios`)
+  - gamepads_ios (from `.symlinks/plugins/gamepads_ios/ios`)
+  - libretro_host (from `../native/libretro_host`)
+  - moonfin_game_host (from `game_host`)
+
+SPEC REPOS:
+  trunk:
+    - OrderedSet
+
+EXTERNAL SOURCES:
+  Flutter:
+    :path: Flutter
+  flutter_inappwebview_ios:
+    :path: ".symlinks/plugins/flutter_inappwebview_ios/ios"
+  gamepads_ios:
+    :path: ".symlinks/plugins/gamepads_ios/ios"
+  libretro_host:
+    :path: "../native/libretro_host"
+  moonfin_game_host:
+    :path: game_host
+
+SPEC CHECKSUMS:
+  Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
+  flutter_inappwebview_ios: 6f63631e2c62a7c350263b13fa5427aedefe81d4
+  gamepads_ios: 1d2930c7a4450a9a1b57444ebf305a6a6cbeea0b
+  libretro_host: becbc28b6e0d23dffeef32b0d432ab4990798f1a
+  moonfin_game_host: 2a17ab4af0f82f81393a16991061bd04752a9b0e
+  OrderedSet: e539b66b644ff081c73a262d24ad552a69be3a94
+
+PODFILE CHECKSUM: 6d7afe8e70d16e46527382e4a92406ecc3f5687d
+
+COCOAPODS: 1.16.2

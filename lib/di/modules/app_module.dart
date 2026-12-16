@@ -1,0 +1,280 @@
+import 'package:get_it/get_it.dart';
+import 'package:jellyfin_preference/jellyfin_preference.dart';
+import 'package:playback_core/playback_core.dart';
+import 'package:server_core/server_core.dart';
+
+import '../../auth/repositories/session_repository.dart';
+import '../../data/services/discover_access.dart';
+import '../../auth/store/authentication_store.dart';
+import '../../auth/store/credential_store.dart';
+import '../../data/repositories/mdblist_repository.dart';
+import '../../data/repositories/multi_server_repository.dart';
+import '../../data/repositories/media_bar_repository.dart';
+import '../../data/repositories/offline_repository.dart';
+import '../../data/services/media_server_client_factory.dart';
+import '../../data/repositories/seerr_repository.dart';
+import '../../data/repositories/tmdb_repository.dart';
+import '../../data/repositories/user_views_repository.dart';
+import '../../data/repositories/search_repository.dart';
+import '../../data/repositories/item_mutation_repository.dart';
+import '../../data/repositories/unified_search_repository.dart';
+import '../../util/game_library.dart';
+import '../../data/services/background_service.dart';
+import '../../data/services/app_update_service.dart';
+import '../../data/services/cast/airplay_provider.dart';
+import '../../data/services/cast/airplay_command_bridge.dart';
+import '../../data/services/cast/cast_service.dart';
+import '../../data/services/cast/dlna_provider.dart';
+import '../../data/services/cast/native_airplay_channel.dart';
+import '../../data/services/cast/native_dlna_channel.dart';
+import '../../data/services/cast/native_cast_channel.dart';
+import '../../data/services/cast/remote_session_cast_provider.dart';
+import '../../data/services/plugin_sync_service.dart';
+import '../../data/services/person_settings_sync.dart';
+import '../../data/services/server_messages_service.dart';
+import '../../data/services/retro_artwork/retro_artwork_activity_gate.dart';
+import '../../data/services/retro_artwork/retro_artwork_cache.dart';
+import '../../data/services/retro_artwork/retro_artwork_disk_cache.dart';
+import '../../data/services/custom_external_lists_service.dart';
+import '../../data/services/recording_changes.dart';
+import '../../data/services/row_data_source.dart';
+import '../../data/services/socket_handler.dart';
+import '../../data/services/pending_rating_store.dart';
+import '../../data/services/sync_service.dart';
+import '../../data/services/theme_music_service.dart';
+import '../../data/services/live_want_world.dart';
+import '../../data/services/want_service.dart';
+import '../../data/viewmodels/media_bar_view_model.dart';
+import '../../data/viewmodels/seerr_discover_view_model.dart';
+import '../../playback/external_player_service.dart';
+import '../../preference/seerr_preferences.dart';
+import '../../preference/user_preferences.dart';
+import '../../ui/screensaver/screensaver_controller.dart';
+import '../../ui/screens/home/home_view_model.dart';
+import '../../ui/screens/setup/setup_wizard_gate.dart';
+
+final _getIt = GetIt.instance;
+
+void resetUserScopedSingletons() {
+  void unregister<T extends Object>() {
+    if (_getIt.isRegistered<T>()) {
+      _getIt.unregister<T>();
+    }
+  }
+
+  unregister<SeerrDiscoverViewModel>();
+  // Before the repository it holds. A WantService that outlived a server switch
+  // would keep answering every offer against a dead SeerrRepository, silently.
+  unregister<WantService>();
+  unregister<SeerrRepository>();
+  unregister<HomeViewModel>();
+  unregister<MediaBarViewModel>();
+  unregister<MultiServerRepository>();
+  unregister<ThemeMusicService>();
+  unregister<MediaBarRepository>();
+  unregister<TmdbRepository>();
+  unregister<MdbListRepository>();
+  unregister<RowDataSource>();
+  RowDataSource.clearRecommendationCache();
+  unregister<ItemMutationRepository>();
+  unregister<SearchRepository>();
+  unregister<UnifiedSearchRepository>();
+  unregister<UserViewsRepository>();
+  unregister<GameLibraryRegistry>();
+
+  _registerUserScopedSingletons();
+}
+
+void registerAppModule() {
+  _getIt.registerLazySingleton(() => RetroArtworkActivityGate());
+  _getIt.registerLazySingletonAsync<RetroArtworkByteCache>(
+    () => openDefaultRetroArtworkDiskCache(),
+    dispose: (cache) => cache.dispose(),
+  );
+  _getIt.registerLazySingleton(() => SocketHandler());
+  _getIt.registerLazySingleton(() => CustomExternalListsService());
+  _getIt.registerLazySingleton(
+    () => BackgroundService(),
+    dispose: (service) => service.dispose(),
+  );
+  _getIt.registerLazySingleton(
+    () =>
+        AppUpdateService(_getIt<PreferenceStore>(), _getIt<UserPreferences>()),
+  );
+  _getIt.registerLazySingleton(
+    () => ScreensaverController(
+      _getIt<UserPreferences>(),
+      _getIt<PlaybackManager>(),
+    ),
+    dispose: (controller) => controller.dispose(),
+  );
+  _getIt.registerLazySingleton(() => SetupWizardGate(_getIt<UserPreferences>()));
+  _getIt.registerLazySingleton(() => const NativeCastChannel());
+  _getIt.registerLazySingleton(() => const NativeDlnaChannel());
+  _getIt.registerLazySingleton(() => const NativeAirPlayChannel());
+  _getIt.registerLazySingleton(
+    () => AirPlayCommandBridge(
+      _getIt<NativeAirPlayChannel>(),
+      _getIt<PlaybackManager>(),
+    ),
+    dispose: (bridge) => bridge.dispose(),
+  );
+  _getIt.registerLazySingleton(
+    () => CastService(
+      [
+        RemoteSessionCastProvider(_getIt<MediaServerClientFactory>()),
+        AirPlayProvider(
+          _getIt<NativeCastChannel>(),
+          _getIt<NativeAirPlayChannel>(),
+          _getIt<MediaServerClientFactory>(),
+        ),
+        DlnaProvider(
+          _getIt<NativeDlnaChannel>(),
+          _getIt<MediaServerClientFactory>(),
+        ),
+      ],
+      nativeDlna: _getIt<NativeDlnaChannel>(),
+      nativeAirPlay: _getIt<NativeAirPlayChannel>(),
+    ),
+    dispose: (service) => service.dispose(),
+  );
+  _getIt.registerLazySingleton(
+    () => PluginSyncService(_getIt<UserPreferences>(), _getIt())
+      ..personSettingsSync =
+          (client) => PersonSettingsSync.instance.sync(client: client),
+  );
+  // Discover for adults (2026-10-24): the server's answer for the profile
+  // signed in now, read through whichever client is registered at the time.
+  _getIt.registerLazySingleton<DiscoverAccess>(DiscoverAccess.new);
+  _getIt.registerLazySingleton(
+    () => ServerMessagesService(_getIt<PreferenceStore>()),
+    dispose: (service) => service.dispose(),
+  );
+  _getIt.registerLazySingleton(
+    () => SeerrPreferences(
+      _getIt<PreferenceStore>(),
+      _getIt<SessionRepository>(),
+    ),
+  );
+  _getIt.registerLazySingleton<PendingRatingStore>(
+    () => PendingRatingStore(_getIt<PreferenceStore>()),
+  );
+  _getIt.registerLazySingleton<SyncService>(
+    () => SyncService(_getIt<OfflineRepository>(), _getIt<PendingRatingStore>()),
+  );
+  _getIt.registerLazySingleton(() => const ExternalPlayerService());
+  // App-wide, not user-scoped: a change made under one profile is still a
+  // change to the household's recordings. A repository built with only a
+  // client (most are) reaches this one through RecordingChanges.instance, so
+  // every screen hears every write.
+  _getIt.registerLazySingleton<RecordingChanges>(
+    () => RecordingChanges(),
+    dispose: (changes) => changes.dispose(),
+  );
+
+  _registerUserScopedSingletons();
+}
+
+void _registerUserScopedSingletons() {
+  _getIt.registerLazySingleton(
+    () => MultiServerRepository(
+      _getIt<AuthenticationStore>(),
+      _getIt<CredentialStore>(),
+      _getIt<MediaServerClientFactory>(),
+      _getIt<SessionRepository>(),
+    ),
+  );
+  _getIt.registerLazySingleton(
+    () => UserViewsRepository(_getIt()),
+    dispose: (repository) => repository.dispose(),
+  );
+  _getIt.registerLazySingleton(() => GameLibraryRegistry());
+  _getIt.registerLazySingleton(() => SearchRepository(_getIt()));
+  // The one the Siri answers (voice_commands.dart) and the grid's team names
+  // (grid_programmes.dart) ask GetIt for. Nothing registered it, so both
+  // always read "no plugin": "record X" said it could not look X up, a
+  // followed team's game was never found by the team rule, and the grid drew
+  // no team names (found 2026-11-14 in the stock-server audit). Per sign-in,
+  // like the other server-scoped repositories, so a server switch gets a
+  // fresh one.
+  _getIt.registerLazySingleton(
+    () => UnifiedSearchRepository(_getIt<MediaServerClient>()),
+  );
+  _getIt.registerLazySingleton(() => ItemMutationRepository(_getIt()));
+  _getIt.registerLazySingleton(
+    () => RowDataSource(_getIt<MediaServerClient>()),
+  );
+  _getIt.registerLazySingleton(
+    () => MdbListRepository(
+      _getIt<MediaServerClient>(),
+      _getIt<TmdbRepository>(),
+    ),
+    dispose: (repository) => repository.dispose(),
+  );
+  _getIt.registerLazySingleton(
+    () => TmdbRepository(_getIt<MediaServerClient>()),
+    dispose: (repository) => repository.dispose(),
+  );
+  _getIt.registerLazySingleton(
+    () => MediaBarRepository(
+      _getIt<MediaServerClient>(),
+      _getIt<UserPreferences>(),
+    ),
+  );
+  _getIt.registerLazySingleton(
+    () => MediaBarViewModel(
+      _getIt<MediaBarRepository>(),
+      _getIt<MdbListRepository>(),
+      _getIt<UserPreferences>(),
+      _getIt<MediaServerClient>(),
+    ),
+    // A profile switch unregisters this (resetUserScopedSingletons). Without
+    // a dispose the old one kept listening to the app-lifetime preferences
+    // and reloaded, as whoever is signed in now, on every media bar setting
+    // change: one more for each switch (Fable review 2026-11-29, S-M2).
+    dispose: (vm) => vm.dispose(),
+  );
+  _getIt.registerLazySingleton(
+    () => HomeViewModel(
+      dataSource: _getIt<RowDataSource>(),
+      prefs: _getIt<UserPreferences>(),
+      client: _getIt<MediaServerClient>(),
+      mediaBarViewModel: _getIt<MediaBarViewModel>(),
+      multiServerRepo: _getIt<MultiServerRepository>(),
+    ),
+  );
+  _getIt.registerLazySingleton(
+    () => ThemeMusicService(
+      _getIt<MediaServerClient>(),
+      _getIt<UserPreferences>(),
+      _getIt<PlaybackManager>(),
+      _getIt<PlaybackArbiter>(),
+    ),
+    // The old one held a playback subscription and a lifecycle observer for
+    // each profile switch (S-M2).
+    dispose: (service) => service.dispose(),
+  );
+  _getIt.registerLazySingletonAsync<SeerrRepository>(
+    () async => SeerrRepository(
+      _getIt<PreferenceStore>(),
+      _getIt<SessionRepository>(),
+      _getIt<MediaServerClient>(),
+    ),
+  );
+  // Asynchronous because SeerrRepository is. Nothing resolves this until a
+  // press-and-hold actually asks, and the menu's own budget covers the wait.
+  _getIt.registerLazySingletonAsync<WantService>(
+    () async => WantService(
+      LiveWantWorld(
+        UnifiedSearchRepository(_getIt<MediaServerClient>()),
+        await _getIt.getAsync<SeerrRepository>(),
+      ),
+    ),
+  );
+  _getIt.registerLazySingletonAsync<SeerrDiscoverViewModel>(
+    () async => SeerrDiscoverViewModel(
+      await _getIt.getAsync<SeerrRepository>(),
+      _getIt<SeerrPreferences>(),
+    ),
+  );
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+  aps-environment: the home's emergency alert pushes (the icon's number and
+  the background refresh of the Top Shelf; docs/EMERGENCY-ALERTS-API.md 7.5).
+  "development" here: Xcode signs the household's builds with the team's
+  development profile (sandbox APNs) and the App Store export replaces it
+  with the distribution profile's "production" (tool/app_store/archive.sh
+  checks the exported app says production). Not in the Top Shelf extension,
+  which never registers. No time-sensitive key: tvOS has no such thing.
+-->
+<dict>
+	<key>aps-environment</key>
+	<string>development</string>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.moontv.app</string>
+	</array>
+</dict>
+</plist>

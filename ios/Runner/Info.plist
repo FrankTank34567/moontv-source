@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AppIdentifierPrefix</key>
+	<string>$(AppIdentifierPrefix)</string>
+	<!-- No Firebase or Google Analytics keys (privacy audit 2026-11-15). They
+	     were opt-out switches for SDKs this fork does not link, and they read
+	     to anyone opening the bundle as though it did. What stops such an SDK
+	     coming back is now a check, not a switch: tool/privacy/check_app_bundle.sh
+	     fails a built app that links one, and test/privacy/no_tracking_dependencies_test.dart
+	     fails a pubspec.lock that names one. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Moon TV</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Moon TV</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(FLUTTER_BUILD_NAME)</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<!-- moonfin:// deep links, delivered to Dart by app_links. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>CFBundleURLName</key>
+			<string>com.moontv.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>moonfin</string>
+			</array>
+		</dict>
+	</array>
+	<!-- Keep the engine's built-in deep linking off so raw moonfin:// URIs
+	     only reach DeepLinkService. -->
+	<key>FlutterDeepLinkingEnabled</key>
+	<false/>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<!-- audio is what Picture in Picture and lock-screen playback need.
+	     remote-notification (2026-11-18): the household's own server sends
+	     emergency alert notifications and, when an alert ends, a background
+	     push that takes its notification away (AlertsOutsideChannel.swift,
+	     AppDelegate didReceiveRemoteNotification; the server scripts
+	     docs/EMERGENCY-ALERTS-API.md 7.5). The Firebase leftover this mode
+	     once was (HIG audit H30) is gone; this one has code behind it
+	     (test/app/background_modes_test.dart). -->
+	<!-- BGTaskSchedulerPermittedIdentifiers: ONLY the continued-processing
+	     downloads (BGContinuedProcessingTask, iOS 26+, AppDelegate.swift
+	     ContinuedDownloads), one fresh <bundle>.downloads.<id> per job under
+	     this wildcard. That task kind needs no UIBackgroundModes entry
+	     (Apple, "Performing long-running tasks on iOS and iPadOS": an
+	     identifier prefixed with the bundle id, the Live Activity, and an
+	     entitlement only for background GPU, which this app does not ask
+	     for). So no "processing" and no "fetch" here: there is no
+	     BGProcessingTask or BGAppRefreshTask on iOS, and a mode with no task
+	     behind it is the 2.5.4 risk (App Store plan 3.9 item 8, checked
+	     round 9; test/app/background_modes_test.dart keeps the two in step). -->
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER).downloads.*</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+		<string>remote-notification</string>
+	</array>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<!-- Which ONE CarPlay entitlement this build carries: "audio" (music,
+	     audiobooks and, where the screen shows video, Live TV, Recordings and
+	     Library) or "video" (those three only; audio-only content is not
+	     allowed under it). Set by the build setting MOONTV_CARPLAY_CATEGORY,
+	     which tool/app_store/archive.sh and tool/ios_free_team/
+	     build_and_install.sh pass with the matching entitlements file
+	     (CARPLAY=audio|video). Empty when unset: read as audio, the key the
+	     project's own Runner/RunnerRelease entitlements have always carried.
+	     A build signed with RunnerFreeTeam.entitlements has no CarPlay at
+	     all, and this key is then never read. CarPlayBridge.swift reads it. -->
+	<key>MoonTVCarPlayCategory</key>
+	<string>$(MOONTV_CARPLAY_CATEGORY)</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<true/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>UIWindowScene</string>
+					<key>UISceneConfigurationName</key>
+					<string>flutter</string>
+					<key>UISceneDelegateClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
+				</dict>
+			</array>
+			<key>CPTemplateApplicationSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>CPTemplateApplicationScene</string>
+					<key>UISceneConfigurationName</key>
+					<string>CarPlayConfiguration</string>
+					<key>UISceneDelegateClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).CarPlaySceneDelegate</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Moon TV uses the camera only to read the code on your television when you connect to home.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Moon TV uses your local network to find your media server.</string>
+	<!-- Only asked for if you tap the microphone in search. 2026-09-25: it used to
+	     say "while you hold"; the button is press to start, press to stop, and the
+	     listener also ends after a 3 s pause (VoiceSearchController pauseFor). -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Moon TV listens only after you press the search microphone, and stops when you finish speaking or press it again, so you can say what you are looking for instead of typing it.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Moon TV opens your photos only when you pick one yourself, so you can use it as artwork for a programme or film.</string>
+	<!-- Location (2026-11-16, App Store Connect ITMS-90683 on build 2026111604):
+	     Moon TV never asks for location, but the app binary references
+	     CLLocationManager through DKCamera (DKCameraLocationManager, which tags a
+	     photo taken in its camera with where it was taken), pulled in by
+	     file_picker via DKImagePickerController. Apple requires the string for any
+	     binary that references the API. The App Privacy answers do not
+	     change: no location is collected. tool/app_store/release_info_plist.py
+	     check fails an archive whose binaries reference a guarded API without
+	     its string.
+	     permission_handler's Package.swift compiles a permission in for any
+	     usage string here, so this string alone brought in its location
+	     strategy (requestAlwaysAuthorization) and build 2026111606 drew
+	     ITMS-90683 for the Always string. Every iOS build sources
+	     ios/scripts/permission_handler_defines.sh, which turns all but the
+	     microphone off whatever this file holds; archive.sh fails a Runner
+	     that still has the location strategy. -->
+	<!-- 2026-11-22 (the owner: "TVs, phones and iPads follow where the device itself
+	     is"): Moon TV now asks, once, for When In Use location, so emergency
+	     alerts are for where this phone or iPad is (AlertsLocation in
+	     AlertsOutsideChannel.swift: one approximate fix, rounded to 0.01 degree
+	     before Dart sees it, sent only to the household's own server). Reduced
+	     accuracy by default. Never Always: permission_handler's location
+	     strategy stays compiled out (permission_handler_defines.sh), and
+	     archive.sh still fails a Runner with requestAlwaysAuthorization. -->
+	<!-- 2026-11-30 (the owner, the App Privacy label: "Change the app to fit"): Ship
+	     Watch's "Use where I'm standing" (2026-11-27, one precise fix and the
+	     ShipWatchPlace temporary full-accuracy purpose) is gone; its places are
+	     typed or pasted. The approximate alert point is the only location use. -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Moon TV uses this device's approximate location only to show emergency alerts for where you are. It is rounded to about a kilometer and goes only to your home's own server. A new photo taken while choosing a picture can also be tagged with where it was taken.</string>
+	<key>NSLocationDefaultAccuracyReduced</key>
+	<true/>
+	<!-- No other location strings: never Always (HIG Privacy: "Request
+	     permission only when your app clearly needs access"). -->
+	<!-- Apple turns the recording into words. On iPhone and iPad this can
+	     involve Apple's servers, so search by voice may not work while the
+	     house has no internet. Typing always works. -->
+	<!-- Siri: household builds only (the owner 2026-11-17; code behind MOONTV_SIRI). App Intents
+	     and App Shortcuts need no Siri key here and no Siri entitlement. Round 10's media
+	     handler (INPlayMediaIntent) was removed: Apple lists that intent as "Siri Intents
+	     (audio only)". -->
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Moon TV turns what you said into words, so it can search for it.</string>
+	<!-- Three strings for APIs the app never calls (preflight 2026-11-17,
+	     tool/app_store/purpose_strings.py): Apple wants the string for any
+	     protected API a binary references, and the app is killed if one is
+	     called without it. None can be compiled out: their plugins' SwiftPM
+	     manifests have no switch for them (permission_handler's has, see
+	     ios/scripts/permission_handler_defines.sh; none of these keys turns
+	     on a permission there, because that file sets every define).
+	     Face ID: flutter_secure_storage_darwin makes an LAContext only when a
+	       caller asks for the Secure Enclave; lib/auth/store/credential_store_io.dart
+	       never does, and sets no access-control (biometric) flags.
+	     Apple Music: file_picker's audio picker (MPMediaPickerController,
+	       PICKER_AUDIO, always on in its Package.swift); nothing in lib/ picks
+	       FileType.audio.
+	     Photos add: DKPhotoGallery's "Save Image" in its preview
+	       (UIImageWriteToSavedPhotosAlbum), part of DKImagePickerController,
+	       which file_picker depends on unconditionally. file_picker uses it
+	       only below iOS 14; Moon TV needs iOS 16, where pictures are picked
+	       with PHPicker and nothing can be saved to the library. -->
+	<key>NSFaceIDUsageDescription</key>
+	<string>Moon TV does not use Face ID. This message is required by a component that keeps your sign-in safe on this device.</string>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>Moon TV does not open your music library. This message is required by the component Moon TV uses to pick files and pictures.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Moon TV does not save anything to your photo library. This message is required by the component Moon TV uses to pick pictures.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_jellyfin._tcp</string>
+		<string>_emby._tcp</string>
+	</array>
+        <key>UIFileSharingEnabled</key>
+        <true/>
+        <key>LSSupportsOpeningDocumentsInPlace</key>
+        <true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	</dict>
+</plist>

@@ -1,0 +1,793 @@
+{
+ "schema": 1,
+ "catalogVersion": "2026-11-22.1",
+ "displays": [
+  "off",
+  "banner",
+  "fullscreen"
+ ],
+ "soundKeys": [
+  "usEas",
+  "caAttention",
+  "chime",
+  "none"
+ ],
+ "severities": [
+  "extreme",
+  "warning",
+  "watch",
+  "advisory"
+ ],
+ "actions": [
+  "dismiss",
+  "watchLocal",
+  "moreInfo",
+  "snooze"
+ ],
+ "snoozeMinutes": 10,
+ "slideAway": {
+  "about": "An alert that is not consequential slides off the strip by itself if nobody acknowledges it. The server decides each alert's minutes (presentation.slideAwayMinutes; null = never) from the first rule below that matches, else from its type's slideAwayMinutes. An alert that slid away is still active: it stays in the app's list of current alerts and on the icon badge until it ends, and it shows again only when it is updated. Forced types and the extreme level never slide away, whatever these rules say.",
+  "minMinutes": 1,
+  "maxMinutes": 240,
+  "rules": [
+   {
+    "id": "forced",
+    "if": {
+     "forced": true
+    },
+    "minutes": null,
+    "why": "Presidential, national and the most dangerous hazards"
+   },
+   {
+    "id": "broadcastIntrusive",
+    "if": {
+     "type": [
+      "national",
+      "extremeHazard",
+      "caImmediate"
+     ]
+    },
+    "minutes": null,
+    "why": "EAS national and Alert Ready broadcast immediately"
+   },
+   {
+    "id": "extremeOrSevere",
+    "if": {
+     "severity": [
+      "Extreme",
+      "Severe"
+     ]
+    },
+    "minutes": null,
+    "why": "CAP severity Extreme or Severe"
+   },
+   {
+    "id": "extremeLevel",
+    "if": {
+     "level": [
+      "extreme"
+     ]
+    },
+    "minutes": null,
+    "why": "Drawn at the extreme level"
+   },
+   {
+    "id": "statements",
+    "if": {
+     "eventEndsWith": [
+      "Statement",
+      "Outlook"
+     ]
+    },
+    "minutes": 2,
+    "why": "Statements and outlooks"
+   },
+   {
+    "id": "quietAlerts",
+    "if": {
+     "event": [
+      "Air Quality Alert"
+     ]
+    },
+    "minutes": 2,
+    "why": "Named alerts that are advisories in all but name"
+   },
+   {
+    "id": "warnings",
+    "if": {
+     "level": [
+      "warning"
+     ]
+    },
+    "minutes": null,
+    "why": "Every warning"
+   },
+   {
+    "id": "warningNames",
+    "if": {
+     "eventEndsWith": [
+      "Warning",
+      "Emergency"
+     ]
+    },
+    "minutes": null,
+    "why": "Every warning or emergency by name"
+   },
+   {
+    "id": "past",
+    "if": {
+     "urgency": [
+      "Past"
+     ]
+    },
+    "minutes": 2,
+    "why": "CAP urgency Past: it is over"
+   },
+   {
+    "id": "minor",
+    "if": {
+     "severity": [
+      "Minor"
+     ]
+    },
+    "minutes": 2,
+    "why": "CAP severity Minor"
+   },
+   {
+    "id": "moderate",
+    "if": {
+     "severity": [
+      "Moderate"
+     ]
+    },
+    "minutes": 5,
+    "why": "CAP severity Moderate"
+   }
+  ]
+ },
+ "masterSwitch": {
+  "offHidesEverything": true,
+  "offText": "Emergency alerts are off. No alerts at all will show on this device, not even national emergencies."
+ },
+ "soundAssets": [
+  {
+   "key": "caAttention",
+   "contentType": "audio/mpeg",
+   "bytes": 133791,
+   "sha256": "eb19d5620e5a352690326c8f85f7fbaa4430f390f515769b64c9ce98cf04763c",
+   "seconds": 8.1,
+   "credit": "Canadian Alerting Attention Signal, from Pelmorex's NAAD System resources (alerts.pelmorex.com)",
+   "use": "Only for verified, live Canadian alerts marked Broadcast Immediately (NPAS Common Look and Feel Guidance 2.0, 8.4.5)"
+  }
+ ],
+ "groups": [
+  {
+   "id": "national",
+   "name": "National and extreme",
+   "order": 10
+  },
+  {
+   "id": "life",
+   "name": "Life safety",
+   "order": 20
+  },
+  {
+   "id": "weather",
+   "name": "Weather",
+   "order": 30
+  },
+  {
+   "id": "water",
+   "name": "Lakes and coasts",
+   "order": 40
+  },
+  {
+   "id": "canada",
+   "name": "Canada",
+   "order": 50
+  },
+  {
+   "id": "earth",
+   "name": "Earthquakes",
+   "order": 60
+  },
+  {
+   "id": "quiet",
+   "name": "Watches and advisories",
+   "order": 70
+  },
+  {
+   "id": "tests",
+   "name": "Tests",
+   "order": 80
+  }
+ ],
+ "types": [
+  {
+   "id": "national",
+   "name": "Presidential and national",
+   "description": "Messages from the President or the nation's alert system. Always full screen with sound while alerts are on.",
+   "group": "national",
+   "icon": "national",
+   "severity": "extreme",
+   "color": "extreme",
+   "forced": true,
+   "defaults": {
+    "display": "fullscreen",
+    "pause": true,
+    "sound": true
+   },
+   "slideAwayMinutes": null,
+   "soundKey": "usEas",
+   "soundSelectable": false,
+   "order": 10,
+   "outside": {
+    "badge": true,
+    "shelf": true,
+    "push": "timeSensitive"
+   }
+  },
+  {
+   "id": "extremeHazard",
+   "name": "Nuclear, radiation, tsunami, extreme wind",
+   "description": "The most dangerous hazards. Always full screen with sound while alerts are on.",
+   "group": "national",
+   "icon": "radiation",
+   "severity": "extreme",
+   "color": "extreme",
+   "forced": true,
+   "defaults": {
+    "display": "fullscreen",
+    "pause": true,
+    "sound": true
+   },
+   "slideAwayMinutes": null,
+   "soundKey": "usEas",
+   "soundSelectable": false,
+   "order": 20,
+   "outside": {
+    "badge": true,
+    "shelf": true,
+    "push": "timeSensitive"
+   }
+  },
+  {
+   "id": "civil",
+   "name": "Civil emergency and evacuation",
+   "description": "Civil emergencies, civil danger, evacuate now, local area emergencies.",
+   "group": "life",
+   "icon": "evacuation",
+   "severity": "warning",
+   "color": "warning",
+   "forced": false,
+   "defaults": {
+    "display": "fullscreen",
+    "pause": true,
+    "sound": true
+   },
+   "slideAwayMinutes": null,
+   "soundKey": "usEas",
+   "soundSelectable": true,
+   "order": 30,
+   "outside": {
+    "badge": true,
+    "shelf": true,
+    "push": "timeSensitive"
+   }
+  },
+  {
+   "id": "shelter",
+   "name": "Shelter in place",
+   "description": "Stay inside until told otherwise.",
+   "group": "life",
+   "icon": "shelter",
+   "severity": "warning",
+   "color": "warning",
+   "forced": false,
+   "defaults": {
+    "display": "fullscreen",
+    "pause": true,
+    "sound": true
+   },
+   "slideAwayMinutes": null,
+   "soundKey": "usEas",
+   "soundSelectable": true,
+   "order": 40,
+   "outside": {
+    "badge": true,
+    "shelf": true,
+    "push": "timeSensitive"
+   }
+  },
+  {
+   "id": "tornado",
+   "name": "Tornado",
+   "description": "Tornado warnings.",
+   "group": "life",
+   "icon": "tornado",
+   "severity": "warning",
+   "color": "warning",
+   "forced": false,
+   "defaults": {
+    "display": "fullscreen",
+    "pause": true,
+    "sound": true
+   },
+   "slideAwayMinutes": null,
+   "soundKey": "usEas",
+   "soundSelectable": true,
+   "order": 50,
+   "outside": {
+    "badge": true,
+    "shelf": true,
+    "push": "timeSensitive"
+   }
+  },
+  {
+   "id": "child",
+   "name": "Child abduction (AMBER)",
+   "description": "A child has been taken and may be nearby.",
+   "group": "life",
+   "icon": "child",
+   "severity": "warning",
+   "color": "warning",
+   "forced": false,
+   "defaults": {
+    "display": "banner",
+    "pause": false,
+    "sound": true
+   },
+   "slideAwayMinutes": null,
+   "soundKey": "usEas",
+   "soundSelectable": true,
+   "order": 60,
+   "outside": {
+    "badge": true,
+    "shelf": true,
+    "push": "timeSensitive"
+   }
+  },
+  {
+   "id": "hazmat",
+   "name": "Hazardous materials",
+   "description": "Chemical spills, gas leaks and other dangerous materials.",
+   "group": "life",
+   "icon": "hazmat",
+   "severity": "warning",
+   "color": "warning",
+   "forced": false,
+   "defaults": {
+    "display": "banner",
+    "pause": false,
+    "sound": true
+   },
+   "slideAwayMinutes": null,
+   "soundKey": "usEas",
+   "soundSelectable": true,
+   "order": 70,
+   "outside": {
+    "badge": true,
+    "shelf": true,
+    "push": "timeSensitive"
+   }
+  },
+  {
+   "id": "lawEnforcement",
+   "name": "Law enforcement and Blue Alert",
+   "description": "Police warnings, and Blue Alerts about attacks on officers.",
+   "group": "life",
+   "icon": "police",
+   "severity": "warning",
+   "color": "warning",
+   "forced": false,
+   "defaults": {
+    "display": "banner",
+    "pause": false,
+    "sound": true
+   },
+   "slideAwayMinutes": null,
+   "soundKey": "usEas",
+   "soundSelectable": true,
+   "order": 80,
+   "outside": {
+    "badge": true,
+    "shelf": true,
+    "push": "timeSensitive"
+   }
+  },
+  {
+   "id": "thunderstorm",
+   "name": "Severe thunderstorm",
+   "description": "Severe thunderstorm warnings.",
+   "group": "weather",
+   "icon": "thunderstorm",
+   "severity": "warning",
+   "color": "warning",
+   "forced": false,
+   "defaults": {
+    "display": "banner",
+    "pause": false,
+    "sound": true
+   },
+   "slideAwayMinutes": null,
+   "soundKey": "usEas",
+   "soundSelectable": true,
+   "order": 90,
+   "outside": {
+    "badge": true,
+    "shelf": true,
+    "push": "timeSensitive"
+   }
+  },
+  {
+   "id": "flood",
+   "name": "Flood and flash flood",
+   "description": "Flood, flash flood and coastal flood warnings.",
+   "group": "weather",
+   "icon": "flood",
+   "severity": "warning",
+   "color": "warning",
+   "forced": false,
+   "defaults": {
+    "display": "banner",
+    "pause": false,
+    "sound": true
+   },
+   "slideAwayMinutes": null,
+   "soundKey": "usEas",
+   "soundSelectable": true,
+   "order": 100,
+   "outside": {
+    "badge": true,
+    "shelf": true,
+    "push": "timeSensitive"
+   }
+  },
+  {
+   "id": "winter",
+   "name": "Winter weather",
+   "description": "Blizzards, winter storms, snow squalls, ice and extreme cold.",
+   "group": "weather",
+   "icon": "snow",
+   "severity": "warning",
+   "color": "warning",
+   "forced": false,
+   "defaults": {
+    "display": "banner",
+    "pause": false,
+    "sound": true
+   },
+   "slideAwayMinutes": null,
+   "soundKey": "usEas",
+   "soundSelectable": true,
+   "order": 110,
+   "outside": {
+    "badge": true,
+    "shelf": true,
+    "push": "timeSensitive"
+   }
+  },
+  {
+   "id": "fire",
+   "name": "Fire",
+   "description": "Fire warnings and red flag warnings.",
+   "group": "weather",
+   "icon": "fire",
+   "severity": "warning",
+   "color": "warning",
+   "forced": false,
+   "defaults": {
+    "display": "banner",
+    "pause": false,
+    "sound": true
+   },
+   "slideAwayMinutes": null,
+   "soundKey": "usEas",
+   "soundSelectable": true,
+   "order": 120,
+   "outside": {
+    "badge": true,
+    "shelf": true,
+    "push": "timeSensitive"
+   }
+  },
+  {
+   "id": "otherWarnings",
+   "name": "Other warnings",
+   "description": "High wind, hurricanes, earthquake and volcano warnings, 911 outages and other warnings.",
+   "group": "weather",
+   "icon": "warning",
+   "severity": "warning",
+   "color": "warning",
+   "forced": false,
+   "defaults": {
+    "display": "banner",
+    "pause": false,
+    "sound": true
+   },
+   "slideAwayMinutes": null,
+   "soundKey": "usEas",
+   "soundSelectable": true,
+   "order": 130,
+   "outside": {
+    "badge": true,
+    "shelf": true,
+    "push": "timeSensitive"
+   }
+  },
+  {
+   "id": "marineWarnings",
+   "name": "Marine and lakeshore warnings",
+   "description": "Gale, storm and special marine warnings, lakeshore floods, freezing spray.",
+   "group": "water",
+   "icon": "boat",
+   "severity": "warning",
+   "color": "warning",
+   "forced": false,
+   "defaults": {
+    "display": "banner",
+    "pause": false,
+    "sound": true
+   },
+   "slideAwayMinutes": null,
+   "soundKey": "usEas",
+   "soundSelectable": true,
+   "order": 140,
+   "outside": {
+    "badge": true,
+    "shelf": true,
+    "push": "timeSensitive"
+   }
+  },
+  {
+   "id": "marineAdvisories",
+   "name": "Marine and lakeshore advisories",
+   "description": "Small craft advisories, marine statements, lakeshore flood watches.",
+   "group": "water",
+   "icon": "waves",
+   "severity": "advisory",
+   "color": "advisory",
+   "forced": false,
+   "defaults": {
+    "display": "banner",
+    "pause": false,
+    "sound": false
+   },
+   "slideAwayMinutes": 5,
+   "soundKey": "chime",
+   "soundSelectable": true,
+   "order": 150,
+   "outside": {
+    "badge": false,
+    "shelf": false,
+    "push": "off"
+   }
+  },
+  {
+   "id": "caImmediate",
+   "name": "Canada: broadcast immediately",
+   "description": "Alert Ready messages Canada broadcasts at once, for the areas near this home.",
+   "group": "canada",
+   "icon": "canada",
+   "severity": "warning",
+   "color": "warning",
+   "forced": false,
+   "defaults": {
+    "display": "fullscreen",
+    "pause": true,
+    "sound": true
+   },
+   "slideAwayMinutes": null,
+   "soundKey": "caAttention",
+   "soundSelectable": true,
+   "order": 160,
+   "outside": {
+    "badge": true,
+    "shelf": true,
+    "push": "timeSensitive"
+   }
+  },
+  {
+   "id": "caAlerts",
+   "name": "Canada: other alerts",
+   "description": "Other Alert Ready messages for the areas near this home.",
+   "group": "canada",
+   "icon": "canada",
+   "severity": "advisory",
+   "color": "advisory",
+   "forced": false,
+   "defaults": {
+    "display": "banner",
+    "pause": false,
+    "sound": false
+   },
+   "slideAwayMinutes": 5,
+   "soundKey": "chime",
+   "soundSelectable": true,
+   "order": 170,
+   "outside": {
+    "badge": false,
+    "shelf": false,
+    "push": "off"
+   }
+  },
+  {
+   "id": "earthquake",
+   "name": "Earthquakes",
+   "description": "Significant earthquakes near this home.",
+   "group": "earth",
+   "icon": "earthquake",
+   "severity": "advisory",
+   "color": "advisory",
+   "forced": false,
+   "defaults": {
+    "display": "banner",
+    "pause": false,
+    "sound": false
+   },
+   "slideAwayMinutes": 5,
+   "soundKey": "chime",
+   "soundSelectable": true,
+   "order": 180,
+   "outside": {
+    "badge": false,
+    "shelf": false,
+    "push": "off"
+   }
+  },
+  {
+   "id": "watches",
+   "name": "Watches",
+   "description": "Conditions are right for a hazard. Be ready.",
+   "group": "quiet",
+   "icon": "watch",
+   "severity": "watch",
+   "color": "watch",
+   "forced": false,
+   "defaults": {
+    "display": "banner",
+    "pause": false,
+    "sound": false
+   },
+   "slideAwayMinutes": 5,
+   "soundKey": "chime",
+   "soundSelectable": true,
+   "order": 190,
+   "outside": {
+    "badge": true,
+    "shelf": true,
+    "push": "off"
+   }
+  },
+  {
+   "id": "advisories",
+   "name": "Advisories and statements",
+   "description": "Less serious conditions and updates.",
+   "group": "quiet",
+   "icon": "info",
+   "severity": "advisory",
+   "color": "advisory",
+   "forced": false,
+   "defaults": {
+    "display": "banner",
+    "pause": false,
+    "sound": false
+   },
+   "slideAwayMinutes": 5,
+   "soundKey": "chime",
+   "soundSelectable": true,
+   "order": 200,
+   "outside": {
+    "badge": false,
+    "shelf": false,
+    "push": "off"
+   }
+  },
+  {
+   "id": "nationalTest",
+   "name": "National test",
+   "description": "The national test of the alert system. Labelled TEST. Tests never make a sound.",
+   "group": "tests",
+   "icon": "test",
+   "severity": "advisory",
+   "color": "advisory",
+   "forced": false,
+   "defaults": {
+    "display": "banner",
+    "pause": false,
+    "sound": false
+   },
+   "slideAwayMinutes": 2,
+   "soundKey": "none",
+   "soundSelectable": false,
+   "order": 210,
+   "outside": {
+    "badge": false,
+    "shelf": false,
+    "push": "off"
+   }
+  }
+ ],
+ "fallback": {
+  "icon": "warning",
+  "color": "warning",
+  "display": "banner",
+  "pause": false,
+  "sound": false,
+  "soundKey": "none",
+  "outside": {
+   "badge": false,
+   "shelf": false,
+   "push": "off"
+  }
+ },
+ "outside": {
+  "title": "On other screens",
+  "intro": "Alerts can also show outside Moon TV: a number on the app icon, a row on the Top Shelf, and notifications on a phone or iPad. Each choice here is for this device only.",
+  "forcedNote": "Always shown while this device's switch for that place is on.",
+  "masterOffNote": "Emergency alerts are off, so nothing shows outside Moon TV either.",
+  "surfaces": [
+   {
+    "id": "badge",
+    "platforms": [
+     "tvos",
+     "ios"
+    ],
+    "name": "Badge on the app icon",
+    "names": {
+     "tvos": "Badge on this TV",
+     "ios": "Badge on the app icon"
+    },
+    "description": "A number on Moon TV's icon: how many alerts are active now. The icon shows nothing else.",
+    "default": true
+   },
+   {
+    "id": "shelf",
+    "platforms": [
+     "tvos"
+    ],
+    "name": "Show on Top Shelf",
+    "description": "Active alerts in the row above Moon TV's icon on the Apple TV home screen.",
+    "default": true
+   },
+   {
+    "id": "push",
+    "platforms": [
+     "ios"
+    ],
+    "name": "Notifications on this phone or iPad",
+    "names": {
+     "ios": "Notifications on this phone or iPad"
+    },
+    "description": "A notification for each new or updated alert. It goes away by itself when the alert ends.",
+    "default": true
+   }
+  ],
+  "pushLevels": [
+   {
+    "id": "off",
+    "name": "Off"
+   },
+   {
+    "id": "passive",
+    "name": "Quiet",
+    "description": "Goes to the list without lighting the screen or making a sound."
+   },
+   {
+    "id": "active",
+    "name": "Normal",
+    "description": "Like any other notification."
+   },
+   {
+    "id": "timeSensitive",
+    "name": "Time sensitive",
+    "description": "Can break through a Focus, if that Focus allows time sensitive notifications."
+   }
+  ],
+  "skipWea": {
+   "default": true,
+   "name": "Skip alerts my phone already gets",
+   "description": "A phone with cellular service already gets Wireless Emergency Alerts. While this is on, this device is not sent the alerts that also went out that way. An iPad without cellular gets them all."
+  }
+ }
+}

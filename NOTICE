@@ -1,0 +1,35 @@
+Moon TV
+
+Moon TV is a modified version of Moonfin
+(https://github.com/Moonfin-Client/Moonfin-Core).
+Moonfin is Copyright (C) Moonfin contributors.
+
+Moon TV was forked from Moonfin on 2026-09-05, at Moonfin commit 112072e47,
+and was modified from September 2026 to November 2026. The modifications are
+Copyright (C) 2026 Moon TV contributors.
+
+Moon TV is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version.
+
+Moon TV is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR
+A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with
+Moon TV, in the file LICENSE. If not, see <https://www.gnu.org/licenses/>.
+
+Moonfin was licensed under the GNU General Public License version 2 or (at
+your option) any later version when Moon TV was forked from it; Moon TV takes
+up that option and is distributed under version 3 or later. Moonfin itself
+moved to version 3 on 2026-11-14.
+
+The cold-open sound (assets/sounds/cold_open_c.wav) was made for Moon TV
+with ElevenLabs sound generation on 2026-09-18, under a paid ElevenLabs plan:
+four generated pieces, assembled and levelled into one 3-second sound. The
+other interface sounds are computed by tools/make-ui-cues.py.
+
+Moon TV also includes components under their own licences (the Dart packages,
+the playback engine and its libraries, fonts and emulator cores). Each one's
+notice is shown in the app under Settings > About > Licenses.

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workspace
+   version = "1.0">
+   <FileRef
+      location = "group:Runner.xcodeproj">
+   </FileRef>
+   <FileRef
+      location = "group:Pods/Pods.xcodeproj">
+   </FileRef>
+   <!--
+      Local AetherEngine, added 2026-09-14.
+
+      A Swift package present in the WORKSPACE takes precedence over a remote
+      package of the same identity referenced by the project, so this one line
+      redirects the engine to ../engine/AetherEngine without touching
+      project.pbxproj or Package.resolved. That matters: pbxproj surgery is how
+      you lose a project file, and the remote pin stays on disk as the record of
+      what this was forked from.
+
+      The local copy is a git checkout of 45e38fe3 with its history intact, so
+      `git -C engine/AetherEngine diff` says exactly what we changed, and
+      reverting the fork is deleting this FileRef.
+
+      Licence: LGPL v3 with an App Store / DRM exception. Modifying it privately
+      is unencumbered; DISTRIBUTING a modified engine requires the modified
+      source to be available and the notice obligations in LGPL section 4 to be
+      met. See engine/AetherEngine/LICENSE before the app is ever shipped.
+   -->
+   <FileRef
+      location = "group:../engine/AetherEngine">
+   </FileRef>
+</Workspace>

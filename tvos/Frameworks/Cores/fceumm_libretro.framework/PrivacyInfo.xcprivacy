@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!--
+    Privacy manifest for the bundled fceumm libretro core, a dynamic library
+    in its own bundle, so Apple's rule applies to it on its own ("the bundle
+    that includes the executable or dynamic library needs to include a
+    privacy manifest file that reports the API"). Its binary imports stat
+    (nm -u, 2026-11-07, .spec/PRIVACY-MANIFEST-AUDIT-2026-11-07.md): the
+    core reads the game files and saves the app put in its own container,
+    which is reason C617.1. It tracks nothing, collects nothing and contacts
+    nothing. Pinned by test/platform/bundled_core_privacy_manifest_test.dart.
+  -->
+  <key>NSPrivacyTracking</key>
+  <false/>
+  <key>NSPrivacyTrackingDomains</key>
+  <array/>
+  <key>NSPrivacyCollectedDataTypes</key>
+  <array/>
+  <key>NSPrivacyAccessedAPITypes</key>
+  <array>
+    <dict>
+      <key>NSPrivacyAccessedAPIType</key>
+      <string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+      <key>NSPrivacyAccessedAPITypeReasons</key>
+      <array>
+        <string>C617.1</string>
+      </array>
+    </dict>
+  </array>
+</dict>
+</plist>

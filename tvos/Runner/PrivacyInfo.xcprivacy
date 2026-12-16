@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!--
+    Privacy manifest for the tvOS Runner target.
+
+    TRACKING
+    Declared false. The app contains no analytics, attribution, advertising or
+    crash-reporting SDK, and nothing it sends is combined with third-party data
+    for advertising or shared with a data broker. Verified 2026-09-12 by a full
+    tree audit: no Firebase, Crashlytics, Sentry, Bugsnag, Datadog,
+    Mixpanel, Amplitude, Segment, PostHog, AppCenter, Matomo, Google Analytics,
+    Umami or Plausible anywhere in the sources, the local packages, the native
+    layers or pubspec.lock. Firebase was removed from the whole fork on
+    2026-09-12, not just from this target. No advertising identifier is read: there is no
+    ATTrackingManager, AppTrackingTransparency, AdSupport or
+    identifierForVendor call in the tree, and no NSUserTrackingUsageDescription
+    key in any Info.plist.
+
+    NSPrivacyTrackingDomains is therefore empty. Nothing this app contacts is
+    used for tracking, so there is no domain that should be blocked when a user
+    denies tracking permission.
+
+    DATA COLLECTION
+    Two types declared, the owner's decisions of 2026-11-29 ("Declare them, not
+    linked") and 2026-11-30 ("Change the app to fit"), the same rows as the
+    App Privacy label (store/drafts/APP-PRIVACY-ANSWERS.md): Device ID (the
+    push address for emergency alerts) and Coarse Location (the alert point,
+    rounded to 0.01 degree in AlertsOutsideChannel.swift and again at the
+    wire in Dart), each App Functionality only, not linked, not used for
+    tracking. Both go only to the server the user signs in to, which keeps
+    them by device, not with the account. Nothing else is declared.
+    Every identifier the app handles is either generated on the device or
+    entered by the user:
+
+      - The client device id is a random UUID v4 minted on first launch and
+        kept in shared_preferences under 'device_id' (lib/di/injection.dart).
+        It is not derived from any hardware or advertising identifier. It goes
+        only into the Jellyfin/Emby authorization header, to the server the
+        user configured.
+      - Crash reports are captured locally and uploaded through the Jellyfin
+        ClientLog API to the user's own server, gated on the
+        'pref_crash_reports_enabled' preference
+        (lib/data/services/crash_report_service.dart). They never reach the
+        developer, so this is not collection under App Store Connect's
+        definition. If this app is ever redistributed by someone who also
+        operates the server its users connect to, re-examine that call.
+      - Push notifications (2026-11-18) are the household's own emergency
+        alerts (the icon's number and the Top Shelf's refresh): Apple's push
+        service issues a device token, which the app sends only to the server
+        the user configured, with a random install id and this device's alert
+        choices; that server gives it only to Apple's push service. Nothing
+        reaches the developer. Firebase Cloud Messaging was removed rather
+        than switched off, so no Google endpoint is contacted by any
+        build. The Podfile still rejects Firebase- and Google-family pods as a
+        tripwire against one arriving transitively.
+
+    Third-party hosts the app can contact are all user-facing features
+    (artwork and metadata providers, trailer playback, an optional SponsorBlock
+    lookup, an optional emulator core download). There is no update check:
+    the code that fetched a GitHub release feed was removed. None of these
+    receive a user identifier, and none constitute collection by the
+    developer.
+
+    REQUIRED REASON API
+    Updated 2026-10-11 (best-practices audit A-2); the line numbers that used
+    to be quoted here drifted within a week, so call sites are named by
+    function and file instead, and
+    test/platform/privacy_manifest_required_reason_test.dart reads the Swift
+    sources (the Runner's and the AetherEngine package's, which is compiled
+    into this binary) and fails when a category is used and not declared.
+
+    System boot time, 35F9.1 (elapsed time between in-app events, timers):
+      tvos/Runner/Playback/AppleTvPlayerViewController.swift reads
+      ProcessInfo.processInfo.systemUptime to time how long the Siri Remote
+      is held during a scrub (scrubHoldStart) and to put a deadline on scrub
+      convergence (scrubConvergeDeadline);
+      tvos/Runner/MoonTvFlutterViewController.swift reads it around the
+      root-Back grace period;
+      engine Native/SoftwarePlaybackHost.swift reads it to time a decode
+      stall.
+
+    Disk space, E174.1 and 85F4.1:
+      E174.1 (enough space to write, deleting when low): engine
+      Video/ScratchDirectories.swift and Video/HLSVideoEngine.swift read
+      volumeAvailableCapacity(ForImportantUsage) before writing segment
+      scratch; tvos/Runner/Playback/Aether/AetherPlayerWrapper.swift reads
+      the same two keys to decide the live cache budget.
+      85F4.1 is listed because the same number is shown on the diagnostics
+      screen; drop it if that line goes.
+
+    File timestamps, C617.1 (files inside the app's own container): engine
+      Video/SegmentCache.swift reads .creationDateKey of its own cache files
+      to evict the oldest; engine IO/GrowingFileIOReader.swift calls fstat on
+      a recording it is reading from the container. The Top Shelf
+      extension's TVTopShelfItem.creationDate is a tile property, not a file
+      timestamp API.
+
+    Nothing derived from any of these leaves the device.
+
+    UserDefaults. shared_preferences is the app's settings store and is read
+    and written on every launch. On tvOS it is served by the
+    shared_preferences_tvos plugin, whose Swift calls UserDefaults.standard
+    directly (SharedPreferencesPlugin.swift:33-49 in the pub-cache copy) and
+    whose framework binary lists _OBJC_CLASS_$_NSUserDefaults as an undefined
+    symbol. That plugin ships a correct manifest at tvos/Resources/
+    PrivacyInfo.xcprivacy but its podspec declares neither resource_bundles nor
+    resources, so CocoaPods never copies it into the built framework and the
+    shipped bundle carries no manifest of its own. The declaration therefore
+    has to live here, in the app's manifest.
+
+    The reason is CA92.1, not 1C8F.1. CA92.1 is Apple's reason for defaults
+    "only accessible to the app itself"; 1C8F.1 is for defaults shared through
+    an App Group. This app does have an App Group, group.com.moontv.app, but it
+    uses it only as a file container: TopShelfChannel.swift:22-30 writes
+    topshelf_cache.json through containerURL(forSecurityApplicationGroupIdentifier:)
+    and MoonfinTopShelf/ServiceProvider.swift reads the same file. There is no
+    UserDefaults(suiteName:) anywhere in the app or the extension, and no Dart
+    call site passes SharedPreferencesOptions(suiteName:), so every defaults
+    access the app actually performs is app-private. Declaring 1C8F.1 would
+    describe sharing that does not happen.
+
+    Reason text verified 2026-09-13 against Apple's own list rather than from
+    memory, NSPrivacyAccessedAPIType, "User defaults APIs":
+      CA92.1 "Declare this reason to access user defaults to read and write
+      information that is only accessible to the app itself. This reason does
+      not permit reading information that was written by other apps or the
+      system, or writing information that can be accessed by other apps."
+    https://developer.apple.com/documentation/bundleresources/app-privacy-configuration/nsprivacyaccessedapitypes/nsprivacyaccessedapitype
+
+    Apple, Describing use of required reason API: "Starting May 1, 2024, apps
+    that don't describe their use of required reason API in their privacy
+    manifest file aren't accepted by App Store Connect." That gate is
+    automated, so this entry is what stands between the app and a rejection
+    email before any human looks at the build.
+    https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api
+
+    Checked and deliberately NOT declared, because nothing in the app or its
+    plugins calls them: active keyboard APIs (3EC4.1 and siblings).
+    path_provider_tvos, sqflite_tvos and flutter_secure_storage_tvos were
+    read for every category and none touches them. The vendored sqlite
+    amalgamation inside sqflite was not audited line by line.
+  -->
+  <key>NSPrivacyTracking</key>
+  <false/>
+  <key>NSPrivacyTrackingDomains</key>
+  <array/>
+  <key>NSPrivacyCollectedDataTypes</key>
+  <array>
+    <dict>
+      <key>NSPrivacyCollectedDataType</key>
+      <string>NSPrivacyCollectedDataTypeDeviceID</string>
+      <key>NSPrivacyCollectedDataTypeLinked</key>
+      <false/>
+      <key>NSPrivacyCollectedDataTypeTracking</key>
+      <false/>
+      <key>NSPrivacyCollectedDataTypePurposes</key>
+      <array>
+        <string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+      </array>
+    </dict>
+    <dict>
+      <key>NSPrivacyCollectedDataType</key>
+      <string>NSPrivacyCollectedDataTypeCoarseLocation</string>
+      <key>NSPrivacyCollectedDataTypeLinked</key>
+      <false/>
+      <key>NSPrivacyCollectedDataTypeTracking</key>
+      <false/>
+      <key>NSPrivacyCollectedDataTypePurposes</key>
+      <array>
+        <string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+      </array>
+    </dict>
+  </array>
+  <key>NSPrivacyAccessedAPITypes</key>
+  <array>
+    <dict>
+      <key>NSPrivacyAccessedAPIType</key>
+      <string>NSPrivacyAccessedAPICategorySystemBootTime</string>
+      <key>NSPrivacyAccessedAPITypeReasons</key>
+      <array>
+        <string>35F9.1</string>
+      </array>
+    </dict>
+    <dict>
+      <key>NSPrivacyAccessedAPIType</key>
+      <string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+      <key>NSPrivacyAccessedAPITypeReasons</key>
+      <array>
+        <string>CA92.1</string>
+      </array>
+    </dict>
+    <dict>
+      <key>NSPrivacyAccessedAPIType</key>
+      <string>NSPrivacyAccessedAPICategoryDiskSpace</string>
+      <key>NSPrivacyAccessedAPITypeReasons</key>
+      <array>
+        <string>E174.1</string>
+        <string>85F4.1</string>
+      </array>
+    </dict>
+    <dict>
+      <key>NSPrivacyAccessedAPIType</key>
+      <string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+      <key>NSPrivacyAccessedAPITypeReasons</key>
+      <array>
+        <string>C617.1</string>
+      </array>
+    </dict>
+  </array>
+</dict>
+</plist>
